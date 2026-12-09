@@ -1,0 +1,21 @@
+Open Problems in Mathematics — bilingual curated catalogue
+Copyright 2026 Ye Zhongsheng
+
+This product includes material derived from public sources. The copyright in
+problem statements, progress notes and summaries remains with their original
+authors. The site does not copy third-party corpora; it links to them and
+records short summaries with attribution and dates.
+
+Source catalogue and per-source licences are listed in data/community.js and
+published as https://yezhongsheng.github.io/math-open-problems/api/sources.json
+
+In particular:
+  - google-deepmind/formal-conjectures — Apache-2.0 (Lean 4 statements)
+  - OEIS — CC BY-SA 4.0 (conjecture text, author retained)
+  - MathOverflow / Mathematics Stack Exchange — CC BY-SA 4.0 (question text)
+  - Wikipedia lists — CC BY-SA 4.0
+  - Clay Mathematics Institute / Erdős Problems — official and community pages,
+    linked only; no text is reproduced wholesale.
+
+Code and build scripts in this repository are licensed under Apache-2.0
+(see LICENSE). This NOTICE is part of that licence.

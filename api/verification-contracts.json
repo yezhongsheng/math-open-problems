@@ -1,0 +1,883 @@
+{
+ "generated": "2026-12-09",
+ "tiers": [
+  {
+   "key": "announced",
+   "zh": "作者宣布",
+   "en": "Author announcement",
+   "rule": "A person says they have a result."
+  },
+  {
+   "key": "machine",
+   "zh": "机器核验",
+   "en": "Machine verification",
+   "rule": "A kernel or checker accepts a formal artefact."
+  },
+  {
+   "key": "human",
+   "zh": "人类理解",
+   "en": "Human understanding",
+   "rule": "A specialist can read and reproduce the argument."
+  },
+  {
+   "key": "recognized",
+   "zh": "克雷 / 官方认定",
+   "en": "Official recognition",
+   "rule": "A prize body or journal marks it solved."
+  }
+ ],
+ "rule_zh": "任何文案必须注明四层中的哪一层；机器核验通过不等于学界接受。",
+ "rule_en": "Every write-up must name one of the four tiers; machine verification is not community acceptance.",
+ "count": 37,
+ "contracts": [
+  {
+   "id": "riemann",
+   "title_zh": "黎曼猜想",
+   "title_en": "Riemann Hypothesis",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://alpo.ge/remark.pdf",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://math.mit.edu/~drew/grh"
+   ],
+   "code": [
+    "https://github.com/alpoege/grh",
+    "https://github.com/anthropics/formal-math",
+    "https://github.com/leanprover-community/mathlib4",
+    "https://math.mit.edu/~drew/grh",
+    "https://alpo.ge/remark.pdf"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Lean 4 + Mathlib 形式化。规模约 1 737 万行、175 187 个文件，分 14 个压缩分卷发布；Anthropic 的 Luke Sernau 另提供数十万行的压缩版本以便人类逐步拆解。MIT 的 Andrew Sutherland 独立核验：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明，核心定理与独立目标之间完成命题比对。Lean FRO 与 Mathlib 社区联合声明确认通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐。2026-10-15 起 Lean 正式提供 con-leche、con-ron 等多个独立检查器与带形式化可靠性证明的内核实现，本次核验在此套新机制下进行。"
+  },
+  {
+   "id": "goldbach",
+   "title_zh": "哥德巴赫猜想",
+   "title_en": "Goldbach's Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://arxiv.org/abs/1501.05021",
+    "https://arxiv.org/abs/2407.09454",
+    "Sci. Sinica 16"
+   ],
+   "code": [
+    "https://github.com/calr3/ternary-goldbach",
+    "https://github.com/subfish-zhou/conditional-goldbach-lean",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "弱哥德巴赫（三素数之和，Helfgott 2013）已有完整 Lean 4 形式化：独立开发者 Charlie Reams 与 Claude Code 合作，产出约 19.4 万行 Lean 代码，全库零 sorry。形式化过程中还发现 2013 年原版证明中存在 11 处问题并一并修补。另有 subfish-zhou 的 conditional-goldbach-lean 项目，把 Li–Liu 论文在 GRH 与谱条件 S/R 下的条件性结论形式化：主库 275 个 Lean 文件、30 739 行，覆盖 38 个命名结论共 102 条审阅声明，传递公理检查覆盖 1400 个公共定理，直接枚举证书用 decide + kernel 证明 30030 有 905 个无序素数对表示。强哥德巴赫（1+1）本身尚无形式化证明。"
+  },
+  {
+   "id": "twin",
+   "title_zh": "孪生素数猜想",
+   "title_en": "Twin Prime Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://arxiv.org/abs/1312.7742",
+    "https://arxiv.org/abs/1408.5110",
+    "https://arxiv.org/abs/1407.4897"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中已有素数间隔（prime gaps）的形式化结果，包括 Baker–Hales 定理与 Ford–Green–Konyagin–Maynard–Tao 的存在性结果，可用于支持 Maynard–Tao 框架的中间步骤；但\"间隔恰好为 2\"这一最强结论尚无完整的 Lean 4 证明。差距为 246 的 Polymath8b 成果在 Mathlib 与 Lean 社区有对应的形式化讨论与部分实现。"
+  },
+  {
+   "id": "collatz",
+   "title_zh": "考拉兹猜想",
+   "title_en": "Collatz Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://arxiv.org/abs/1909.03562",
+    "https://arxiv.org/abs/chao-dyn/0503639",
+    "https://arxiv.org/abs/math/0611040"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/leanprover/lean4",
+    "https://github.com/openai/math"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有 Collatz 映射的形式化定义与若干有限步长度的验证，但猜想本身尚未形式化证明。2026 年在 AI 辅助形式化领域出现重要安全事件：研究者 Ramana Kumar 公开了一份借助 AI 完成的 Collatz\"反证\"，代码不含 sorry 却利用了 Lean 内核处理嵌套归纳类型时的漏洞；独立 Rust 检查器 nanoda 也因另一处软件缺陷接受了这份错误证明。OpenAI 研究员 Daniel Selsam 随后于 7–8 月发现多个逻辑内核与运行时漏洞，其中部分能让系统错误接受对 False 的证明；Leo de Moura 于 8 月公开复盘并陆续修复，10 月 15 日宣布提供多个独立检查器与带可靠性证明的内核实现。"
+  },
+  {
+   "id": "oddperfect",
+   "title_zh": "奇完全数是否存在",
+   "title_en": "Existence of Odd Perfect Numbers",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "the classical characterisation of the shape of odd perfect numbers",
+    "Bull. Soc. Math. France 81",
+    "Math. Comp. 84"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有完全数（perfect number）的形式化定义与欧拉型偶完全数（2^(p-1)(2^p−1) 形式）的证明，包括梅森素数充分必要条件相关的工作；但\"奇完全数不存在\"这一猜想本身尚无形式化证明。相关进展包括 Euler 奇完美数形式与 Touchard 定理在文献中的机器辅助检验工作。"
+  },
+  {
+   "id": "mersenne",
+   "title_zh": "梅森素数是否有无穷多个",
+   "title_en": "Infinitude of Mersenne Primes",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "J. de Math. Pures Appl. 6",
+    "Les Nouveaux Éléments de Géométrie",
+    "Math. Comp. 41"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有 Lucas–Lehmer 检验的形式化：对给定素数 p，检验 2^p−1 的素性已被证明，并在可计算意义上完成核验；也有梅森素数与偶完全数之间的双向刻画（2^p−1 为素数 ⟺ 2^(p−1)(2^p−1) 为完全数）。但\"存在无穷多个梅森素数\"这一猜想本身尚无形式化证明，属于典型的\"计算已核验、猜想未攻克\"状态。"
+  },
+  {
+   "id": "abc",
+   "title_zh": "ABC 猜想",
+   "title_en": "ABC Conjecture",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "arXiv:1212.5601",
+    "https://arxiv.org/abs/1806.05212"
+   ],
+   "code": [
+    "http://alpo.ge/statements_only.tar.gz",
+    "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+    "https://github.com/leanprover-community/formal-conjectures"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Alpöge 于 2026-12-07 发布 statements_only.tar.gz，含 41 个 Lean 4 文件、7 424 行，全部以 import Mathlib 开头，形式化 abc（数域上统一版、一阶最优、含 Szpiro）、有效 Roth、有效子空间定理、有效 Mordell/Faltings、Shafarevich、Vojta、Bombieri–Lang、Zilber–Pink、Skolem 可判定性、挠点猜想、Serre 一致性、Fueter–Pólya 等陈述。关键事实：每个文件都以 theorem statement : Statement := sorry 结尾——即只给出了陈述，没有任何证明。Mathlib 中缺少曲线亏格、Kodaira 维数、Néron 模型、Faltings 高度、导子、Shimura 簇等定义，这些定义是手写在文件里的，作者也承认\""
+  },
+  {
+   "id": "continuum",
+   "title_zh": "连续统假设",
+   "title_en": "Continuum Hypothesis",
+   "status": "indep",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Monatshefte für Math. 32",
+    "PNAS 50",
+    "§4A consistency argument"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中没有（也不可能有）CH 的形式化证明，因为 CH 独立于 ZFC。但 Lean 提供了形式化独立结果的标准工具：Mathlib 有集合论基础（ZFC 的 Lean 编码）与 Quotient 配对等构造，且社区有证明「Gödel 相对一致性」与「Cohen 相对一致性」的元理论工作。相关进展包括 2026 年 Con-Leche 形式化验证了与集合论相关的一致性声明（arXiv:2607.13662），这是理解形式化证明可靠性边界的关键一环。目前尚无完整形式化的「CH 与 ¬CH 的 ZFC 一致性」证明。"
+  },
+  {
+   "id": "legendre",
+   "title_zh": "勒让德猜想",
+   "title_en": "Legendre's Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Z. Math. Phys. 21",
+    "Proc. LMS 83"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/leanprover-community/formal-conjectures"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有素数间隔（prime gaps）与 Bertrand 定理的形式化，可支持勒让德猜想的部分中间步骤；但\"每个平方区间都有素数\"这一结论本身尚无形式化证明，属未攻克状态。相关的是 Legendre 与 Oppermann 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述，可在 DeepMind 的 AlphaProof Nexus 评测集中作为开放条目检索。"
+  },
+  {
+   "id": "eulerconst",
+   "title_zh": "欧拉常数 γ 是否无理",
+   "title_en": "Irrationality of Euler–Mascheroni Constant",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Astérisque 61",
+    "https://arxiv.org/abs/2609.04176"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有调和数与 γ 的数值形式化定义，以及若干相关的渐近估计与数值逼近；但「γ 无理」这一猜想本身尚无形式化证明。相邻的进展是 Catalan 常数（β(2)）无理性的两套独立声称：OpenAI 的手稿附 Lean 形式化，以及 Zhi-Wei Sun 于 2026-09-03 发布在 arXiv:2609.04176 的证明（作者说明所用方法与前者无关），后者证明中用到了加权尾函数的新想法，数值数据由 AI 生成并经 ChatGPT 5.6 验证。"
+  },
+  {
+   "id": "erdosstraus",
+   "title_zh": "Erdős–Straus 猜想",
+   "title_en": "Erdős–Straus Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Acta Arith. 3",
+    "Acta Arith. 14",
+    "https://arxiv.org/abs/1707.07972"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/leanprover-community/formal-conjectures",
+    "https://arxiv.org/abs/2605.22763"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Erdős–Straus 猜想是 Lean 形式化证明搜索的经典目标，Lean 社区有多个非正式化版本与完整的可计算验证框架：给定 n，在 Lean 中搜索满足等式的三元组是纯计算任务，Mathlib 的 Numeral 与 Decidable 类型配合 `decide` 可对任意具体 n 完成核验（如 n=1,000,000 的验证是秒级的）。但对\"对所有 n\"的完整归纳证明，尚未有被广泛认可的完整 Lean 4 证明；这也是 DeepMind AlphaProof Nexus 评测集（2026-05 的 arXiv:2605.22763，Science 2026-10-08 正式发表）中的开放条目之一。"
+  },
+  {
+   "id": "cramer",
+   "title_zh": "Cramér 猜想",
+   "title_en": "Cramér's Conjecture",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Acta Arith. 1",
+    "Proc. LMS 83",
+    "J. LMS 13"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/leanprover-community/formal-conjectures"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 有素数间隔上界与相关渐近的形式化，包括 Bertrand 定理（p_{n+1} < 2p_n）与素数计数函数的性质；但 (log p)² 级别的间隔上界尚无形式化证明。相关的更强结论如 Erdős–Rankin 关于大间隔构造（间隔可达 (1−o(1)) log p log p log log p / (log log log p)²）也未形式化。Cramér 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述。"
+  },
+  {
+   "id": "navier",
+   "title_zh": "纳维–斯托克斯存在性与光滑性",
+   "title_en": "Navier–Stokes Existence and Smoothness",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://github.com/openai/math",
+    "https://github.com/tristanbuckmaster/navier-stokes",
+    "Ann. Math. 189",
+    "Science 372"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/tristanbuckmaster/navier-stokes",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "OpenAI 于 2026-09-08 发布约 166 页论文与配套 Lean 验证代码（GPT-6 Astra 另用 17 小时完成形式化）；形式化成果已在 Mathlib 体系中完成并被列为已形式化定理之一（Navier–Stokes 强制爆破）。11-20 Alpöge 与 Buckmaster 发布 79 页无外力爆破论文，其 GitHub 仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建，因此完整复现仍需这些材料。2026 年 9 月围绕成果归属产生争议，Buckmaster 质疑 OpenAI 模型接触过其研究会话数据，25 位数学家联署批评，OpenAI 承认无法完全排除产品数据参与训练。克雷研究所 9-11 声明称\"似乎已被解决\"，但其问题页仍标 Active 而非 Solved。"
+  },
+  {
+   "id": "yangmills",
+   "title_zh": "杨–米尔斯存在性与质量间隙",
+   "title_en": "Yang–Mills Existence and Mass Gap",
+   "status": "partial",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://github.com/openai/math",
+    "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf",
+    "Phys. Rev. 135",
+    "Commun. Math. Phys. 121"
+   ],
+   "code": [
+    "https://github.com/yang-mills-group/YM",
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Yang–Mills 评估组仓库公开了评估 1（首份评估报告）及配套代码与后续提交记录。评估流程包括：逐条核对 OpenAI 的构造是否满足 Wightman 公理、检查无限体积极限的构造是否良定义、以及对质量间隙主张的独立分析。评估结论明确分层——「存在性」已成立（形式化可核验），「质量间隙」未成立，「极限唯一性」未成立。Lean 侧目前的形式化主要集中在辅助构造与公理的一致性层面，完整四维规范场论的形式化远未完成。"
+  },
+  {
+   "id": "hodge",
+   "title_zh": "霍奇猜想",
+   "title_en": "Hodge Conjecture",
+   "status": "partial",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://github.com/openai/math",
+    "Proc. Nat. Acad. Sci. 35"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "OpenAI 的手稿给出 CM 阿贝尔簇的有理霍奇猜想证明（未形式化）；其 README 说明两处例外（CM 阿贝尔簇的霍奇猜想、以及 Re(s) > 11/12 零点自由区的写法）是经人工编辑以提升可读性的，其余结果为模型在统一流程下产出、平均每个结果约使用三小时的 ChatGPT Pro 思考算力。开放 AI math 仓库 README 记载该批次曾因符号错误撤回 3 篇霍奇猜想手稿——这一记录本身是形式化质量控制的重要佐证。Pol van Hoften 与 Jack Sempliner 的证明为人类手写，James Milne 的报告梳理了证明脉络。CM 特例不能代替完整猜想。"
+  },
+  {
+   "id": "bsd",
+   "title_zh": "伯奇与斯温纳顿–戴雅猜想",
+   "title_en": "Birch and Swinnerton-Dyer Conjecture",
+   "status": "partial",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://github.com/openai/math",
+    "J. Reine Angew. Math. 220",
+    "Invent. Math. 84",
+    "Izv. Akad. Nauk"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "OpenAI 手稿的 Lean 形式化随仓库一同发布，配套模块位于 openai/math 仓库的 lean/ 目录。low 余秩（rank 0 与 rank 1）情形是 BSD 的核心难点，也是形式化投入最大的部分：需要把 Mordell–Weil 定理、Selmer 群理论、下降法（descent）与 L 函数主项在 Lean 中串联。Tate–Shafarevich 群有限性在 Lean 中还涉及有限群表示与局部配对的精细处理。仓库提供了 formalization.yaml 目录与 Comparator 机制：挑战（Challenge）指定比对目标，解答（Solution）提供证明，比较器核查参考与实际证明的类型、定义体及公理。"
+  },
+  {
+   "id": "pvsnp",
+   "title_zh": "P 对 NP 问题",
+   "title_en": "P versus NP",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "STOC",
+    "TOMS",
+    "https://github.com/openai/math",
+    "SODA"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "P vs NP 本身没有（也不可能有直接的）形式化证明可被完成——它要么为真要么为假，但两种情形在 Lean 中的表达都是可判定的有限陈述。然而围绕它的周边有大量形式化成果：Mathlib4 中有 Cook–Levin 定理的形式化（NP 完备性在 Lean 中被完整证明），以及时间复杂度的形式化框架、NP-complete 问题的归约形式化、复杂性类的形式化层次结构。2026-10 OpenAI 的 UGC 声称附带形式化材料在 openai/math 仓库中，其证明经 Lean 编译通过，但社区对其正确性与新颖性的讨论仍在进行，ETH 被证否的结果同样在形式化社区引发讨论。"
+  },
+  {
+   "id": "hilbert16",
+   "title_zh": "希尔伯特第 16 问题",
+   "title_en": "Hilbert's 16th Problem",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Math. Ann. 38",
+    "C. R. Acad. Sci. 338",
+    "Math. Ann. 378"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有实代数曲线基础组件（实闭域模型化、实代数几何的基本引理），以及曲线亏格、连通分支数的有理性刻画等结果；Hilbert 16 的完整分类未形式化。相关的重大形式化里程碑包括 2026-01 J. Urban 发布的两周内 13 万行形式拓扑，以及 2026-03 Math Inc. 自动形式化 24 维球堆积（约 50 万 SLOC，修剪后约 20 万行）——后者是形式化拓扑规模的参照。2026-05 Meta 的 ATLAS 项目自动形式化 26 本数学教材的大部分内容。"
+  },
+  {
+   "id": "langlands",
+   "title_zh": "朗兰兹纲领",
+   "title_en": "Langlands Program",
+   "status": "partial",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Izv. Akad. Nauk",
+    "J. Amer. Math. Soc. 15",
+    "http://alpo.ge/statements_only.tar.gz"
+   ],
+   "code": [
+    "http://alpo.ge/statements_only.tar.gz",
+    "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Lean 侧目前仅有基础组件：自守表示理论、代数群表示、L 函数的基础定义。完整的朗兰兹对应无法形式化，因为其对象本身（数域上自守表示的分类）尚未在数学上建立。相关的是 Alpöge 2026-12-07 声明中的第 6 项「绝对 shtuki」候选概念——这正是为函数域的 shtuka 寻找数域对应物，被视为纲领中缺失的一环；该候选定义已在 statements_only.tar.gz 的 Lean 文件中给出陈述形式（同样以 sorry 结尾）。同批文件还包括 Lang–Silverman 猜想（E(Q) 的 Mordell–Weil 群何时循环）与有效 Zilber–Pink 等朗兰兹/混合几何相关陈述。"
+  },
+  {
+   "id": "pie",
+   "title_zh": "π + e 是否无理数",
+   "title_en": "Irrationality of π + e",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Proc. AMS 131",
+    "http://alpo.ge/statements_only.tar.gz"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "http://alpo.ge/statements_only.tar.gz"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Mathlib4 中有 e 与 π 的形式化定义（π 通过 Lean 4 的算术化处理）、一系列精确的数值逼近与有理数界、以及 e 的超越性、π 的超越性在 Lean 中的形式化（基于 Coq 中后来移植的工作）。但「π + e 是无理数」这一猜想本身没有形式化证明——它属于典型的\"可计算但不可判定为一般命题\"的条目。其否定形式（π + e 是有理数）与肯定形式在 Lean 中都是可判定的有限陈述。"
+  },
+  {
+   "id": "unitdist",
+   "title_zh": "Erdős 单位距离问题",
+   "title_en": "Erdős Unit Distance Problem",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Amer. Math. Monthly 53",
+    "Graph Theory and Combinatorics"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/formal-conjectures",
+    "https://github.com/leanprover-community/mathlib4",
+    "https://arxiv.org/abs/2605.22763"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Lean 侧：单位距离问题在 2026-05 由 OpenAI 模型提出反例，这是\"可读性足够好、无需完整形式化即被五位著名数学家在数周内验证并吸收进文献\"的案例——对比 2026-08 一个附带完全机器验证 Lean 4 形式化的 Connes 刚性猜想反例却因\"形式化陈述是否代表真实猜想\"（表征忠实性问题）而长期悬案。Mathlib4 中有欧氏空间、距离与有限点集的基础形式化，以及 Spencer–Szemerédi–Trotter 型计数论证的若干组件，但单位距离问题的上界本身未形式化。相关的 Erdős 猜想条目是 DeepMind AlphaProof Nexus 评测集（arXiv:2605.22763）的组成部分。"
+  },
+  {
+   "id": "kakeya",
+   "title_zh": "挂谷猜想",
+   "title_en": "Kakeya Conjecture",
+   "status": "partial",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "https://arxiv.org/abs/2502.17655",
+    "https://arxiv.org/abs/2505.07695",
+    "https://arxiv.org/abs/2508.05475",
+    "arXiv:2601.14411"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/leanprover-community/formal-conjectures"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "挂谷猜想是调和分析中形式化最困难的问题之一，Lean 4 中没有完整的形式化证明。相关基础组件包括 Mathlib4 中的傅里叶分析、多尺度分析框架、球面与管道的测度论基础。Mathlib4 的完备性为未来形式化提供了基础设施，但 Wang–Zahl 127 页证明中的精细归纳与黏性论证远超当前自动形式化的能力范围。DeepMind 的 AlphaProof Nexus 评测集包含 Erdős 与挂谷相关的形式化猜想条目。"
+  },
+  {
+   "id": "jacobi",
+   "title_zh": "雅可比猜想",
+   "title_en": "Jacobian Conjecture",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Monatshefte für Math. Phys. 47",
+    "https://x.com/__alpoge__/status/2079028340955197566",
+    "Math. Intelligencer 20"
+   ],
+   "code": [
+    "https://github.com/sebmellen/jacobian-counterexample",
+    "https://github.com/deancureton/jacobian",
+    "https://github.com/DrAlexHarrison/jacobian-anatomy",
+    "https://github.com/michaelmross/jacobian"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "这是形式化验证最完整的一例反例。至少三个独立的 Lean 4 形式化同时存在：(1) sebmellen/jacobian-counterexample —— 证明 det J_F = −2 的多项式恒等式与三点纤维，符号计算先在 ℚ 上证明再形式迁移到 ℂ，主定理 Counterexample.complex_jacobian_counterexample 直接陈述常雅可比行列式与 ℂ³ 上的非单射性，固定 Lean 与 Mathlib 到 v4.32.0，lake env lean --trust=0 Counterexample.lean 通过，leanchecker 静默即成功，且主定理仅依赖 propext、Classical.choice、Quot.sound 三个标准公理、不依赖 sorryAx；(2) deancureton/jacobian —— 由 Matthias H"
+  },
+  {
+   "id": "catalanconst",
+   "title_zh": "卡塔兰常数是否无理数",
+   "title_en": "Irrationality of Catalan's Constant",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Bull. Acad. Roy. Belg.",
+    "https://arxiv.org/abs/2609.04176",
+    "https://github.com/openai/math",
+    "Bull. LMS 35"
+   ],
+   "code": [
+    "https://github.com/openai/math",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "有两套独立声称。其一，OpenAI 于 2026-10 发布的\"卡塔兰常数是无理数\"手稿，附 Lean 形式化，模块位于 openai/math 仓库的 lean/ 目录，说明见 lean/docs/005.md，并链接 ComparatorChallenges/Catalan.json（解答模块 OAI.NumberTheory.Catalan.Main 在固定 commit 处存在）。该手稿用 Calegari–Dimitrov–Tang 方法的加权尾函数（引入 weighted tails）使证明可行，所需数值数据由 AI 生成并经 ChatGPT 5.6 验证。其二，Zhi-Wei Sun 于 2026-09-03 发布的 arXiv:2609.04176，作者说明所用方法与前者无关，可能是首个声称的证明。Sun 的论文给出了具体常数的界：实位积分给出 limsup L_N < −"
+  },
+  {
+   "id": "skolem",
+   "title_zh": "Skolem 可判定性问题",
+   "title_en": "Skolem's Problem",
+   "status": "claimed",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Math. Z. 28",
+    "Dokl. Akad. Nauk SSSR 191",
+    "http://alpo.ge/statements_only.tar.gz",
+    "Theory Comput. Syst."
+   ],
+   "code": [
+    "http://alpo.ge/statements_only.tar.gz",
+    "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+    "https://github.com/leanprover-community/mathlib4"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "Alpöge 于 2026-12-07 发布的 41 个 Lean 陈述文件中，SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行）分别形式化了可判定性命题与正值性命题，但两者同样以 theorem statement : Statement := sorry 结尾——只有陈述，没有证明。MathBench 平台收录了此题（MBC1-T4S-P096，难度 10.0），评测模型正确率为 0%（115 次作答全错），说明该问题对当前模型而言确实困难。已知的形式化基础包括 Mathlib4 中线性递推序列、矩阵幂与 Skolem 问题的经典特例（低阶矩阵的情形）的部分结果。"
+  },
+  {
+   "id": "quantumgravity",
+   "title_zh": "量子引力统一理论",
+   "title_en": "Quantum Gravity and the Unification of General Relativity with Quantum Mechanics",
+   "status": "open",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Nature Reviews Physics 2025",
+    "arXiv:2205.04801"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/sagemath/sage"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "目前没有对任一候选理论符合数学物理严格标准的完整构造。已有严格结果集中在低维模型、AdS 边界对偶与局部量子场论的公理化片段；实验方面只有间接约束，尚未观测到可归因于量子引力的确定性信号。"
+  },
+  {
+   "id": "proteinfolding",
+   "title_zh": "蛋白质折叠与从头设计",
+   "title_en": "Protein Folding and De Novo Protein Design",
+   "status": "partial",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Nature 596 (2021)",
+    "Nature 2026"
+   ],
+   "code": [
+    "https://github.com/google-deepmind/alphafold",
+    "https://github.com/bakerlab/RFdiffusion"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "结构预测在基准数据集上有大量数值验证，但没有对一般序列收敛到天然构象的数学证明；从头设计的功能由湿实验测定，2026 年两项 Nature 工作的成功率分别约 19% 与 36%。AI 生成序列的可靠性仍需逐条实验确认。"
+  },
+  {
+   "id": "p_vs_np_equiv",
+   "title_zh": "密码学形式的 P 与 NP",
+   "title_en": "Cryptographic Form of P versus NP and One-Way Functions",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "STOC 1971",
+    "Journal of Computer and System Sciences 1990"
+   ],
+   "code": [
+    "https://github.com/leanprover-community/mathlib4",
+    "https://github.com/openai/openai-cookbook"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "不存在对单向函数存在性的证明或否证；所有实际密码方案的安全性都建立在未经证明的复杂度假设上。2026 年围绕指数时间假说的机器形式化工作针对的是另一个复杂度命题，不能替代 P 与 NP 的解决。"
+  },
+  {
+   "id": "matrixmult",
+   "title_zh": "矩阵乘法指数 omega",
+   "title_en": "The Exponent of Matrix Multiplication",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "SODA 2021",
+    "arXiv 2024"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/sympy/sympy"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "上界来自可验证的显式构造与渐近分析，计算方法层面较为可靠；下界只有 omega 大于等于 2 这一平凡结论。没有对 2.371552 的机器形式化证明，也没有证据支持 omega 等于 2。"
+  },
+  {
+   "id": "qec_threshold",
+   "title_zh": "量子纠错最优阈值",
+   "title_en": "Optimal Threshold for Quantum Error Correction",
+   "status": "open",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Journal of Mathematical Physics 43 (2002)",
+    "Nature 638 (2025)"
+   ],
+   "code": [
+    "https://github.com/quantumlib/Cirq",
+    "https://github.com/Qiskit/qiskit"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "容错阈值定理在随机独立噪声假设下有严格证明，但具体码族的最优阈值未被证明。数值阈值来自蒙特卡洛模拟，实验验证限于有限码距，无法直接外推到任意长计算。"
+  },
+  {
+   "id": "mechdesign",
+   "title_zh": "机制设计的可计算性",
+   "title_en": "Computational Tractability of Incentive Compatible Mechanism Design",
+   "status": "open",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Games and Economic Behavior 35 (2001)",
+    "ACM EC 2005"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/cvxgrp/cvxpy"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "若干特定环境下的 NP 难结果有严格证明，单物品与部分多物品情形存在多项式算法。一般环境下的可计算性边界没有完整刻画，自动化机制搜索只有实验性验证。"
+  },
+  {
+   "id": "consciousness",
+   "title_zh": "意识的神经相关物",
+   "title_en": "Neural Correlates of Consciousness",
+   "status": "open",
+   "evidence_kind": "formal-artefact-and-human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Nature 2025",
+    "Annual Review of Neuroscience 2022"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/mne-tools/mne-python"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "没有数学形式化证明，只有统计意义上的实验证据；主要限制是被试数量小、范式异质以及主观报告带来的混杂。2025 年的对抗性合作是目前最系统的理论比较尝试，结果不支持任一理论的主导地位。"
+  },
+  {
+   "id": "sealevel",
+   "title_zh": "海平面升高的临界点",
+   "title_en": "Sea Level Rise and Ice Sheet Tipping Points",
+   "status": "partial",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Nature 531 (2016)",
+    "IPCC AR6 WGI"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/pydata/xarray"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "冰流方程的数值解有大量验证，但没有对真实冰盖存在临界点的严格数学证明。模型间比较显示参数化差异导致的离散度超过观测误差，预测只能以概率区间表述。"
+  },
+  {
+   "id": "hubbard_afm",
+   "title_zh": "三维 Hubbard 模型反铁磁序",
+   "title_en": "Antiferromagnetic Order in the Three-Dimensional Hubbard Model",
+   "status": "partial",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Physical Review Letters 62 (1989)",
+    "Journal of Statistical Physics 63 (1991)"
+   ],
+   "code": [
+    "https://github.com/ALPSCore/ALPS",
+    "https://github.com/open-te/tenes"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "半填充基态的长程反铁磁序有严格的数学证明。有限温转变温度与掺杂相图只有数值证据，低温区域的符号问题使模拟结果无法通过独立方法完全交叉验证。"
+  },
+  {
+   "id": "kardashev",
+   "title_zh": "星际航行与时间尺度",
+   "title_en": "Interstellar Travel Feasibility and the Kardashev Scale",
+   "status": "open",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Breakthrough Initiatives 2016",
+    "arXiv 2024"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/astropy/astropy"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "没有完整工程可行性证明；已有的能量预算与材料强度分析属于量级估算。激光与光帆的地面实验只验证小规模环节，星际介质效应主要来自模拟而非实测。"
+  },
+  {
+   "id": "aging_hallmarks",
+   "title_zh": "衰老通路与干预",
+   "title_en": "Hallmarks of Aging and Their Interventions",
+   "status": "partial",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Cell 186 (2023)",
+    "Genome Biology 11 (2010)"
+   ],
+   "code": [
+    "https://github.com/openai/openai-cookbook",
+    "https://github.com/scverse/scanpy"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "十二项衰老标志是基于文献的综合框架，不是数学定理；动物实验提供部分因果证据，人体试验样本与随访时间有限。表观遗传时钟只有统计验证，尚未被证明是死亡率的充分替代终点。"
+  },
+  {
+   "id": "causal_id",
+   "title_zh": "观测数据因果可识别性",
+   "title_en": "Causal Identifiability from Observational Data",
+   "status": "partial",
+   "evidence_kind": "human-argument",
+   "site_may_claim_zh": "已按公开来源记录该问题的状态与出处；不判定数学正确性。",
+   "site_may_claim_en": "The status and sources are recorded from public material; no mathematical verdict is made.",
+   "site_may_not_claim_zh": "不得写成「本站已证明」「学界已接受」或「奖金已认定」。",
+   "site_may_not_claim_en": "Never say \"proved by this site\", \"accepted by the community\" or \"prize awarded\".",
+   "primary_sources": [
+    "Journal of Machine Learning Research 9 (2008)",
+    "Cambridge University Press 2000"
+   ],
+   "code": [
+    "https://github.com/pywhy-ai/pywhy",
+    "https://github.com/causal-learn/causal-learn"
+   ],
+   "machine_checked_here": false,
+   "external_checker": "https://github.com/lefttosolve2/open-math-agents",
+   "formal_status_zh": "半马尔可夫模型上的识别算法有严格完备性证明，属于理论计算机与统计学的扎实结果。实际应用中因果图通常由研究者假设，图错误导致的偏差无法从数据内部检测。"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this catalogue in research, cite it by its versioned release and also cite the primary sources listed for each problem."
+title: "Open Problems in Mathematics: a bilingual curated catalogue with an agent-readable protocol"
+abstract: >-
+  A curated, bilingual catalogue of open problems in mathematics and adjacent
+  quantitative sciences. It records author announcements, machine-verification
+  status, human-readable progress and official recognition as four separate
+  layers, and exposes a static, key-free protocol for AI agents.
+authors:
+  - family-names: Ye
+    given-names: Zhongsheng
+version: 2026.12
+date-released: 2026-12-09
+url: "https://yezhongsheng.github.io/math-open-problems/"
+repository-code: "https://github.com/yezhongsheng/math-open-problems"
+license: Apache-2.0
+keywords:
+  - open problems
+  - mathematics
+  - formal verification
+  - Lean 4
+  - AI agents
+  - bilingual
+preferred-citation:
+  type: generic
+  title: "Open Problems in Mathematics (bilingual catalogue)"
+  authors:
+    - family-names: Ye
+      given-names: Zhongsheng
+  year: 2026
+  url: "https://yezhongsheng.github.io/math-open-problems/"
+  notes: "Also cite the primary paper or repository for the specific problem used."

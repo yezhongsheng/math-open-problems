@@ -1,0 +1,79 @@
+{
+ "generated": "2026-12-09",
+ "policy_zh": "本站是策展入口，不复制其他项目的语料。下列来源的正文版权归各自作者，使用时遵守其许可并署名。",
+ "policy_en": "This site is a curated entry point. It does not copy other corpora. Text from these sources stays with its authors; follow each licence and attribute.",
+ "sources": [
+  {
+   "key": "fc",
+   "zh": "google-deepmind/formal-conjectures",
+   "en": "formal-conjectures",
+   "url": "https://github.com/google-deepmind/formal-conjectures",
+   "licence": "Apache-2.0",
+   "zhNote": "Lean 4 形式化陈述的权威集合：千禧年、希尔伯特、Erdős、Green 100、Kourovka、OEIS。本站引用的形式化状态以它为准。",
+   "enNote": "Authoritative Lean 4 statements: Millennium, Hilbert, Erdős, Green 100, Kourovka, OEIS."
+  },
+  {
+   "key": "erdos",
+   "zh": "Erdős Problems",
+   "en": "Erdős Problems",
+   "url": "https://www.erdosproblems.com/",
+   "licence": "Community site",
+   "zhNote": "Erdős 问题编号、赏金与讨论区，很多条目带有持续更新的解决状态。",
+   "enNote": "Numbered Erdős problems, prizes and a forum with frequently updated status."
+  },
+  {
+   "key": "oeis",
+   "zh": "OEIS",
+   "en": "OEIS",
+   "url": "https://oeis.org/",
+   "licence": "CC BY-SA 4.0",
+   "zhNote": "整数数列百科；其中未标记为 settled 的猜想是最长尾的开放问题来源。",
+   "enNote": "Encyclopedia of integer sequences; conjectures not marked settled form a long tail of open questions."
+  },
+  {
+   "key": "mo",
+   "zh": "MathOverflow",
+   "en": "MathOverflow",
+   "url": "https://mathoverflow.net/",
+   "licence": "CC BY-SA 4.0",
+   "zhNote": "研究级问答。筛选高票、无高分回答、未关闭的问题可得到大量真实开放问题。",
+   "enNote": "Research-level Q&A; high-score questions with no high-score answer are a rich source of open questions."
+  },
+  {
+   "key": "garden",
+   "zh": "Open Problem Garden",
+   "en": "Open Problem Garden",
+   "url": "http://www.openproblemgarden.org/",
+   "licence": "Links only",
+   "zhNote": "按学科分类的开放问题园艺，本站只做链接，不复制正文。",
+   "enNote": "Open problems by discipline; the site links to it rather than copying text."
+  },
+  {
+   "key": "clay",
+   "zh": "克雷数学研究所 · 千禧年大奖",
+   "en": "Clay Millennium Prize Problems",
+   "url": "https://www.claymath.org/millennium-problems/",
+   "licence": "Official",
+   "zhNote": "七个千禧年问题的官方状态。本站从不自行宣布其中之一已解决。",
+   "enNote": "Official status of the seven Millennium Problems. This site never declares one solved on its own."
+  },
+  {
+   "key": "oma",
+   "zh": "open-math-agents",
+   "en": "open-math-agents",
+   "url": "https://github.com/lefttosolve2/open-math-agents",
+   "licence": "Apache-2.0",
+   "zhNote": "带 Lean 检查器、任务租约、归约步骤与签名证书的动态协作平台。需要真正机器裁决时以它为准。",
+   "enNote": "A dynamic platform with a Lean checker, desk leases, reductions and signed certificates. Use it when a machine verdict is required."
+  },
+  {
+   "key": "wiki",
+   "zh": "Wikipedia · 未解决问题列表",
+   "en": "Wikipedia · lists of unsolved problems",
+   "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+   "licence": "CC BY-SA 4.0",
+   "zhNote": "面向入门的未解决问题索引，适合快速定位领域与原始出处。",
+   "enNote": "An accessible index for locating a field and its primary references."
+  }
+ ]
+}

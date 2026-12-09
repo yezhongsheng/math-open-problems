@@ -1,0 +1,46 @@
+name: 复核报告 / Review report
+description: Report a discrepancy, or confirm a result you actually checked. Never review your own contribution.
+title: "Review: "
+labels: ["review", "复核"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options:
+        - Confirm (after independent check)
+        - Object (with evidence)
+        - Correct a statement or date
+        - Report already-settled elsewhere
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Result issue or PR number
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Exact quote, link or counterexample
+      description: Write out the comparison; a bare opinion is not evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: What did you personally check?
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        A confirmation needs the comparison written out. A finding needs a quote, reference or counterexample.
+        Do not confirm what you did not verify. See VERIFY.md.

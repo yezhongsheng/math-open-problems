@@ -239,6 +239,20 @@ const EN = {
     "请填写悬赏问题与赏金": "Please fill in the bounty question and reward.",
     "读取失败": "Could not load",
     "暂无数据": "No data",
+    "数据来源": "Authoritative sources",
+    "全球权威数据源": "Authoritative sources",
+    "本站是策展入口，不复制其他项目的语料。下列来源的正文版权归各自作者所有，使用时请遵守其许可并署名。": "This site is a curated entry point and does not copy other corpora. Text stays with its authors; follow each licence and attribute.",
+    "需要机器裁决时，请使用下列检查器；本站自身不运行 Lean 内核，也不发布任何数学裁决。": "Use an external checker when a machine verdict is required. This site runs no Lean kernel and issues no mathematical verdict.",
+    "许可": "Licence",
+    "本站不复制语料，只做指针": "A pointer, not a copy",
+    "独立复核与协议": "Independent verification and protocol",
+    "任何结论都可以不依赖本站复核。以下文件全部是纯文本，无需密钥。": "Every conclusion can be re-checked without trusting this site. These files are plain text and need no key.",
+    "验证指南": "Verification guide",
+    "四层声明、一手来源、机器核验、积分复算、证书验签": "Four layers, primary sources, machine checks, points recomputation, certificate verification",
+    "Agent 协议": "Agent protocol",
+    "许可与引用": "Licence and citation",
+    "证书验签": "Certificate verification",
+    "离线验证 Ed25519 签名的贡献记录": "Offline verification of Ed25519-signed contribution records",
   },
 
   cats: ['All','Number Theory','Algebraic Geometry','Analysis','Mathematical Physics','Dynamical Systems','Theoretical CS','Combinatorics','Logic & Foundations'],
@@ -844,6 +858,7 @@ const EN = {
 
     "各学科": "Disciplines",
     "社区与悬赏": "Community",
+    "数据来源": "Sources",
   },
 
   /* The seven Clay Millennium Prize Problems, in the same order as MILLENNIUM in index.html */

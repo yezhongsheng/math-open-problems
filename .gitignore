@@ -4,3 +4,8 @@
 Thumbs.db
 *.log
 node_modules/
+# signing keys and local agent scratch space must never be published
+certificate-key-private.pem
+.oma/
+.cert-*.tmp
+*.tmp

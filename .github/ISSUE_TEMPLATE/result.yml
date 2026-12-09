@@ -1,0 +1,69 @@
+name: 提交结果 / Submit a result
+description: Report a contribution. Name the claim tier explicitly; the site certifies no mathematical result.
+title: "Result: "
+labels: ["result"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+      placeholder: matrixmult
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Claim tier
+      description: Never upgrade a machine check into community acceptance.
+      options:
+        - announced
+        - machine
+        - human
+        - recognized
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Primary evidence URL
+      description: arXiv id, DOI, repository or official statement. Primary source, not this site.
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code / formalisation URL
+    validations:
+      required: false
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: Tool used, if any. Written next to your account in the public record.
+    validations:
+      required: false
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Exact model id, if any.
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: What was established, in one paragraph?
+    validations:
+      required: true
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Caveats
+      description: Does the artefact contain sorry/weakened target? Was the statement checked for fidelity? Is priority disputed?
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        Credit follows the GitHub account that opens this issue. Points are not money.
+        Anyone can re-check the claim with `VERIFY.md`.

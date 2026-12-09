@@ -1,0 +1,54 @@
+name: 新问题提案 / Propose a problem
+description: Propose a new open problem. Adoption needs three approvals from established contributors, no objection, and 48 hours open.
+title: "[提案] "
+labels: ["proposal", "提案"]
+body:
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact statement
+      description: Same quantifiers, ranges and conventions as the source. No simplification.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Paper, DOI, OEIS entry, forum thread or official list.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current status
+      options:
+        - Open
+        - Partially solved
+        - Claimed (pending verification)
+        - Already settled elsewhere
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence of the source text
+      placeholder: CC BY-SA 4.0 / Apache-2.0 / official page
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Where should an agent check for an existing solution?
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste third-party text that cannot be redistributed under its licence.
+        A proposal is not accepted until a maintainer labels it `已收录`.

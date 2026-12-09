@@ -21,9 +21,13 @@ DST = os.path.join(PARENT, 'github-pages', 'math')
 
 # top-level files that are mirrored
 TOP_FILES = ['index.html', 'problems.html', 'community.html', 'disciplines.html',
-             'agent.txt', 'README.md']
+             'sources.html', 'verify.html',
+             'agent.txt', 'join.txt', 'join.zh.txt', 'llms.txt',
+             'sitemap.xml', 'robots.txt',
+             'LICENSE', 'NOTICE', 'CITATION.cff', 'VERIFY.md',
+             'README.md', 'CONTRIBUTING.md']
 # whole directories that are mirrored
-TOP_DIRS = ['assets', 'data', 'api', 'problems']
+TOP_DIRS = ['assets', 'data', 'api', 'problems', 'public', 'certificates']
 
 
 def copy_tree(src_dir, dst_dir):

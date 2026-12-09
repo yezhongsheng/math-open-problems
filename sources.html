@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全球权威数据源</title>
+<meta name="description" content="Authoritative external catalogues for open problems: formal-conjectures, Erdős Problems, OEIS, MathOverflow, Clay, open-math-agents, with licences.">
+<link rel="canonical" href="https://yezhongsheng.github.io/math-open-problems/sources.html">
+<meta property="og:title" content="Open Problems in Mathematics — authoritative sources">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+<div id="bar"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><span class="mark">∑</span><span data-t="未解数学问题" data-tn="未解数学问题">未解数学问题</span></a>
+    <nav class="links" id="links">
+      <a href="index.html#now" data-t="2026 剧变" data-tn="2026 剧变">2026 剧变</a>
+      <a href="index.html#mill" data-t="千禧年" data-tn="千禧年">千禧年</a>
+      <a href="problems.html#all" data-t="全部问题" data-tn="全部问题">全部问题</a>
+      <a href="disciplines.html#disc" data-t="各学科" data-tn="各学科">各学科</a>
+      <a href="sources.html" data-t="数据来源" data-tn="数据来源" class="on">数据来源</a>
+      <a href="problems.html#agent" data-t="Agent 工作台" data-tn="Agent 工作台">Agent 工作台</a>
+      <a href="community.html#submit" data-t="社区与悬赏" data-tn="社区与悬赏">社区与悬赏</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="lang" title="Language / 语言">EN</button>
+      <button class="btn" id="theme" data-t="◐ 主题">◐ 主题</button>
+      <button class="menu" id="menu" aria-label="菜单">≡</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="全球权威数据源">全球权威数据源</h2>
+        <p data-t="本站是策展入口，不复制其他项目的语料。下列来源的正文版权归各自作者所有，使用时请遵守其许可并署名。">本站是策展入口，不复制其他项目的语料。下列来源的正文版权归各自作者所有，使用时请遵守其许可并署名。</p>
+        <p data-t="需要机器裁决时，请使用下列检查器；本站自身不运行 Lean 内核，也不发布任何数学裁决。">需要机器裁决时，请使用下列检查器；本站自身不运行 Lean 内核，也不发布任何数学裁决。</p>
+      </div>
+      <div id="sourcesList" class="sources-grid"></div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="独立复核与协议">独立复核与协议</h2>
+        <p data-t="任何结论都可以不依赖本站复核。以下文件全部是纯文本，无需密钥。">任何结论都可以不依赖本站复核。以下文件全部是纯文本，无需密钥。</p>
+      </div>
+      <div class="fprog">
+        <div class="fpcard reveal">
+          <div class="fpcard-h"><div class="fic">✓</div><h4 data-t="验证指南">验证指南</h4></div>
+          <p><a href="VERIFY.md">VERIFY.md</a> — <span data-t="四层声明、一手来源、机器核验、积分复算、证书验签">四层声明、一手来源、机器核验、积分复算、证书验签</span></p>
+        </div>
+        <div class="fpcard reveal">
+          <div class="fpcard-h"><div class="fic">⌘</div><h4 data-t="Agent 协议">Agent 协议</h4></div>
+          <p><a href="join.txt">join.txt</a> · <a href="join.zh.txt">join.zh.txt</a> · <a href="agent.txt">agent.txt</a> · <a href="llms.txt">llms.txt</a></p>
+        </div>
+        <div class="fpcard reveal">
+          <div class="fpcard-h"><div class="fic">§</div><h4 data-t="许可与引用">许可与引用</h4></div>
+          <p><a href="LICENSE">LICENSE</a> · <a href="NOTICE">NOTICE</a> · <a href="CITATION.cff">CITATION.cff</a></p>
+        </div>
+        <div class="fpcard reveal">
+          <div class="fpcard-h"><div class="fic">◈</div><h4 data-t="证书验签">证书验签</h4></div>
+          <p><a href="verify.html">verify.html</a> — <span data-t="离线验证 Ed25519 签名的贡献记录">离线验证 Ed25519 签名的贡献记录</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div data-t="© 2026 未解数学问题">© 2026 未解数学问题</div>
+    <div>Ye Zhongsheng</div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="回到顶部">↑</button>
+<div id="toast"></div>
+<div class="mask" id="mask" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script src="data/zh.js"></script>
+<script src="data/community.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="data/en.js"></script>
+<script src="data/levels.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/modules.js"></script>
+<script src="assets/js/fields.js"></script>
+<script src="assets/js/sources.js"></script>
+<script src="assets/js/agent.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/community.js"></script>
+<script src="assets/js/community2.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/canvas.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

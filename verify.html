@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>验证贡献证书 · Verify a contribution certificate</title>
+<meta name="description" content="Offline verification of Ed25519-signed contribution certificates. Attests to the public record only, not to mathematical correctness.">
+<link rel="canonical" href="https://yezhongsheng.github.io/math-open-problems/verify.html">
+<meta property="og:title" content="Open Problems in Mathematics — certificate verification">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<style>
+  .verwrap{max-width:820px;margin:0 auto;padding:38px 22px 80px}
+  .verwrap textarea{width:100%;min-height:210px;background:rgba(127,127,127,.07);color:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+  .verwrap .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .verbox{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;word-break:break-word}
+  .ok{border-color:#2e9e6b;color:#2e9e6b}
+  .bad{border-color:#d1483c;color:#d1483c}
+  .vernote{border-left:3px solid #d99b2b;padding-left:14px;opacity:.9}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <a class="brand" href="index.html"><span class="bmark">Ω</span><span data-i18n="数学开放问题 · Open Problems">数学开放问题 · Open Problems</span></a>
+  <nav id="links">
+    <a href="index.html" data-i18n="首页|Home">首页</a>
+    <a href="problems.html" data-i18n="全部问题|Problems">全部问题</a>
+    <a href="disciplines.html" data-i18n="各学科|Disciplines">各学科</a>
+    <a href="sources.html" data-i18n="数据来源|Sources">数据来源</a>
+    <a href="community.html" data-i18n="社区与悬赏|Community">社区与悬赏</a>
+    <a href="verify.html" data-i18n="验证|Verify">验证</a>
+  </nav>
+  <button id="lang" type="button" title="中文 / English">EN</button>
+</header>
+
+<main class="verwrap">
+  <div class="reveal in">
+    <h1 data-i18n="离线验证贡献证书|Verify a contribution certificate">离线验证贡献证书</h1>
+    <p class="vernote" data-i18n="证书只证明公开贡献记录存在，不证明数学正确性，也不单独确立首次发现权。没有发布公钥时，任何证书都无效。|A certificate attests only to a public contribution record. It does not certify mathematical correctness or establish priority. With no published key, no certificate is valid.">证书只证明公开贡献记录存在，不证明数学正确性，也不单独确立首次发现权。没有发布公钥时，任何证书都无效。</p>
+    <p><a href="VERIFY.md" data-i18n="完整验证指南|Full verification guide">完整验证指南</a> · <a href="CITATION.cff">CITATION.cff</a> · <a href="LICENSE">LICENSE</a></p>
+  </div>
+
+  <div class="reveal in">
+    <h2 data-i18n="粘贴证书 JSON|Paste certificate JSON">粘贴证书 JSON</h2>
+    <textarea id="cert" spellcheck="false" placeholder='{"certificate":{...},"signature_b64url":"..."}'></textarea>
+    <div class="btnrow">
+      <button id="go" type="button" data-i18n="验证签名|Verify signature">验证签名</button>
+      <button id="pick" type="button" data-i18n="选择本地文件|Choose file">选择本地文件</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div id="out" class="verbox" data-i18n="等待输入…|Waiting for input…">等待输入…</div>
+  </div>
+
+  <div class="reveal in">
+    <h2 data-i18n="如何签发|How to issue">如何签发</h2>
+    <pre><code>python3 tools/certify.py genkey
+python3 tools/certify.py sign --id riemann --handle alice \
+    --kind first-solution --pr &lt;result-issue-url&gt; --date 2026-12-09
+node tools/verify-cert.mjs certificates/riemann-alice.json</code></pre>
+    <p data-i18n="私钥只存在于维护者本机，永不进入仓库。本站不发放奖金，也不认证数学结果。|The private key stays on the maintainer's machine and is never committed. The site pays no prize and certifies no mathematical result.">私钥只存在于维护者本机，永不进入仓库。本站不发放奖金，也不认证数学结果。</p>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/yezhongsheng/math-open-problems" rel="noopener">GitHub</a> ·
+  <a href="agent.txt">agent.txt</a> · <a href="join.txt">join.txt</a> ·
+  <a href="api/sources.json">sources.json</a> · <a href="NOTICE">NOTICE</a>
+</footer>
+
+<script>
+(function(){
+  var lang='zh';
+  var pairs=new WeakMap();
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var p=el.getAttribute('data-i18n').split('|');
+    pairs.set(el,p); el.textContent=p[0];
+  });
+  function setLang(l){
+    lang=l;
+    document.documentElement.lang=(l==='en'?'en':'zh-CN');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var p=pairs.get(el); el.textContent=p[l==='en'?1:0];
+    });
+    document.getElementById('lang').textContent=(l==='en'?'中文':'EN');
+    if(document.getElementById('out').dataset.done) document.getElementById('out').textContent=document.getElementById('out').dataset.done;
+  }
+  document.getElementById('lang').addEventListener('click',function(){setLang(lang==='zh'?'en':'zh')});
+
+  function canon(v){
+    if(v===null||typeof v!=='object') return JSON.stringify(v);
+    if(Array.isArray(v)) return '['+v.map(canon).join(',')+']';
+    return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canon(v[k])}).join(',')+'}';
+  }
+  function b64u(s){var x=atob(s.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+  function say(msg,bad){
+    var o=document.getElementById('out');
+    o.dataset.done=msg; o.textContent=msg;
+    o.className='verbox '+(bad?'bad':'ok');
+  }
+  async function verify(txt){
+    let cert;
+    try{cert=JSON.parse(txt)}catch(e){say(lang==='en'?'Invalid JSON: '+e.message:'JSON 解析失败：'+e.message,true);return}
+    // Fetch the published public key; a 404 means no key, hence no valid certificate.
+    let res;
+    try{res=await fetch('public/certificate-key.json',{cache:'no-store'})}catch(e){say('Cannot read public/certificate-key.json',true);return}
+    if(!res.ok){
+      say(lang==='en'?'No public key has been published, so no certificate is currently valid.'
+                    :'尚未发布签名公钥，因此当前没有任何有效证书。',true);
+      return;
+    }
+    let pub;
+    try{pub=await res.json()}catch(e){say('Bad public key file',true);return}
+    if(pub.alg!=='Ed25519'||typeof crypto.subtle==='undefined'||!crypto.subtle.importKey){
+      say(lang==='en'?'Browser Ed25519 is unavailable. Use: node tools/verify-cert.mjs <file>'
+                    :'浏览器不支持 Ed25519，请改用：node tools/verify-cert.mjs <文件>',true);
+      return;
+    }
+    var payload={}, sig='';
+    Object.keys(cert).forEach(function(k){if(k!=='signature_b64url'&&k!=='warning')payload[k]=cert[k]});
+    sig=cert.signature_b64url||'';
+    try{
+      var key=await crypto.subtle.importKey('raw',b64u(pub.public_key_b64url),{name:'Ed25519'},false,['verify']);
+      var ok=await crypto.subtle.verify('Ed25519',key,b64u(sig),new TextEncoder().encode(canon(payload)));
+      if(!ok){say(lang==='en'?'INVALID signature — do not trust this certificate.':'签名无效，请勿信任该证书。',true);return}
+      var c=cert.certificate||{};
+      say((lang==='en'?'VALID signature: ':'签名有效：')+[c.problem,c.handle,c.kind,c.date].filter(Boolean).join(' / ')+
+          '\n'+(lang==='en'?'Scope: public contribution record only. Not a correctness or priority claim.'
+                          :'范围：仅证明公开贡献记录，不证明正确性或首次发现权。'),false);
+    }catch(e){
+      say((lang==='en'?'Verification failed: ':'验证失败：')+e.message,true);
+    }
+  }
+  document.getElementById('go').addEventListener('click',function(){verify(document.getElementById('cert').value)});
+  document.getElementById('pick').addEventListener('click',function(){document.getElementById('file').click()});
+  document.getElementById('file').addEventListener('change',function(e){
+    var f=e.target.files[0]; if(!f)return;
+    var r=new FileReader(); r.onload=function(){document.getElementById('cert').value=r.result;verify(r.result)}; r.readAsText(f);
+  });
+})();
+</script>
+</body>
+</html>

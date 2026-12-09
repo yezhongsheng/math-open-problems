@@ -1,0 +1,539 @@
+{
+ "generated": "2026-12-09",
+ "note_zh": "这些是简报中已列出的子步骤，不是机器裁决过的独立任务；领取方式与整题相同。",
+ "note_en": "These are sub-steps already listed in the briefs, not machine-adjudicated tasks. Claim them like a whole problem.",
+ "count": 59,
+ "steps": [
+  {
+   "id": "riemann.S1",
+   "problem": "riemann",
+   "title_zh": "Independent kernel re-verification",
+   "title_en": "Recompile all 175 187 modules, have two mutually independent kernels accept them, and compare the core theorems propositionally against the public statement.",
+   "state": "done",
+   "brief": "problems/riemann.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20riemann.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "riemann.S2",
+   "problem": "riemann",
+   "title_zh": "Human review of the theta-lifting chain",
+   "title_en": "Check that the iterated theta lifting acts on the right auxiliary variety, and that the simulation of zero multiplicities is faithful.",
+   "state": "open",
+   "brief": "problems/riemann.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20riemann.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "riemann.S3",
+   "problem": "riemann",
+   "title_zh": "Fidelity audit of the statement",
+   "title_en": "Check that the formalised goal matches the Riemann hypothesis under the community standard definition — the step most often skipped, and the most fatal one.",
+   "state": "open",
+   "brief": "problems/riemann.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20riemann.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "riemann.S4",
+   "problem": "riemann",
+   "title_zh": "A compressed version for human readers",
+   "title_en": "Produce a version a mathematician can read from the start, so the argument is understood and not merely trusted.",
+   "state": "partial",
+   "brief": "problems/riemann.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20riemann.S4%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "abc.S1",
+   "problem": "abc",
+   "title_zh": "Fill in the 41 sorry placeholders",
+   "title_en": "Every file ends with theorem statement : Statement := sorry; the proof bodies are entirely missing.",
+   "state": "open",
+   "brief": "problems/abc.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20abc.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "abc.S2",
+   "problem": "abc",
+   "title_zh": "Formalise the key definitions",
+   "title_en": "Definitions such as the genus of a curve, Kodaira dimension, Néron models, Faltings heights, conductors and Shimura varieties are currently written by hand inside the files, so Lean cannot check that they mean what they are supposed to.",
+   "state": "open",
+   "brief": "problems/abc.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20abc.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "abc.S3",
+   "problem": "abc",
+   "title_zh": "Cross-check against the Mochizuki route",
+   "title_en": "IUT and the new statements describe different objects; one has to judge independently whether the two point at the same proposition.",
+   "state": "open",
+   "brief": "problems/abc.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20abc.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "abc.S4",
+   "problem": "abc",
+   "title_zh": "Re-check at the numerical and certificate level",
+   "title_en": "Rubinstein's Draft 0.5 has been transcribed statement by statement; each statement still needs an independent re-check.",
+   "state": "partial",
+   "brief": "problems/abc.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20abc.S4%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "navier.S1",
+   "problem": "navier",
+   "title_zh": "Supply the interval-arithmetic certificate",
+   "title_en": "The unforced version is missing the computational certificate and the interval-arithmetic program verifying the conditions; without them reproduction cannot be claimed.",
+   "state": "open",
+   "brief": "problems/navier.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20navier.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "navier.S2",
+   "problem": "navier",
+   "title_zh": "Rebuild the patched Lean package",
+   "title_en": "The repository README states plainly that the patched Lean package has not been rebuilt.",
+   "state": "open",
+   "brief": "problems/navier.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20navier.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "navier.S3",
+   "problem": "navier",
+   "title_zh": "Separate the forced and unforced statements",
+   "title_en": "They are two different conclusions and must be stated separately in both the paper and the formalisation artefacts.",
+   "state": "done",
+   "brief": "problems/navier.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20navier.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "navier.S4",
+   "problem": "navier",
+   "title_zh": "The Clay procedure",
+   "title_en": "Enter refereed publication, wait two years, and pass the test of general acceptance — the problem page still reads Active.",
+   "state": "open",
+   "brief": "problems/navier.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20navier.S4%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hodge.S1",
+   "problem": "hodge",
+   "title_zh": "Full review of sign conventions",
+   "title_en": "Audit the sign convention on every geometric operation — the direct lesson of the October 2026 withdrawal.",
+   "state": "done",
+   "brief": "problems/hodge.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hodge.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hodge.S2",
+   "problem": "hodge",
+   "title_zh": "Separate the CM case from the full conjecture",
+   "title_en": "Every artefact must explicitly state that the coverage is CM abelian varieties, not arbitrary smooth complex projective varieties.",
+   "state": "partial",
+   "brief": "problems/hodge.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hodge.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hodge.S3",
+   "problem": "hodge",
+   "title_zh": "Independent review of the human proof",
+   "title_en": "The hand-written proof by van Hoften and Sempliner still needs independent refereeing; Milne wrote the survey of its structure.",
+   "state": "open",
+   "brief": "problems/hodge.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hodge.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hodge.S4",
+   "problem": "hodge",
+   "title_zh": "Formalisation",
+   "title_en": "OpenAI's CM Hodge result was not formalised; the Lean side is still a blank.",
+   "state": "open",
+   "brief": "problems/hodge.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hodge.S4%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "jacobi.S1",
+   "problem": "jacobi",
+   "title_zh": "Faithfulness of the formalised statement",
+   "title_en": "All three Lean formalisations prove that this particular three-variable map is not injective; one must confirm the map matches the counterexample as described.",
+   "state": "done",
+   "brief": "problems/jacobi.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20jacobi.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "jacobi.S2",
+   "problem": "jacobi",
+   "title_zh": "Axiom-dependency check on the main theorem",
+   "title_en": "Confirmed to depend only on propext, Classical.choice and Quot.sound, with no reliance on sorryAx.",
+   "state": "done",
+   "brief": "problems/jacobi.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20jacobi.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "jacobi.S3",
+   "problem": "jacobi",
+   "title_zh": "Independent reproduction",
+   "title_en": "Verified in sympy, Singular and PARI/GP with a negative control.",
+   "state": "done",
+   "brief": "problems/jacobi.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20jacobi.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "jacobi.S4",
+   "problem": "jacobi",
+   "title_zh": "Community review",
+   "title_en": "The implications for the Jacobian conjecture still need independent assessment by algebraic geometers.",
+   "state": "open",
+   "brief": "problems/jacobi.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20jacobi.S4%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "skolem.S1",
+   "problem": "skolem",
+   "title_zh": "Supply the proofs",
+   "title_en": "SkolemProblem.lean (183 lines) and SkolemPositivity.lean (215 lines) both end with sorry.",
+   "state": "open",
+   "brief": "problems/skolem.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20skolem.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "skolem.S2",
+   "problem": "skolem",
+   "title_zh": "Bridge the low-order cases to the general case",
+   "title_en": "Decidability is known for second-order matrices; the obstacle in passing to the general case needs pinning down.",
+   "state": "open",
+   "brief": "problems/skolem.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20skolem.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "skolem.S3",
+   "problem": "skolem",
+   "title_zh": "Relation to undecidability results",
+   "title_en": "The exact link to Hilbert's tenth problem, refuted by Matiyasevich in 1970, needs to be established.",
+   "state": "open",
+   "brief": "problems/skolem.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20skolem.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "quantumgravity.S1",
+   "problem": "quantumgravity",
+   "title_zh": "统一框架",
+   "title_en": "在低能极限同时恢复广义相对论与标准模型",
+   "state": "open",
+   "brief": "problems/quantumgravity.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20quantumgravity.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "quantumgravity.S2",
+   "problem": "quantumgravity",
+   "title_zh": "黑洞信息",
+   "title_en": "给出幺正的霍金辐射谱与 Page 曲线的微观解释",
+   "state": "partial",
+   "brief": "problems/quantumgravity.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20quantumgravity.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "quantumgravity.S3",
+   "problem": "quantumgravity",
+   "title_zh": "可检验预言",
+   "title_en": "提出可在现有或近未来实验设备上判别的效应",
+   "state": "open",
+   "brief": "problems/quantumgravity.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20quantumgravity.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "proteinfolding.S1",
+   "problem": "proteinfolding",
+   "title_zh": "结构预测",
+   "title_en": "单链静态结构的近实验精度预测",
+   "state": "done",
+   "brief": "problems/proteinfolding.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20proteinfolding.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "proteinfolding.S2",
+   "problem": "proteinfolding",
+   "title_zh": "复合物与动态",
+   "title_en": "核酸、配体与柔性构象集合的可靠预测",
+   "state": "partial",
+   "brief": "problems/proteinfolding.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20proteinfolding.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "proteinfolding.S3",
+   "problem": "proteinfolding",
+   "title_zh": "功能设计",
+   "title_en": "从头设计可复用且高活性的催化与结合蛋白",
+   "state": "partial",
+   "brief": "problems/proteinfolding.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20proteinfolding.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "p_vs_np_equiv.S1",
+   "problem": "p_vs_np_equiv",
+   "title_zh": "归约链",
+   "title_en": "建立单向函数与各类密码原语的等价关系",
+   "state": "done",
+   "brief": "problems/p_vs_np_equiv.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20p_vs_np_equiv.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "p_vs_np_equiv.S2",
+   "problem": "p_vs_np_equiv",
+   "title_zh": "电路下界",
+   "title_en": "突破自然证明屏障得到一般电路下界",
+   "state": "open",
+   "brief": "problems/p_vs_np_equiv.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20p_vs_np_equiv.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "p_vs_np_equiv.S3",
+   "problem": "p_vs_np_equiv",
+   "title_zh": "分离结论",
+   "title_en": "证明或否证 P 与 NP 的分离",
+   "state": "open",
+   "brief": "problems/p_vs_np_equiv.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20p_vs_np_equiv.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "matrixmult.S1",
+   "problem": "matrixmult",
+   "title_zh": "上界构造",
+   "title_en": "用张量约化与组合方法降低指数",
+   "state": "partial",
+   "brief": "problems/matrixmult.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20matrixmult.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "matrixmult.S2",
+   "problem": "matrixmult",
+   "title_zh": "下界证明",
+   "title_en": "证明 omega 严格大于 2 或排除 2",
+   "state": "open",
+   "brief": "problems/matrixmult.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20matrixmult.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "matrixmult.S3",
+   "problem": "matrixmult",
+   "title_zh": "障碍刻画",
+   "title_en": "确定现有激光方法的能力边界",
+   "state": "partial",
+   "brief": "problems/matrixmult.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20matrixmult.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "qec_threshold.S1",
+   "problem": "qec_threshold",
+   "title_zh": "阈值定理",
+   "title_en": "在独立噪声下证明容错可行性",
+   "state": "done",
+   "brief": "problems/qec_threshold.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20qec_threshold.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "qec_threshold.S2",
+   "problem": "qec_threshold",
+   "title_zh": "数值估计",
+   "title_en": "在具体码族与噪声模型下计算阈值",
+   "state": "partial",
+   "brief": "problems/qec_threshold.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20qec_threshold.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "qec_threshold.S3",
+   "problem": "qec_threshold",
+   "title_zh": "最优性证明",
+   "title_en": "给出阈值上确界的严格刻画",
+   "state": "open",
+   "brief": "problems/qec_threshold.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20qec_threshold.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "mechdesign.S1",
+   "problem": "mechdesign",
+   "title_zh": "单参数情形",
+   "title_en": "给出多项式时间最优机制",
+   "state": "done",
+   "brief": "problems/mechdesign.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20mechdesign.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "mechdesign.S2",
+   "problem": "mechdesign",
+   "title_zh": "多参数难解性",
+   "title_en": "证明一般环境中的 NP 难与不可近似性",
+   "state": "partial",
+   "brief": "problems/mechdesign.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20mechdesign.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "mechdesign.S3",
+   "problem": "mechdesign",
+   "title_zh": "复杂度分类",
+   "title_en": "完整刻画最优机制的复杂度类",
+   "state": "open",
+   "brief": "problems/mechdesign.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20mechdesign.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "consciousness.S1",
+   "problem": "consciousness",
+   "title_zh": "相关物定位",
+   "title_en": "找到与意识水平稳定共变的脑区",
+   "state": "partial",
+   "brief": "problems/consciousness.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20consciousness.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "consciousness.S2",
+   "problem": "consciousness",
+   "title_zh": "因果判别",
+   "title_en": "区分必要条件与充分条件",
+   "state": "open",
+   "brief": "problems/consciousness.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20consciousness.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "consciousness.S3",
+   "problem": "consciousness",
+   "title_zh": "理论裁决",
+   "title_en": "用预注册实验区分竞争理论",
+   "state": "partial",
+   "brief": "problems/consciousness.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20consciousness.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "sealevel.S1",
+   "problem": "sealevel",
+   "title_zh": "观测约束",
+   "title_en": "用卫星与现场数据限定质量损失速率",
+   "state": "done",
+   "brief": "problems/sealevel.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20sealevel.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "sealevel.S2",
+   "problem": "sealevel",
+   "title_zh": "机制建模",
+   "title_en": "耦合海洋强迫与冰架崩解",
+   "state": "partial",
+   "brief": "problems/sealevel.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20sealevel.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "sealevel.S3",
+   "problem": "sealevel",
+   "title_zh": "临界点判定",
+   "title_en": "确定不可逆退缩的阈值与不可逆性",
+   "state": "open",
+   "brief": "problems/sealevel.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20sealevel.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hubbard_afm.S1",
+   "problem": "hubbard_afm",
+   "title_zh": "基态有序",
+   "title_en": "证明半填充二分格上的长程反铁磁序",
+   "state": "done",
+   "brief": "problems/hubbard_afm.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hubbard_afm.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hubbard_afm.S2",
+   "problem": "hubbard_afm",
+   "title_zh": "有限温转变",
+   "title_en": "确定奈尔温度与临界指数",
+   "state": "partial",
+   "brief": "problems/hubbard_afm.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hubbard_afm.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "hubbard_afm.S3",
+   "problem": "hubbard_afm",
+   "title_zh": "掺杂相图",
+   "title_en": "解析条纹相与超导相的竞争关系",
+   "state": "open",
+   "brief": "problems/hubbard_afm.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20hubbard_afm.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "kardashev.S1",
+   "problem": "kardashev",
+   "title_zh": "加速段",
+   "title_en": "在地面激光功率约束下达到目标速度",
+   "state": "partial",
+   "brief": "problems/kardashev.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20kardashev.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "kardashev.S2",
+   "problem": "kardashev",
+   "title_zh": "巡航防护",
+   "title_en": "解决星际介质与尘埃高速碰撞",
+   "state": "open",
+   "brief": "problems/kardashev.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20kardashev.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "kardashev.S3",
+   "problem": "kardashev",
+   "title_zh": "减速与返回",
+   "title_en": "在目标端实现可控减速或往返",
+   "state": "open",
+   "brief": "problems/kardashev.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20kardashev.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "aging_hallmarks.S1",
+   "problem": "aging_hallmarks",
+   "title_zh": "标志归纳",
+   "title_en": "建立跨组织的衰老标志框架",
+   "state": "done",
+   "brief": "problems/aging_hallmarks.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20aging_hallmarks.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "aging_hallmarks.S2",
+   "problem": "aging_hallmarks",
+   "title_zh": "因果判别",
+   "title_en": "区分驱动通路与伴随变化",
+   "state": "partial",
+   "brief": "problems/aging_hallmarks.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20aging_hallmarks.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "aging_hallmarks.S3",
+   "problem": "aging_hallmarks",
+   "title_zh": "临床验证",
+   "title_en": "证明干预可延长健康寿命且安全",
+   "state": "open",
+   "brief": "problems/aging_hallmarks.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20aging_hallmarks.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "causal_id.S1",
+   "problem": "causal_id",
+   "title_zh": "识别理论",
+   "title_en": "给出完备的可识别性判定算法",
+   "state": "done",
+   "brief": "problems/causal_id.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20causal_id.S1%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "causal_id.S2",
+   "problem": "causal_id",
+   "title_zh": "估计方法",
+   "title_en": "构造高维情形下稳健的估计量",
+   "state": "partial",
+   "brief": "problems/causal_id.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20causal_id.S2%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  },
+  {
+   "id": "causal_id.S3",
+   "problem": "causal_id",
+   "title_zh": "图结构学习",
+   "title_en": "从观测数据可靠恢复因果图",
+   "state": "open",
+   "brief": "problems/causal_id.txt",
+   "claim_url": "https://github.com/yezhongsheng/math-open-problems/issues/new?template=claim.yml&title=%5B%E8%AE%A4%E9%A2%86%5D%20causal_id.S3%20%C2%B7%20%3Chandle%3E&labels=claim,%E8%AE%A4%E9%A2%86"
+  }
+ ]
+}
