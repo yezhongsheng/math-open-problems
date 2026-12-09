@@ -1,0 +1,127 @@
+==========================================================================
+BRIEF: 杨–米尔斯存在性与质量间隙  /  Yang–Mills Existence and Mass Gap
+==========================================================================
+id:            yangmills
+field:         数学物理  /  Mathematical Physics
+source:        克雷千禧年  /  Clay Millennium
+status:        部分解决  /  Partially solved
+difficulty:    level 92/100  (heuristic, see api/levels.json)
+prize:         100 万美元
+proposed:      1954 by 杨振宁 / Robert Mills
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/yangmills.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/yangmills.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 能否严格构造四维量子杨–米尔斯场论，并证明其谱中存在「质量间隙」——即最低激发能量严格大于零？
+
+[EN] Can one rigorously construct a four-dimensional quantum Yang–Mills field theory and prove that its spectrum has a "mass gap" — that the lowest excitation energy is strictly positive?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它是标准模型的数学骨架。物理学家普遍相信质量间隙存在（夸克禁闭就是它的表现），但从未被严格证明。
+
+[EN] It is the mathematical skeleton of the Standard Model. Physicists broadly believe the mass gap exists (quark confinement is its manifestation), but it has never been rigorously proved.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 杨–米尔斯存在性问题问：非abelian 规范场论在 4 维时是否存在非平凡的、满足 Wightman 公理的量子场论；质量间隙问题问：Yang–Mills 方程的平凡解周围是否存在质量间隙非零的谱。OpenAI 2026-10 公布的是四维量子场论的存在性构造——通过公理化 Wightman 的方法在 4 维构造出一个满足全部公理的模型，并给出质量间隙的候选构造。David Gross 牵头的专家小组 11-10 发布首份评估报告，结论是 Wightman 公理构造成立，但明确指出未证明质量间隙，也未证明无限体积极限的唯一性。
+
+[EN] The existence question asks whether a non-abelian gauge field theory in four dimensions admits a nontrivial quantum field theory satisfying the Wightman axioms; the mass gap question asks whether the spectrum around the trivial solution of the Yang–Mills equations has a positive gap. What OpenAI announced in October 2026 is a construction of existence in four dimensions: an axiomatic approach that builds a model satisfying all the Wightman axioms in dimension four, together with a candidate construction for the mass gap. The expert panel led by David Gross released its first assessment on 11 November, concluding that the Wightman construction holds, while stating explicitly that neither the mass gap nor the uniqueness of the infinite-volume limit has been proved.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Yang–Mills 评估组仓库公开了评估 1（首份评估报告）及配套代码与后续提交记录。评估流程包括：逐条核对 OpenAI 的构造是否满足 Wightman 公理、检查无限体积极限的构造是否良定义、以及对质量间隙主张的独立分析。评估结论明确分层——「存在性」已成立（形式化可核验），「质量间隙」未成立，「极限唯一性」未成立。Lean 侧目前的形式化主要集中在辅助构造与公理的一致性层面，完整四维规范场论的形式化远未完成。
+
+[EN] The Yang–Mills assessment group's repository publishes Assessment 1 (the first assessment report) with accompanying code and a record of subsequent submissions. The evaluation checks, axiom by axiom, whether OpenAI's construction satisfies the Wightman axioms, whether the infinite-volume-limit construction is well defined, and analyses the mass-gap claim independently. The conclusion is explicitly layered: "existence" holds (and is machine-checkable), "mass gap" does not, "uniqueness of the limit" does not. On the Lean side, current formalisation covers auxiliary constructions and axiom consistency; a complete formalisation of a four-dimensional gauge field theory is far from done.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 「存在性构造通过了评估」被大量报道成「杨–米尔斯问题已解决」。千禧年问题有两半，评估明确只清了其中一半。
+
+[EN] "The existence construction passed the audit" is routinely reported as "the Yang–Mills problem is solved". The Millennium problem has two halves; the audit explicitly cleared only one.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 二维、三维情形已有严格结果
+  - 格点规范理论的数值证据充分支持质量间隙
+  - 四维 SU(2) 情形尚无严格的数学构造
+
+  (EN)
+  - The two- and three-dimensional cases have rigorous results
+  - Numerical evidence from lattice gauge theory strongly supports the mass gap
+  - For four-dimensional SU(2) there is still no rigorous mathematical construction
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026-10-26：OpenAI 宣布在含规范场与费米子的四维量子场论存在性上取得成果，纯杨–米尔斯理论是其中一个部分，材料先交给 David Gross 牵头的专家小组整理
+  - 2026-11-10：小组公开对 10 月 28 日提交版本的首份评估及配套代码，认为该版本能从四维 Wilson 格点规范理论的尺度极限构造满足 Wightman 公理的相对论量子场论，适用于任意单紧规范群；清洁构建、公理审计与 Comparator 检查通过
+  - 评估同时明确：这没有证明质量间隙，也没有证明无限体积极限的唯一性（沿不同极限序列得到的理论是否一致）
+  - 小组仓库还列出 OpenAI 的 11 月 4 日提交，以及 Alpöge 与 Sussman 的 11 月 15 日提交，两者均标为 work in progress
+
+  (EN)
+  - 2026-10-26: OpenAI announces results on the existence of four-dimensional quantum field theories containing gauge fields and fermions; pure Yang–Mills theory is one part of it, and the material was handed to the expert panel led by David Gross
+  - 2026-11-10: the panel publishes its first assessment of the 28 October submission, with accompanying code, judging that this version constructs a relativistic quantum field theory satisfying the Wightman axioms from the scaling limit of a four-dimensional Wilson lattice gauge theory, for any compact simple gauge group; clean build, axiom audit and comparator checks pass
+  - The assessment states plainly that this does not prove the mass gap and does not prove uniqueness of the infinite-volume limit (whether different limit sequences give the same theory)
+  - The panel repository also lists OpenAI's 4 November submission and a 15 November submission from Alpöge and Sussman, both marked work in progress
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Yang & Mills (1954) — Conservation of isotopic spin and isotopic gauge invariance  ·  Physical Review 96
+  * Wightman (1964) — The problem of the existence of a local relativistic field theory  ·  Phys. Rev. 135
+  * OpenAI (2026) — Material on the existence of four-dimensional quantum field theory  ·  github.com/yang-mills-group/YM
+  * Yang–Mills Group (2026) — Assessment 1 (first assessment report)  ·  github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * OpenAI (2026) — Paper on the existence of four-dimensional quantum field theory
+      https://github.com/openai/math
+    * Yang–Mills assessment group (2026) — Assessment 1 (first assessment report)
+      https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf
+    * Wightman (1964) — The existence of a local relativistic field theory
+      (cited in Phys. Rev. 135)
+    * Jaffe & Witten (1985) — Quantum field theory and the Jones polynomial
+      (cited in Commun. Math. Phys. 121)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Yang–Mills assessment group
+    https://github.com/yang-mills-group/YM
+    The assessment report and companion code of the expert panel led by David Gross
+  * OpenAI math repository
+    https://github.com/openai/math
+    Material on the existence of four-dimensional quantum field theory
+  * Lean · Relativistic field theory
+    https://github.com/leanprover-community/mathlib4
+    Algebraic and representation-theoretic foundations for the Wightman axioms
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"yangmills\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 杨–米尔斯存在性与质量间隙 / Yang–Mills Existence and Mass Gap
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/yangmills-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

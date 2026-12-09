@@ -1,0 +1,143 @@
+==========================================================================
+BRIEF: ABC 猜想  /  ABC Conjecture
+==========================================================================
+id:            abc
+field:         数论  /  Number Theory
+source:        Erdős Problems  /  Erdős Problems
+status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
+difficulty:    level 79/100  (heuristic, see api/levels.json)
+proposed:      1985 by Joseph Oesterlé / David Masser
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/abc.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/abc.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 若 a + b = c 且三者互素，则 c 通常不会远大于 a、b 各自素因子幂的乘积（根基 rad(abc)）。
+
+[EN] If a + b = c with a, b, c pairwise coprime, then c is usually not much larger than the product of the prime powers dividing a and b (the radical rad(abc)).
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它威力惊人：一旦成立，费马大定理（大指数情形）、莫德尔猜想的强化版等大批结果都能得到实质性加强，被称为「数论的总开关」。
+
+[EN] Its power is startling: if true it substantially strengthens Fermat's Last Theorem for large exponents, strong forms of Mordell's conjecture, and many other results. It is called the "master switch of number theory".
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] abc 猜想说：对两两互素的正整数 a+b=c，若 ε>0，则 c ≤ K_ε·rad(abc)^(1+ε)，其中 rad 是三个数所有不同素因子的乘积。核心直觉是加法与乘法之间存在刚性约束：若 a、b 的素因子都很"稀疏"（只由高次幂构成），那么 a+b=c 很难同样稀疏。望月新一 2012 年的 IUT 用"宇宙际 Teichmüller 理论"试图建立这种刚性，2018 年 Scholze 与 Stix 指出其核心推论存在无法修补的逻辑鸿沟。Alpöge 2026 年 12 月的声明称通过"找到一个正确的定义"一举统一了 abc 及其数域推广、有效 Roth/Mordell、Vojta 等一系列结果。
+
+[EN] The abc conjecture says: for pairwise coprime positive integers with a + b = c and any ε > 0, one has c ≤ K_ε·rad(abc)^(1+ε), where rad is the product of the distinct primes dividing abc. The core intuition is a rigidity constraint between addition and multiplication: if the prime factors of a and b are "sparse" (built from high powers), then a + b = c is very unlikely to be sparse too. Shinichi Mochizuki's 2012 IUT papers tried to build that rigidity through "inter-universal Teichmüller theory"; in 2018 Scholze and Stix showed that a central corollary has a logical gap that cannot be patched. Alpöge's December 2026 announcement claims that "finding the right definition" unified abc and its number-field generalisations, effective Roth/Mordell, Vojta and a series of other results.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Alpöge 于 2026-12-07 发布 statements_only.tar.gz，含 41 个 Lean 4 文件、7 424 行，全部以 import Mathlib 开头，形式化 abc（数域上统一版、一阶最优、含 Szpiro）、有效 Roth、有效子空间定理、有效 Mordell/Faltings、Shafarevich、Vojta、Bombieri–Lang、Zilber–Pink、Skolem 可判定性、挠点猜想、Serre 一致性、Fueter–Pólya 等陈述。关键事实：每个文件都以 theorem statement : Statement := sorry 结尾——即只给出了陈述，没有任何证明。Mathlib 中缺少曲线亏格、Kodaira 维数、Néron 模型、Faltings 高度、导子、Shimura 簇等定义，这些定义是手写在文件里的，作者也承认"Lean 做不到"自动验证定义是否符合本意。滑铁卢大学 Michael Rubinstein 撰写的 Draft 0.5 笔记把 41 个文件逐一译成常规记号，并明确写道："Nothing on this page is evidence that the statements are true."
+
+[EN] On 2026-12-07 Alpöge released statements_only.tar.gz containing 41 Lean 4 files totalling 7 424 lines, each beginning with import Mathlib, formalising the statements of abc over number fields (unified and first-order optimal, including Szpiro), effective Roth and the effective subspace theorem, effective Mordell/Faltings, Shafarevich, Vojta, Bombieri–Lang, Zilber–Pink, Skolem decidability, the torsion conjecture, Serre uniformity, and Fueter–Pólya. The crucial fact: every file ends with theorem statement : Statement := sorry — statements only, no proofs at all. Mathlib lacks definitions for curve genus, Kodaira dimension, Néron models, Faltings heights, conductors and Shimura varieties; these are written by hand inside the files, and the author concedes that Lean "cannot" check that the definitions match his intent. Michael Rubinstein of the University of Waterloo transcribed all 41 files into conventional notation in his Draft 0.5 notes and wrote explicitly: "Nothing on this page is evidence that the statements are true."
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 「41 个 Lean 文件、7 424 行」听起来像已完成形式化，其实每个文件都以 sorry 结尾——只有陈述，没有证明。只有陈述的发布对规划与工具有用，对真伪不构成任何证据。
+
+[EN] "41 Lean files, 7 424 lines" sounds like a formalised proof. It is not: every file ends in sorry. Statements-only releases are useful for planning and for building tooling, but they establish nothing about truth.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [ ] 1. Fill in the 41 sorry placeholders
+      Every file ends with theorem statement : Statement := sorry; the proof bodies are entirely missing.
+  [ ] 2. Formalise the key definitions
+      Definitions such as the genus of a curve, Kodaira dimension, Néron models, Faltings heights, conductors and Shimura varieties are currently written by hand inside the files, so Lean cannot check that they mean what they are supposed to.
+  [ ] 3. Cross-check against the Mochizuki route
+      IUT and the new statements describe different objects; one has to judge independently whether the two point at the same proposition.
+  [~] 4. Re-check at the numerical and certificate level
+      Rubinstein's Draft 0.5 has been transcribed statement by statement; each statement still needs an independent re-check.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 2012 年望月新一发布四篇「宇宙际 Teichmüller 理论」（IUT）预印本，约 500 页，宣称证明 abc
+  - 2018 年 Peter Scholze 与 Jakob Stix 赴京都讨论后发布报告《Why abc is still a conjecture》，指出推论 3.12 存在无法修补的逻辑鸿沟
+  - 2021 年论文发表于 PRIMS（望月本人为主编），引发关于审稿独立性的批评
+  - 2023 年 7 月 Dwango 创始人川上伸生悬赏 100 万美元，征集首篇指出 IUT 实质漏洞的同行评议论文
+
+  (EN)
+  - 2012: Shinichi Mochizuki releases four "inter-universal Teichmüller theory" (IUT) preprints, roughly 500 pages, claiming a proof of abc
+  - 2018: Peter Scholze and Jakob Stix publish "Why abc is still a conjecture" after discussions in Kyoto, pointing out an unpatchable logical gap in Corollary 3.12
+  - 2021: the papers appear in PRIMS (edited by Mochizuki himself), prompting criticism of editorial independence
+  - July 2023: Dwango founder Nobuo Kawakami offers a one-million-dollar prize for the first peer-reviewed paper identifying a substantive flaw in IUT
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025 年 10 月望月从京都大学数理解析研究所发表报告，为 IUT 理论辩护并回应批评
+  - Kirti Joshi 的框架声称沿望月路线得到 abc 证明，但同样未获独立接受
+  - 2026-03-31 宣布的 LANA 项目（ZEN University）把 IUT 理论重组为可转写为 Lean 的形式；7 月中期报告称对 IUT 是否证明了 abc 持保留态度
+  - LANA 阶段性结论：定理 3.11 到推论 3.12 之间的逻辑转换目前「不可形式化」，但暂不作最终定论，并指出望月对该点的解释近期已开始变化
+  - 2026-12-07：Anthropic 的 Levent Alpöge 宣称与匿名合作者借助 Claude 得到数域上统一、一阶最优的 abc 猜想及 Szpiro 猜想，公开 41 个 Lean 文件共 7 424 行，仅含定理陈述且含 sorry 占位符，完整证明尚未公开
+
+  (EN)
+  - October 2025: Mochizuki publishes a report from the Institute for Advanced Study at Kyoto University defending IUT and answering the criticism
+  - Kirti Joshi's framework claims a proof of abc along Mochizuki's route, but has likewise not been independently accepted
+  - 2026-03-31: the LANA project (ZEN University) announces a reorganisation of IUT into a form transcribable into Lean; its mid-year report is explicitly reserved about whether IUT actually proves abc
+  - LANA's interim conclusion: the logical step from Theorem 3.11 to Corollary 3.12 is currently "not formalisable", without a final verdict, noting that Mochizuki's explanation of this point has begun to change recently
+  - 2026-12-07: Levent Alpöge of Anthropic announces that he and an as-yet unnamed collaborator used Claude heavily to obtain a unified, first-order-optimal abc conjecture over number fields together with the Szpiro conjecture, releasing 41 Lean files of 7 424 lines that contain only theorem statements with sorry placeholders; the complete proof is not public
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Oesterlé (1988) — Nouvelles approches du « théorème » de Fermat  ·  Séminaire Bourbaki
+  * Masser (1985) — Open problems  ·  Proc. Symp. Analytic Number Theory
+  * Mochizuki (2012) — Inter-universal Teichmüller Theory I–IV  ·  Preprint, Kyoto University
+  * Scholze & Stix (2018) — Why abc is still a conjecture  ·  Public report
+  * Alpöge (2026) — abc and Vojta conjectures: announced results and Lean statements  ·  alpo.ge/statements_only.tar.gz
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Oesterlé & Masser (1985) — abc conjecture (original formulation)
+      
+    * Mochizuki (2012) — Introduction to inter-universal Teichmüller theory
+      (cited in arXiv:1212.5601)
+    * Scholze & Stix (2018) — Why abc is still a conjecture
+      https://arxiv.org/abs/1806.05212
+    * Rubinstein (2026) — Line-by-line commentary on Alpöge’s 41 Lean statement files (Draft 0.5)
+      
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * alpo.ge/statements_only.tar.gz
+    http://alpo.ge/statements_only.tar.gz
+    41 Lean 4 statement files, 7 424 lines, all ending with sorry
+  * alpoge-lean-statements
+    https://huggingface.co/datasets/nielsr/alpoge-lean-statements
+    A 41-file mirror on HuggingFace, checkable with lake env lean
+  * Formal Conjectures
+    https://github.com/leanprover-community/formal-conjectures
+    A community library of formalised conjectures, including many Erdős statements
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"abc\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] ABC 猜想 / ABC Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/abc-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

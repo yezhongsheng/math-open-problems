@@ -1,0 +1,103 @@
+{
+ "id": "cramer",
+ "zh": "Cramér 猜想",
+ "en": "Cramér's Conjecture",
+ "field": "数论",
+ "field_en": "Number Theory",
+ "source": "经典教科书",
+ "source_en": "Classical",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 17,
+ "prize": null,
+ "year": 1936,
+ "proposed_by": "Harald Cramér",
+ "proposed_by_zh": "Harald Cramér",
+ "statement": {
+  "zh": "第 n 个素数与下一个素数之间的间隙，是否被 (ln p_n)² 控制？",
+  "en": "Is the gap between the n-th prime and the next one controlled by (ln p_n)²?"
+ },
+ "why_it_matters": {
+  "zh": "它给出素数间隙的精细预测，比黎曼猜想隐含的估计还要强，是概率数论的重要基准。",
+  "en": "It gives a fine-grained prediction of prime gaps, stronger than the estimate implicit in the Riemann hypothesis, and serves as a benchmark for probabilistic number theory."
+ },
+ "key_idea": {
+  "zh": "Cramér 猜想说：素数间隔 p_{n+1} − p_n = O((log p_n)²)，具体预测该间隔不超过 (log p_n)²。与之竞争的 RH 蕴含素数间隔 p_{n+1}−p_n = O(√p_n log p_n)，弱得多；而 RH 加上更强的 Montgomery–Huxley 假设才给出 Cramér 量级。Cramér 还提出了一个更精细的模型（泊松分布型），并据此估计素数密度 e^{√(log n)} 量级的偏差。数十年来发现的素数间隔记录（如 1995 年的 282 倍素数间隔）仍在 Cramér 界的宽松范围内。",
+  "en": "Cramér's conjecture says the gap p_{n+1} − p_n = O((log p_n)²), predicting concretely that the gap never exceeds (log p_n)². The competing bound implied by RH is p_{n+1} − p_n = O(√p_n log p_n), far weaker; it takes RH plus the stronger Montgomery–Huxley hypothesis to reach Cramér's scale. Cramér also proposed a finer Poisson-type model and used it to estimate deviations at density e^(√(log n)). Decades of record prime gaps, such as the 282-fold gap found in 1995, remain comfortably inside Cramér's bound."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 有素数间隔上界与相关渐近的形式化，包括 Bertrand 定理（p_{n+1} < 2p_n）与素数计数函数的性质；但 (log p)² 级别的间隔上界尚无形式化证明。相关的更强结论如 Erdős–Rankin 关于大间隔构造（间隔可达 (1−o(1)) log p log p log log p / (log log log p)²）也未形式化。Cramér 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述。",
+  "en": "Mathlib4 contains formalised upper bounds on prime gaps and related asymptotics, including Bertrand's postulate (p_{n+1} < 2p_n) and properties of the prime counting function, but no formalised proof of a (log p)²-scale gap bound. Stronger related constructions such as Erdős–Rankin large gaps — reaching (1−o(1))·log p·log log p·log log log p/(log log log p)² — are likewise not formalised. Cramér's conjecture has a formalised statement in the Lean community's Formal Conjectures repository."
+ },
+ "pitfalls": {
+  "zh": "Cramér 猜想蕴含孪生素数猜想，反向并不成立。而 1995 年 282 倍的素数间隔完全落在 Cramér 界内——大间隔不是反例。",
+  "en": "Cramér's conjecture implies the twin prime conjecture; the converse does not follow. And record gaps of 282× are perfectly consistent with Cramér's bound — large gaps are not counterexamples."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "无条件最好的上界仍是 x^0.525 量级（Baker–Harman–Pintz）",
+   "1976 年已证明存在无穷多个「异常大」的间隙，但下界与猜想的 (ln p)² 相去甚远",
+   "若 Cramér 猜想成立，则孪生素数猜想也成立"
+  ],
+  "en": [
+   "The best unconditional upper bound remains at the x^0.525 scale (Baker–Harman–Pintz)",
+   "1976: infinitely many \"exceptionally large\" gaps were proved, but the lower bound is far from Cramér's (ln p)²",
+   "If Cramér's conjecture holds, the twin prime conjecture follows"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026 年黎曼猜想的证明声明若成立，可推出间隙不超过 O(√p · log p)，仍弱于猜想"
+  ],
+  "en": [
+   "If the announced Riemann hypothesis proof holds, one gets gaps bounded by O(√p · log p) — still weaker than the conjecture"
+  ]
+ },
+ "references": [
+  {
+   "author": "Cramér (1936)",
+   "title": "On the order of magnitude of the difference between consecutive prime numbers",
+   "venue": "Acta Arithmetica 2"
+  },
+  {
+   "author": "Baker, Harman, Pintz (2001)",
+   "title": "The difference between consecutive primes, II",
+   "venue": "Proc. London Math. Soc. 83"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Cramér (1920)",
+   "note": "On the order of magnitude of the difference between consecutive prime numbers",
+   "url": "",
+   "citation": "Acta Arith. 1"
+  },
+  {
+   "title": "Baker, Harman & Pintz (2001)",
+   "note": "The difference between consecutive primes, II",
+   "url": "",
+   "citation": "Proc. LMS 83"
+  },
+  {
+   "title": "Erdős & Rankin (1938)",
+   "note": "On the difference of consecutive primes",
+   "url": "",
+   "citation": "J. LMS 13"
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Prime Gaps",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Formalised results on upper bounds for prime gaps"
+  },
+  {
+   "title": "Formal Conjectures",
+   "url": "https://github.com/leanprover-community/formal-conjectures",
+   "note": "A formal statement of Cramér’s conjecture"
+  }
+ ],
+ "brief_text": "problems/cramer.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-cramer"
+}

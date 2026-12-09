@@ -1,0 +1,112 @@
+==========================================================================
+BRIEF: 梅森素数是否有无穷多个  /  Infinitude of Mersenne Primes
+==========================================================================
+id:            mersenne
+field:         数论  /  Number Theory
+source:        经典教科书  /  Classical
+status:        未解决  /  Unsolved
+difficulty:    level 4/100  (heuristic, see api/levels.json)
+proposed:      1644 by Marin Mersenne
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/mersenne.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/mersenne.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 形如 2^p − 1 的素数（梅森素数）是否有无穷多个？
+
+[EN] Are there infinitely many primes of the form 2^p − 1 (Mersenne primes)?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 梅森素数与偶完全数一一对应，所以它同时决定了完全数是否有无穷多个。此外它也是已知最大素数的主要来源。
+
+[EN] Mersenne primes correspond one-to-one to even perfect numbers, so they decide whether there are infinitely many perfect numbers. They are also the main source of the largest known primes.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 梅森素数是 2^p−1 形式（p 为素数）的素数。2^n−1 在 n 为合数时必为合数（因为 2^ab−1 可被 2^a−1 整除），故只需考察素数指数 p。判定 2^p−1 是否素数用 Lucas–Lehmer 检验：在一处模 2^p 的二次剩余域中迭代 s_{n+1}=s_n²−2，若经过 p−2 步回到 4 则为素数。要证明无穷多个梅森素数存在极难：目前所有已知例子都是偶然发现的，没有控制指数分布的有效工具。
+
+[EN] A Mersenne prime is a prime of the form 2^p − 1 with p prime. Since 2^n − 1 is composite whenever n is composite (because 2^ab − 1 is divisible by 2^a − 1), only prime exponents need be considered. Primality of 2^p − 1 is decided by the Lucas–Lehmer test: iterate s_{n+1} = s_n² − 2 in a quadratic-residue ring modulo 2^p; if after p − 2 steps the sequence returns to 4, the number is prime. Proving infinitude is extremely hard: every known example was found by accident, and no tool controls the distribution of exponents.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Mathlib4 中有 Lucas–Lehmer 检验的形式化：对给定素数 p，检验 2^p−1 的素性已被证明，并在可计算意义上完成核验；也有梅森素数与偶完全数之间的双向刻画（2^p−1 为素数 ⟺ 2^(p−1)(2^p−1) 为完全数）。但"存在无穷多个梅森素数"这一猜想本身尚无形式化证明，属于典型的"计算已核验、猜想未攻克"状态。
+
+[EN] Mathlib4 contains a formalised Lucas–Lehmer test: for a given prime p, the primality of 2^p − 1 is proved and checked in the computable sense. There is also the two-way characterisation between Mersenne primes and even perfect numbers (2^p − 1 prime ⟺ 2^(p−1)(2^p−1) perfect). The infinitude conjecture itself is not formally proved — a textbook case of "verified computationally, conjecture untouched".
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] Lucas–Lehmer 检验证明的是某一个具体的 2^p−1 是素数，对下一个毫无保证。「已检验到 p = X」与「存在无穷多个」是两回事。
+
+[EN] The Lucas–Lehmer test proves a specific 2^p − 1 is prime; it says nothing about the next one. "Checked for p up to X" and "infinitely many exist" are unrelated statements.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 目前已知 52 个梅森素数
+  - 最大的是 2^136279841 − 1，共 41 024 320 位数字，2024 年 10 月由 Luke Durant 借助 GPU 云算力发现
+  - GIMPS 分布式计算项目持续运行，联网设备超过 300 万台
+
+  (EN)
+  - 52 Mersenne primes are currently known
+  - The largest is 2^136279841 − 1 with 41 024 320 digits, found in October 2024 by Luke Durant using GPU cloud computing
+  - The GIMPS distributed computing project keeps running with more than three million networked machines
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 截至 2026 年 12 月，仍未发现第 53 个梅森素数
+  - 启发式模型预测有无穷多个，但始终没有证明
+
+  (EN)
+  - As of December 2026, no 53rd Mersenne prime has been found
+  - Heuristic models predict infinitely many, but there is still no proof
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Mersenne (1644) — Cogitata physico-mathematica  ·  Paris
+  * GIMPS project — Great Internet Mersenne Prime Search  ·  mersenne.org
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Lucas (1878) — Théorie des fonctions numériques simplement périodiques
+      (cited in J. de Math. Pures Appl. 6)
+    * Mersenne (1644) — Proposition 1348
+      (cited in Les Nouveaux Éléments de Géométrie)
+    * Dubner (1983) — A new approach to the factorization of M_p
+      (cited in Math. Comp. 41)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Lucas–Lehmer
+    https://github.com/leanprover-community/mathlib4
+    Formalised checks of the Lucas–Lehmer test for Mersenne primes
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"mersenne\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 梅森素数是否有无穷多个 / Infinitude of Mersenne Primes
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/mersenne-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

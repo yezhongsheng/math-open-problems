@@ -1,0 +1,1440 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "repository": "https://github.com/yezhongsheng/math-open-problems",
+ "count": 25,
+ "fields": [
+  "数论",
+  "动力系统",
+  "逻辑与基础",
+  "分析",
+  "数学物理",
+  "代数几何",
+  "理论计算机",
+  "组合"
+ ],
+ "sources": [
+  "克雷千禧年",
+  "经典教科书",
+  "Erdős Problems",
+  "希尔伯特 23 问题",
+  "社区提出",
+  "Green 100 问题",
+  "Smale 第 16 问题",
+  "OEIS 数列",
+  "Kourovka 笔记"
+ ],
+ "problems": [
+  {
+   "id": "riemann",
+   "zh": "黎曼猜想",
+   "en": "Riemann Hypothesis",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 100,
+   "prize": "100 万美元",
+   "year": 1859,
+   "proposed_by": "Bernhard Riemann",
+   "proposed_by_zh": "Bernhard Riemann",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Alpöge (2026)",
+     "note": "Remark on the Riemann Hypothesis (four-page author note)",
+     "url": "https://alpo.ge/remark.pdf",
+     "citation": null
+    },
+    {
+     "title": "Lean / Mathlib community statement",
+     "note": "Verification announcement for the formalised Riemann hypothesis proof",
+     "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+     "citation": null
+    },
+    {
+     "title": "Sutherland (2026)",
+     "note": "GRH verification log (compilation log and kernel re-check)",
+     "url": "https://math.mit.edu/~drew/grh",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Alpöge · GRH formalisation",
+     "url": "https://github.com/alpoege/grh",
+     "note": "About 17.37 million lines of Lean 4, in 14 compressed volumes"
+    },
+    {
+     "title": "Anthropic formal-math",
+     "url": "https://github.com/anthropics/formal-math",
+     "note": "Formal material for the ETH refutation and for GRH"
+    },
+    {
+     "title": "Lean Mathlib4",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "The shared mathematics library behind every formalisation here"
+    },
+    {
+     "title": "MIT · Sutherland verification log",
+     "url": "https://math.mit.edu/~drew/grh",
+     "note": "The compilation and kernel verification log published by Andrew Sutherland: all 175 187 modules compile, and two independent kernels accept the full derived proof."
+    },
+    {
+     "title": "Alpöge · four-page note on the Riemann hypothesis",
+     "url": "https://alpo.ge/remark.pdf",
+     "note": "A short PDF in which the author explains the method and structure of the proof, with pointers to the Stepanov method and iterated theta lifting."
+    }
+   ],
+   "brief": "problems/riemann.txt",
+   "json": "api/problems/riemann.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-riemann"
+  },
+  {
+   "id": "goldbach",
+   "zh": "哥德巴赫猜想",
+   "en": "Goldbach's Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 25,
+   "prize": null,
+   "year": 1742,
+   "proposed_by": "Christian Goldbach",
+   "proposed_by_zh": "Christian Goldbach",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Helfgott (2013)",
+     "note": "The ternary Goldbach problem is solved",
+     "url": "https://arxiv.org/abs/1501.05021",
+     "citation": null
+    },
+    {
+     "title": "Li & Liu",
+     "note": "On the Goldbach Conjecture (conditional result 1+1.9)",
+     "url": "https://arxiv.org/abs/2407.09454",
+     "citation": null
+    },
+    {
+     "title": "Chen Jingrun (1973)",
+     "note": "On the representation of a large even integer as the sum of a prime and the product of at most two primes",
+     "url": "",
+     "citation": "Sci. Sinica 16"
+    }
+   ],
+   "code": [
+    {
+     "title": "calr3/ternary-goldbach",
+     "url": "https://github.com/calr3/ternary-goldbach",
+     "note": "194 000 lines of Lean 4 on the cde-moebius branch, zero sorry"
+    },
+    {
+     "title": "conditional-goldbach-lean",
+     "url": "https://github.com/subfish-zhou/conditional-goldbach-lean",
+     "note": "275 Lean files / 30 739 lines, including an independent audit page"
+    },
+    {
+     "title": "Mathlib4 · Goldbach",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Foundational theorems on prime distribution and sieve methods"
+    }
+   ],
+   "brief": "problems/goldbach.txt",
+   "json": "api/problems/goldbach.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-goldbach"
+  },
+  {
+   "id": "twin",
+   "zh": "孪生素数猜想",
+   "en": "Twin Prime Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "Erdős Problems",
+   "source_en": "Erdős Problems",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 33,
+   "prize": null,
+   "year": 1846,
+   "proposed_by": "Alphonse de Polignac",
+   "proposed_by_zh": "Alphonse de Polignac",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Zhang (2014)",
+     "note": "Bounded gaps between primes",
+     "url": "https://arxiv.org/abs/1312.7742",
+     "citation": null
+    },
+    {
+     "title": "Maynard (2015)",
+     "note": "Small gaps between primes",
+     "url": "https://arxiv.org/abs/1408.5110",
+     "citation": null
+    },
+    {
+     "title": "Polymath (2014)",
+     "note": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+     "url": "https://arxiv.org/abs/1407.4897",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Prime Gaps",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalisation of Baker–Hales and of the existence of prime gaps"
+    }
+   ],
+   "brief": "problems/twin.txt",
+   "json": "api/problems/twin.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-twin"
+  },
+  {
+   "id": "collatz",
+   "zh": "考拉兹猜想",
+   "en": "Collatz Conjecture",
+   "field": "动力系统",
+   "field_en": "Dynamical Systems",
+   "source": "Erdős Problems",
+   "source_en": "Erdős Problems",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 29,
+   "prize": null,
+   "year": 1937,
+   "proposed_by": "Lothar Collatz",
+   "proposed_by_zh": "Lothar Collatz",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Tao (2019)",
+     "note": "Almost all orbits of the Collatz map attain almost bounded values",
+     "url": "https://arxiv.org/abs/1909.03562",
+     "citation": null
+    },
+    {
+     "title": "Lagarias (1985)",
+     "note": "The computational complexity of simulating Collatz maps",
+     "url": "https://arxiv.org/abs/chao-dyn/0503639",
+     "citation": null
+    },
+    {
+     "title": "Terras (1976)",
+     "note": "A stopping time problem on the positive integers",
+     "url": "https://arxiv.org/abs/math/0611040",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Collatz",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "The formal definition of the Collatz map and finite-step verification"
+    },
+    {
+     "title": "Lean kernel security advisory",
+     "url": "https://github.com/leanprover/lean4",
+     "note": "Fixes for the kernel vulnerabilities of 2026 and the new independent checkers"
+    },
+    {
+     "title": "OpenAI · irrationality of Catalan’s constant",
+     "url": "https://github.com/openai/math",
+     "note": "The proof manuscript for the irrationality of Catalan’s constant (G)."
+    }
+   ],
+   "brief": "problems/collatz.txt",
+   "json": "api/problems/collatz.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-collatz"
+  },
+  {
+   "id": "oddperfect",
+   "zh": "奇完全数是否存在",
+   "en": "Existence of Odd Perfect Numbers",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 21,
+   "prize": null,
+   "year": null,
+   "proposed_by": "Ancient Greece",
+   "proposed_by_zh": "古希腊时期",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Euler (1747)",
+     "note": "De formis a + b = c + c^2 …",
+     "url": "",
+     "citation": "the classical characterisation of the shape of odd perfect numbers"
+    },
+    {
+     "title": "Touchard (1953)",
+     "note": "On a theorem of Th. Chowla",
+     "url": "",
+     "citation": "Bull. Soc. Math. France 81"
+    },
+    {
+     "title": "Nielsen (2015)",
+     "note": "Odd perfect numbers have at least ten distinct prime factors",
+     "url": "",
+     "citation": "Math. Comp. 84"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Perfect Numbers",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Definition of perfect numbers and the theorems on even perfect numbers"
+    }
+   ],
+   "brief": "problems/oddperfect.txt",
+   "json": "api/problems/oddperfect.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-oddperfect"
+  },
+  {
+   "id": "mersenne",
+   "zh": "梅森素数是否有无穷多个",
+   "en": "Infinitude of Mersenne Primes",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 4,
+   "prize": null,
+   "year": 1644,
+   "proposed_by": "Marin Mersenne",
+   "proposed_by_zh": "Marin Mersenne",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Lucas (1878)",
+     "note": "Théorie des fonctions numériques simplement périodiques",
+     "url": "",
+     "citation": "J. de Math. Pures Appl. 6"
+    },
+    {
+     "title": "Mersenne (1644)",
+     "note": "Proposition 1348",
+     "url": "",
+     "citation": "Les Nouveaux Éléments de Géométrie"
+    },
+    {
+     "title": "Dubner (1983)",
+     "note": "A new approach to the factorization of M_p",
+     "url": "",
+     "citation": "Math. Comp. 41"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Lucas–Lehmer",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalised checks of the Lucas–Lehmer test for Mersenne primes"
+    }
+   ],
+   "brief": "problems/mersenne.txt",
+   "json": "api/problems/mersenne.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-mersenne"
+  },
+  {
+   "id": "abc",
+   "zh": "ABC 猜想",
+   "en": "ABC Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "Erdős Problems",
+   "source_en": "Erdős Problems",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 79,
+   "prize": null,
+   "year": 1985,
+   "proposed_by": "Joseph Oesterlé / David Masser",
+   "proposed_by_zh": "Joseph Oesterlé / David Masser",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Oesterlé & Masser (1985)",
+     "note": "abc conjecture (original formulation)",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Mochizuki (2012)",
+     "note": "Introduction to inter-universal Teichmüller theory",
+     "url": "",
+     "citation": "arXiv:1212.5601"
+    },
+    {
+     "title": "Scholze & Stix (2018)",
+     "note": "Why abc is still a conjecture",
+     "url": "https://arxiv.org/abs/1806.05212",
+     "citation": null
+    },
+    {
+     "title": "Rubinstein (2026)",
+     "note": "Line-by-line commentary on Alpöge’s 41 Lean statement files (Draft 0.5)",
+     "url": "",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "alpo.ge/statements_only.tar.gz",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "note": "41 Lean 4 statement files, 7 424 lines, all ending with sorry"
+    },
+    {
+     "title": "alpoge-lean-statements",
+     "url": "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+     "note": "A 41-file mirror on HuggingFace, checkable with lake env lean"
+    },
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "A community library of formalised conjectures, including many Erdős statements"
+    }
+   ],
+   "brief": "problems/abc.txt",
+   "json": "api/problems/abc.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-abc"
+  },
+  {
+   "id": "continuum",
+   "zh": "连续统假设",
+   "en": "Continuum Hypothesis",
+   "field": "逻辑与基础",
+   "field_en": "Logic & Foundations",
+   "source": "希尔伯特 23 问题",
+   "source_en": "Hilbert's Problems",
+   "status": "indep",
+   "status_en": "Independently proved",
+   "level": 67,
+   "prize": null,
+   "year": 1900,
+   "proposed_by": "David Hilbert (Problem 1)",
+   "proposed_by_zh": "David Hilbert（第 1 问题）",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Gödel (1940)",
+     "note": "The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory",
+     "url": "",
+     "citation": "Monatshefte für Math. 32"
+    },
+    {
+     "title": "Cohen (1963)",
+     "note": "The independence of the continuum hypothesis",
+     "url": "",
+     "citation": "PNAS 50"
+    },
+    {
+     "title": "Shoenfield (1978)",
+     "note": "Axiom of choice",
+     "url": "",
+     "citation": "§4A consistency argument"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Set Theory",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "ZFC foundations and set-theoretic constructions"
+    }
+   ],
+   "brief": "problems/continuum.txt",
+   "json": "api/problems/continuum.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-continuum"
+  },
+  {
+   "id": "legendre",
+   "zh": "勒让德猜想",
+   "en": "Legendre's Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 1,
+   "prize": null,
+   "year": 1808,
+   "proposed_by": "Adrien-Marie Legendre",
+   "proposed_by_zh": "Adrien-Marie Legendre",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Legendre (1798)",
+     "note": "Essai sur la théorie des nombres",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Oppermann (1882)",
+     "note": "X. Neues Theorem",
+     "url": "",
+     "citation": "Z. Math. Phys. 21"
+    },
+    {
+     "title": "Baker–Harman–Pintz (2001)",
+     "note": "The difference between consecutive primes, II",
+     "url": "",
+     "citation": "Proc. LMS 83"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Prime Gaps",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalisation of prime gaps and of Bertrand’s postulate"
+    },
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "Formal statements of the Legendre and Oppermann conjectures"
+    }
+   ],
+   "brief": "problems/legendre.txt",
+   "json": "api/problems/legendre.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-legendre"
+  },
+  {
+   "id": "eulerconst",
+   "zh": "欧拉常数 γ 是否无理",
+   "en": "Irrationality of Euler–Mascheroni Constant",
+   "field": "分析",
+   "field_en": "Analysis",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 38,
+   "prize": null,
+   "year": 1735,
+   "proposed_by": "Leonhard Euler",
+   "proposed_by_zh": "Leonhard Euler",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Euler (1735)",
+     "note": "De progressionibus transcendentibus",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Apéry (1978)",
+     "note": "Irrationalité de ζ(2) et ζ(3)",
+     "url": "",
+     "citation": "Astérisque 61"
+    },
+    {
+     "title": "Sun (2026)",
+     "note": "Catalan's constant is irrational",
+     "url": "https://arxiv.org/abs/2609.04176",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math · lean/docs/005.md",
+     "url": "https://github.com/openai/math",
+     "note": "Lean formalisation notes and the comparator challenge for the irrationality of Catalan’s constant"
+    },
+    {
+     "title": "Mathlib4 · Harmonic Numbers",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formal definitions of harmonic numbers and of Euler’s constant"
+    }
+   ],
+   "brief": "problems/eulerconst.txt",
+   "json": "api/problems/eulerconst.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-eulerconst"
+  },
+  {
+   "id": "erdosstraus",
+   "zh": "Erdős–Straus 猜想",
+   "en": "Erdős–Straus Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "Erdős Problems",
+   "source_en": "Erdős Problems",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 8,
+   "prize": null,
+   "year": 1948,
+   "proposed_by": "Paul Erdős / Ernst Straus",
+   "proposed_by_zh": "Paul Erdős / Ernst Straus",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Erdős & Straus (1950)",
+     "note": "On the rational solutions of x⁻¹+y⁻¹+z⁻¹=1",
+     "url": "",
+     "citation": "Acta Arith. 3"
+    },
+    {
+     "title": "Mordell (1967)",
+     "note": "On the covering of spheres",
+     "url": "",
+     "citation": "Acta Arith. 14"
+    },
+    {
+     "title": "Modak, Muzzambi & Voight (2017)",
+     "note": "On the Erdos-Straus conjecture",
+     "url": "https://arxiv.org/abs/1707.07972",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Rationals and decidability",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Exact rational arithmetic supporting decide-based proofs"
+    },
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "A formal statement of the Erdős–Straus conjecture"
+    },
+    {
+     "title": "AlphaProof Nexus",
+     "url": "https://arxiv.org/abs/2605.22763",
+     "note": "DeepMind’s large-scale formal-proof search benchmark, which includes this entry"
+    }
+   ],
+   "brief": "problems/erdosstraus.txt",
+   "json": "api/problems/erdosstraus.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-erdosstraus"
+  },
+  {
+   "id": "cramer",
+   "zh": "Cramér 猜想",
+   "en": "Cramér's Conjecture",
+   "field": "数论",
+   "field_en": "Number Theory",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 17,
+   "prize": null,
+   "year": 1936,
+   "proposed_by": "Harald Cramér",
+   "proposed_by_zh": "Harald Cramér",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Cramér (1920)",
+     "note": "On the order of magnitude of the difference between consecutive prime numbers",
+     "url": "",
+     "citation": "Acta Arith. 1"
+    },
+    {
+     "title": "Baker, Harman & Pintz (2001)",
+     "note": "The difference between consecutive primes, II",
+     "url": "",
+     "citation": "Proc. LMS 83"
+    },
+    {
+     "title": "Erdős & Rankin (1938)",
+     "note": "On the difference of consecutive primes",
+     "url": "",
+     "citation": "J. LMS 13"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Prime Gaps",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalised results on upper bounds for prime gaps"
+    },
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "A formal statement of Cramér’s conjecture"
+    }
+   ],
+   "brief": "problems/cramer.txt",
+   "json": "api/problems/cramer.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-cramer"
+  },
+  {
+   "id": "navier",
+   "zh": "纳维–斯托克斯存在性与光滑性",
+   "en": "Navier–Stokes Existence and Smoothness",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 96,
+   "prize": "100 万美元",
+   "year": 1822,
+   "proposed_by": "Navier / Stokes",
+   "proposed_by_zh": "Navier / Stokes",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "OpenAI (2026)",
+     "note": "The 166-page paper proving Navier–Stokes (forced case, directions C and D)",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "Alpöge & Buckmaster (2026)",
+     "note": "Unforced finite-time blow-up paper (79 pages)",
+     "url": "https://github.com/tristanbuckmaster/navier-stokes",
+     "citation": null
+    },
+    {
+     "title": "Buckmaster & Vicol (2019)",
+     "note": "Nonuniqueness of weak solutions to the Navier–Stokes equation",
+     "url": "",
+     "citation": "Ann. Math. 189"
+    },
+    {
+     "title": "Luo & Xin (2021)",
+     "note": "Nonuniqueness of weak solutions for the Navier–Stokes equation in ℝ³",
+     "url": "",
+     "citation": "Science 372"
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math repository",
+     "url": "https://github.com/openai/math",
+     "note": "The Lean formalisation of the forced Navier–Stokes blow-up"
+    },
+    {
+     "title": "Alpöge & Buckmaster repository",
+     "url": "https://github.com/tristanbuckmaster/navier-stokes",
+     "note": "Companion material for the 79-page paper; the computation certificates and interval-arithmetic programs are not included yet"
+    },
+    {
+     "title": "Mathlib4 · Navier–Stokes basics",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Basic formalisation of the Navier–Stokes equations and regularity"
+    }
+   ],
+   "brief": "problems/navier.txt",
+   "json": "api/problems/navier.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-navier"
+  },
+  {
+   "id": "yangmills",
+   "zh": "杨–米尔斯存在性与质量间隙",
+   "en": "Yang–Mills Existence and Mass Gap",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 92,
+   "prize": "100 万美元",
+   "year": 1954,
+   "proposed_by": "Chen-Ning Yang / Robert Mills",
+   "proposed_by_zh": "杨振宁 / Robert Mills",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "OpenAI (2026)",
+     "note": "Paper on the existence of four-dimensional quantum field theory",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "Yang–Mills assessment group (2026)",
+     "note": "Assessment 1 (first assessment report)",
+     "url": "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf",
+     "citation": null
+    },
+    {
+     "title": "Wightman (1964)",
+     "note": "The existence of a local relativistic field theory",
+     "url": "",
+     "citation": "Phys. Rev. 135"
+    },
+    {
+     "title": "Jaffe & Witten (1985)",
+     "note": "Quantum field theory and the Jones polynomial",
+     "url": "",
+     "citation": "Commun. Math. Phys. 121"
+    }
+   ],
+   "code": [
+    {
+     "title": "Yang–Mills assessment group",
+     "url": "https://github.com/yang-mills-group/YM",
+     "note": "The assessment report and companion code of the expert panel led by David Gross"
+    },
+    {
+     "title": "OpenAI math repository",
+     "url": "https://github.com/openai/math",
+     "note": "Material on the existence of four-dimensional quantum field theory"
+    },
+    {
+     "title": "Lean · Relativistic field theory",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Algebraic and representation-theoretic foundations for the Wightman axioms"
+    }
+   ],
+   "brief": "problems/yangmills.txt",
+   "json": "api/problems/yangmills.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-yangmills"
+  },
+  {
+   "id": "hodge",
+   "zh": "霍奇猜想",
+   "en": "Hodge Conjecture",
+   "field": "代数几何",
+   "field_en": "Algebraic Geometry",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 88,
+   "prize": "100 万美元",
+   "year": 1950,
+   "proposed_by": "W. V. D. Hodge",
+   "proposed_by_zh": "W. V. D. Hodge",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "OpenAI (2026)",
+     "note": "Manuscript on the rational Hodge conjecture for CM abelian varieties",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "van Hoften & Sempliner (2026)",
+     "note": "A proof of the Hodge conjecture written along the OpenAI route",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Milne (2026)",
+     "note": "Survey of the CM Hodge conjecture proof",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Lefschetz (1949)",
+     "note": "Sur les variétés de dimension 3 dont l'homologie est nulle",
+     "url": "",
+     "citation": "Proc. Nat. Acad. Sci. 35"
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math repository",
+     "url": "https://github.com/openai/math",
+     "note": "Hodge conjecture manuscripts and withdrawal records; includes the classification of 372 result families"
+    },
+    {
+     "title": "Mathlib4 · Algebraic geometry",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "The torus and Hodge theory foundations needed for the formalisation"
+    }
+   ],
+   "brief": "problems/hodge.txt",
+   "json": "api/problems/hodge.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-hodge"
+  },
+  {
+   "id": "bsd",
+   "zh": "伯奇与斯温纳顿–戴雅猜想",
+   "en": "Birch and Swinnerton-Dyer Conjecture",
+   "field": "代数几何",
+   "field_en": "Algebraic Geometry",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 83,
+   "prize": "100 万美元",
+   "year": 1965,
+   "proposed_by": "Birch / Swinnerton-Dyer",
+   "proposed_by_zh": "Birch / Swinnerton-Dyer",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "OpenAI (2026)",
+     "note": "Manuscript proving the full leading-term BSD formula",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "Birch & Swinnerton-Dyer (1965)",
+     "note": "Notes on elliptic curves (II)",
+     "url": "",
+     "citation": "J. Reine Angew. Math. 220"
+    },
+    {
+     "title": "Gross & Zagier (1986)",
+     "note": "Heegner points and derivatives of L-series",
+     "url": "",
+     "citation": "Invent. Math. 84"
+    },
+    {
+     "title": "Kolyvagin (1988)",
+     "note": "Finiteness of E(Q) and Ш for a subclass of Weil curves",
+     "url": "",
+     "citation": "Izv. Akad. Nauk"
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math repository",
+     "url": "https://github.com/openai/math",
+     "note": "BSD proof manuscript and the lean/ formalisation modules"
+    },
+    {
+     "title": "Lean · Elliptic curves",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Existing infrastructure for elliptic curve groups, Selmer groups and L-functions"
+    }
+   ],
+   "brief": "problems/bsd.txt",
+   "json": "api/problems/bsd.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-bsd"
+  },
+  {
+   "id": "pvsnp",
+   "zh": "P 对 NP 问题",
+   "en": "P versus NP",
+   "field": "理论计算机",
+   "field_en": "Theoretical CS",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 75,
+   "prize": "100 万美元",
+   "year": 1971,
+   "proposed_by": "Stephen Cook",
+   "proposed_by_zh": "Stephen Cook",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Cook (1971)",
+     "note": "The complexity of theorem-proving procedures",
+     "url": "",
+     "citation": "STOC"
+    },
+    {
+     "title": "Levin (1973)",
+     "note": "Universal search problems",
+     "url": "",
+     "citation": "TOMS"
+    },
+    {
+     "title": "OpenAI (2026)",
+     "note": "Proof of the Unique Games Conjecture (UGC)",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "Williams (2018)",
+     "note": "Faster all-pairs shortest paths via circuit complexity",
+     "url": "",
+     "citation": "SODA"
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math repository",
+     "url": "https://github.com/openai/math",
+     "note": "Formal material for the UGC proof"
+    },
+    {
+     "title": "Mathlib4 · Computability",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalisation of complexity classes, computability and Cook–Levin"
+    }
+   ],
+   "brief": "problems/pvsnp.txt",
+   "json": "api/problems/pvsnp.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-pvsnp"
+  },
+  {
+   "id": "hilbert16",
+   "zh": "希尔伯特第 16 问题",
+   "en": "Hilbert's 16th Problem",
+   "field": "动力系统",
+   "field_en": "Dynamical Systems",
+   "source": "希尔伯特 23 问题",
+   "source_en": "Hilbert's Problems",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 50,
+   "prize": null,
+   "year": 1900,
+   "proposed_by": "David Hilbert",
+   "proposed_by_zh": "David Hilbert",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Hilbert (1891)",
+     "note": "Über die stetige Abbildung einer Linie auf ein Flächenstück",
+     "url": "",
+     "citation": "Math. Ann. 38"
+    },
+    {
+     "title": "Benoist (2005)",
+     "note": "Courbes réelles séparables et décomposables en familles de Segre",
+     "url": "",
+     "citation": "C. R. Acad. Sci. 338"
+    },
+    {
+     "title": "Mukhin & Colliot-Thélène (2020)",
+     "note": "Real algebraic curves with Abelian quotients",
+     "url": "",
+     "citation": "Math. Ann. 378"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Real Algebraic Geometry",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Basic formalisation of real algebraic curves, genus and branch number"
+    }
+   ],
+   "brief": "problems/hilbert16.txt",
+   "json": "api/problems/hilbert16.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-hilbert16"
+  },
+  {
+   "id": "langlands",
+   "zh": "朗兰兹纲领",
+   "en": "Langlands Program",
+   "field": "代数几何",
+   "field_en": "Algebraic Geometry",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 46,
+   "prize": null,
+   "year": 1967,
+   "proposed_by": "Robert Langlands",
+   "proposed_by_zh": "Robert Langlands",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Langlands (1967)",
+     "note": "Letter to Weil",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Drinfeld (1974)",
+     "note": "Moduli of Drinfeld towers",
+     "url": "",
+     "citation": "Izv. Akad. Nauk"
+    },
+    {
+     "title": "Lafforgue (2002)",
+     "note": "La conjecture de Fontaine–Mazur",
+     "url": "",
+     "citation": "J. Amer. Math. Soc. 15"
+    },
+    {
+     "title": "Alpöge (2026)",
+     "note": "Candidate notion of absolute shtuka (Lean statement)",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "alpo.ge/statements_only.tar.gz",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "note": "Statement files covering absolute shtuka, Lang–Silverman, effective Zilber–Pink and more"
+    },
+    {
+     "title": "alpoge-lean-statements",
+     "url": "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+     "note": "A 41-file mirror that can be inspected directly"
+    },
+    {
+     "title": "Mathlib4 · Number Theory",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Infrastructure for automorphic representations, L-functions and algebraic group representations"
+    }
+   ],
+   "brief": "problems/langlands.txt",
+   "json": "api/problems/langlands.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-langlands"
+  },
+  {
+   "id": "pie",
+   "zh": "π + e 是否无理数",
+   "en": "Irrationality of π + e",
+   "field": "分析",
+   "field_en": "Analysis",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 13,
+   "prize": null,
+   "year": null,
+   "proposed_by": "Unknown (arises naturally)",
+   "proposed_by_zh": "未知（自然提出）",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Sondow (2004)",
+     "note": "Criteria for irrationality of Euler's constant",
+     "url": "",
+     "citation": "Proc. AMS 131"
+    },
+    {
+     "title": "Murty & Saradha (2007)",
+     "note": "Transcendental numbers and the Riemann hypothesis",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Alpöge (2026)",
+     "note": "Results in constants theory (Lean statement)",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Irrational Numbers",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formalised results on e, π and transcendence"
+    },
+    {
+     "title": "alpo.ge/statements_only.tar.gz",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "note": "41 Lean statement files, including entries on constants theory"
+    }
+   ],
+   "brief": "problems/pie.txt",
+   "json": "api/problems/pie.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-pie"
+  },
+  {
+   "id": "unitdist",
+   "zh": "Erdős 单位距离问题",
+   "en": "Erdős Unit Distance Problem",
+   "field": "组合",
+   "field_en": "Combinatorics",
+   "source": "Erdős Problems",
+   "source_en": "Erdős Problems",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 63,
+   "prize": null,
+   "year": 1946,
+   "proposed_by": "Paul Erdős",
+   "proposed_by_zh": "Paul Erdős",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Erdős (1946)",
+     "note": "On sets of distances of n points",
+     "url": "",
+     "citation": "Amer. Math. Monthly 53"
+    },
+    {
+     "title": "Spencer, Szemerédi & Trotter (1984)",
+     "note": "Unit distances in the Euclidean plane",
+     "url": "",
+     "citation": "Graph Theory and Combinatorics"
+    },
+    {
+     "title": "Spencer, Szemerédi & Trotter (1984)",
+     "note": "Unit distances in the Euclidean plane",
+     "url": "",
+     "citation": null
+    }
+   ],
+   "code": [
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "A formal statement of the Erdős unit-distance problem"
+    },
+    {
+     "title": "Mathlib4 · Euclidean Space",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Formal foundations for Euclidean space and distance"
+    },
+    {
+     "title": "AlphaProof Nexus",
+     "url": "https://arxiv.org/abs/2605.22763",
+     "note": "A large-scale formal-proof search benchmark that includes the Erdős series"
+    }
+   ],
+   "brief": "problems/unitdist.txt",
+   "json": "api/problems/unitdist.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-unitdist"
+  },
+  {
+   "id": "kakeya",
+   "zh": "挂谷猜想",
+   "en": "Kakeya Conjecture",
+   "field": "分析",
+   "field_en": "Analysis",
+   "source": "Green 100 问题",
+   "source_en": "Green's 100",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 54,
+   "prize": null,
+   "year": 1917,
+   "proposed_by": "Soichiro Kakeya",
+   "proposed_by_zh": "挂谷宗一",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Wang & Zahl (2025)",
+     "note": "Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions",
+     "url": "https://arxiv.org/abs/2502.17655",
+     "citation": null
+    },
+    {
+     "title": "Guth (2025)",
+     "note": "Introduction to the proof of the Kakeya conjecture",
+     "url": "https://arxiv.org/abs/2505.07695",
+     "citation": null
+    },
+    {
+     "title": "Guth (2025)",
+     "note": "Outline of the Wang-Zahl proof of the Kakeya conjecture in ℝ³",
+     "url": "https://arxiv.org/abs/2508.05475",
+     "citation": null
+    },
+    {
+     "title": "Wang, Zahl & Guth (2026)",
+     "note": "A streamlined proof of the Kakeya set conjecture in ℝ³",
+     "url": "",
+     "citation": "arXiv:2601.14411"
+    }
+   ],
+   "code": [
+    {
+     "title": "Mathlib4 · Fourier Analysis",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Infrastructure for Fourier analysis and multiscale analysis"
+    },
+    {
+     "title": "Formal Conjectures",
+     "url": "https://github.com/leanprover-community/formal-conjectures",
+     "note": "Formal statements related to Kakeya"
+    }
+   ],
+   "brief": "problems/kakeya.txt",
+   "json": "api/problems/kakeya.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-kakeya"
+  },
+  {
+   "id": "jacobi",
+   "zh": "雅可比猜想",
+   "en": "Jacobian Conjecture",
+   "field": "代数几何",
+   "field_en": "Algebraic Geometry",
+   "source": "Smale 第 16 问题",
+   "source_en": "Smale's 16th",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 58,
+   "prize": null,
+   "year": 1939,
+   "proposed_by": "Ott-Heinrich Keller",
+   "proposed_by_zh": "Ott-Heinrich Keller",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Keller (1939)",
+     "note": "Ganze Cremona-Transformationen",
+     "url": "",
+     "citation": "Monatshefte für Math. Phys. 47"
+    },
+    {
+     "title": "Alpöge (2026)",
+     "note": "Counterexample to the Jacobian conjecture (ternary polynomial map)",
+     "url": "https://x.com/__alpoge__/status/2079028340955197566",
+     "citation": null
+    },
+    {
+     "title": "Tao (2026)",
+     "note": "Comments on Alpöge’s counterexample construction",
+     "url": "",
+     "citation": null
+    },
+    {
+     "title": "Smale (1998)",
+     "note": "Mathematical problems for the next century",
+     "url": "",
+     "citation": "Math. Intelligencer 20"
+    }
+   ],
+   "code": [
+    {
+     "title": "sebmellen/jacobian-counterexample",
+     "url": "https://github.com/sebmellen/jacobian-counterexample",
+     "note": "Lean 4 formalisation; the main theorem does not depend on sorryAx, Apache-2.0"
+    },
+    {
+     "title": "deancureton/jacobian",
+     "url": "https://github.com/deancureton/jacobian",
+     "note": "The formalised counterexample"
+    },
+    {
+     "title": "DrAlexHarrison/jacobian-anatomy",
+     "url": "https://github.com/DrAlexHarrison/jacobian-anatomy",
+     "note": "Triple independent verification in sympy + Singular + PARI/GP, with a negative control"
+    },
+    {
+     "title": "michaelmross/jacobian",
+     "url": "https://github.com/michaelmross/jacobian",
+     "note": "Two notes and a code repository, archived as Zenodo v1.0.2"
+    }
+   ],
+   "brief": "problems/jacobi.txt",
+   "json": "api/problems/jacobi.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-jacobi"
+  },
+  {
+   "id": "catalanconst",
+   "zh": "卡塔兰常数是否无理数",
+   "en": "Irrationality of Catalan's Constant",
+   "field": "分析",
+   "field_en": "Analysis",
+   "source": "OEIS 数列",
+   "source_en": "OEIS",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 42,
+   "prize": null,
+   "year": 1865,
+   "proposed_by": "Eugène Charles Catalan",
+   "proposed_by_zh": "Eugène Charles Catalan",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Catalan (1865)",
+     "note": "Sur une nouvelle série hypergéométrique",
+     "url": "",
+     "citation": "Bull. Acad. Roy. Belg."
+    },
+    {
+     "title": "Sun (2026)",
+     "note": "Catalan's constant is irrational",
+     "url": "https://arxiv.org/abs/2609.04176",
+     "citation": null
+    },
+    {
+     "title": "OpenAI (2026)",
+     "note": "Catalan's constant is irrational (manuscript and Lean formalisation)",
+     "url": "https://github.com/openai/math",
+     "citation": null
+    },
+    {
+     "title": "Rivoal & Zudilin (2003)",
+     "note": "About the arithmetic nature of the values of the Dirichlet beta function",
+     "url": "",
+     "citation": "Bull. LMS 35"
+    }
+   ],
+   "code": [
+    {
+     "title": "OpenAI math · lean/docs/005.md",
+     "url": "https://github.com/openai/math",
+     "note": "Lean formalisation notes and the comparator challenge for the irrationality of Catalan’s constant"
+    },
+    {
+     "title": "Mathlib4 · Dirichlet Beta",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Basic formalisation of the Dirichlet beta function and its L-values"
+    }
+   ],
+   "brief": "problems/catalanconst.txt",
+   "json": "api/problems/catalanconst.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-catalanconst"
+  },
+  {
+   "id": "skolem",
+   "zh": "Skolem 可判定性问题",
+   "en": "Skolem's Problem",
+   "field": "逻辑与基础",
+   "field_en": "Logic & Foundations",
+   "source": "Kourovka 笔记",
+   "source_en": "Kourovka Notebook",
+   "status": "claimed",
+   "status_en": "Proof claimed · pending verification",
+   "level": 71,
+   "prize": null,
+   "year": 1930,
+   "proposed_by": "Thoralf Skolem",
+   "proposed_by_zh": "Thoralf Skolem",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Skolem (1930)",
+     "note": "Über einige Probleme aus der Theorie der linearen Differenzengleichungen",
+     "url": "",
+     "citation": "Math. Z. 28"
+    },
+    {
+     "title": "Matiyasevich (1970)",
+     "note": "The Diophantine problem is undecidable",
+     "url": "",
+     "citation": "Dokl. Akad. Nauk SSSR 191"
+    },
+    {
+     "title": "Alpöge (2026)",
+     "note": "Lean statement of Skolem decidability",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "citation": null
+    },
+    {
+     "title": "Vereshchagin (1985)",
+     "note": "On the decidability problem of Skolem sequences",
+     "url": "",
+     "citation": "Theory Comput. Syst."
+    }
+   ],
+   "code": [
+    {
+     "title": "alpo.ge/statements_only.tar.gz",
+     "url": "http://alpo.ge/statements_only.tar.gz",
+     "note": "SkolemProblem.lean (183 lines) and SkolemPositivity.lean (215 lines), both sorry placeholders"
+    },
+    {
+     "title": "alpoge-lean-statements",
+     "url": "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+     "note": "A 41-file mirror containing the two Skolem files above"
+    },
+    {
+     "title": "Mathlib4 · Linear Recurrences",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "Basic formalisation of matrix powers and linear recurrences"
+    }
+   ],
+   "brief": "problems/skolem.txt",
+   "json": "api/problems/skolem.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-skolem"
+  }
+ ]
+}

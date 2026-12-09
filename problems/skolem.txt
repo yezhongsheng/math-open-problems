@@ -1,0 +1,128 @@
+==========================================================================
+BRIEF: Skolem 可判定性问题  /  Skolem's Problem
+==========================================================================
+id:            skolem
+field:         逻辑与基础  /  Logic & Foundations
+source:        Kourovka 笔记  /  Kourovka Notebook
+status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
+difficulty:    level 71/100  (heuristic, see api/levels.json)
+proposed:      1930 by Thoralf Skolem
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/skolem.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/skolem.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 给定一个线性递推序列，是否存在算法判定它是否包含零项？
+
+[EN] Given a linear recurrence sequence, is there an algorithm that decides whether it ever contains a zero term?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它是逻辑与可计算性理论中困扰学界约九十年的核心问题，与丢番图方程的可判定性紧密相连。
+
+[EN] It is the core problem that has troubled logicians and computability theorists for about ninety years, and it is closely tied to decidability of Diophantine equations.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] Skolem 可判定性问题问：给定一个整数矩阵 M，是否存在算法总能判定 Mⁿ 的某个特定元素（如右上角）是否为零。若存在这样的 n，沿序列计算自然会遇到零；若不存在，则无论计算多少步都没有依据停下——元素会迅速增大并掠过零附近，且没有任何单调性可用。这个问题横跨逻辑、算法与数论：它的困难与 Hilbert 第十问题相关，而 Hilbert 第十问题已由 Matiyasevich 于 1970 年否定（不可判定）。Skolem 问题在特定阶数下已知可判定（如二阶矩阵由 Skolem 本人解决），但一般情形长期悬而未决。
+
+[EN] Skolem's problem asks: given an integer matrix M, is there an algorithm that always decides whether some entry of M^n (say the top-right one) is zero? If such an n exists, computing along the sequence will eventually hit it; if not, no amount of computation gives grounds to stop — the entries grow quickly and skim past zero, with no monotonicity available. The problem straddles logic, algorithms and number theory: its difficulty is related to Hilbert's tenth problem, which Matiyasevich refuted in 1970 as undecidable. Skolem's problem is known to be decidable in special cases (second-order matrices, by Skolem himself), but the general case has long been open.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Alpöge 于 2026-12-07 发布的 41 个 Lean 陈述文件中，SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行）分别形式化了可判定性命题与正值性命题，但两者同样以 theorem statement : Statement := sorry 结尾——只有陈述，没有证明。MathBench 平台收录了此题（MBC1-T4S-P096，难度 10.0），评测模型正确率为 0%（115 次作答全错），说明该问题对当前模型而言确实困难。已知的形式化基础包括 Mathlib4 中线性递推序列、矩阵幂与 Skolem 问题的经典特例（低阶矩阵的情形）的部分结果。
+
+[EN] Among the 41 Lean statement files Alpöge released on 2026-12-07, SkolemProblem.lean (183 lines) and SkolemPositivity.lean (215 lines) formalise the decidability proposition and the positivity proposition respectively — and both likewise end with theorem statement : Statement := sorry, statements without proofs. The MathBench platform includes this problem (MBC1-T4S-P096, difficulty 10.0), with a 0% success rate for evaluated models (all 115 attempts wrong), indicating that the problem really is hard for current models. Known formalisation foundations include Mathlib4 results on linear recurrence sequences, matrix powers, and special (low-order) cases of Skolem's problem.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] Skolem 的 Lean 文件同样以 sorry 结尾。陈述不是解决，MathBench 的难度评分 10.0、115 次作答全错，说明它离任何现存证明都还很远。
+
+[EN] The Lean files for Skolem end in sorry. A statement is not a resolution, and the difficulty rating in MathBench (10.0, 0% success over 115 attempts) reflects how far this remains from any existing proof.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [ ] 1. Supply the proofs
+      SkolemProblem.lean (183 lines) and SkolemPositivity.lean (215 lines) both end with sorry.
+  [ ] 2. Bridge the low-order cases to the general case
+      Decidability is known for second-order matrices; the obstacle in passing to the general case needs pinning down.
+  [ ] 3. Relation to undecidability results
+      The exact link to Hilbert's tenth problem, refuted by Matiyasevich in 1970, needs to be established.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 已知与若干数论猜想（如非退化条件）相关
+  - 在很多特殊情形下可判定，一般情形长期未决
+
+  (EN)
+  - Known to be related to several number-theoretic conjectures (for instance non-degeneracy conditions)
+  - Decidable in many special cases; the general case has long been open
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026-12-07：Alpöge 宣称在八类成果的推论中包含 Skolem 可判定性问题的解决
+  - 仅公布定理陈述，完整证明尚未公开
+
+  (EN)
+  - 2026-12-07: Alpöge claims that the resolution of Skolem's problem is among the corollaries of his eight results
+  - Only theorem statements were published; the complete proof is not public
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Skolem (1934) — Über periodische Erscheinungen bei Potenzreihen mit rationalen Koeffizienten  ·  Vid. Skrifter Kristiania
+  * Mignotte, Shorey, Tijdeman (1984) — The distance between terms of an algebraic recurrence sequence  ·  J. Reine Angew. Math. 349
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Skolem (1930) — Über einige Probleme aus der Theorie der linearen Differenzengleichungen
+      (cited in Math. Z. 28)
+    * Matiyasevich (1970) — The Diophantine problem is undecidable
+      (cited in Dokl. Akad. Nauk SSSR 191)
+    * Alpöge (2026) — Lean statement of Skolem decidability
+      http://alpo.ge/statements_only.tar.gz
+    * Vereshchagin (1985) — On the decidability problem of Skolem sequences
+      (cited in Theory Comput. Syst.)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * alpo.ge/statements_only.tar.gz
+    http://alpo.ge/statements_only.tar.gz
+    SkolemProblem.lean (183 lines) and SkolemPositivity.lean (215 lines), both sorry placeholders
+  * alpoge-lean-statements
+    https://huggingface.co/datasets/nielsr/alpoge-lean-statements
+    A 41-file mirror containing the two Skolem files above
+  * Mathlib4 · Linear Recurrences
+    https://github.com/leanprover-community/mathlib4
+    Basic formalisation of matrix powers and linear recurrences
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"skolem\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] Skolem 可判定性问题 / Skolem's Problem
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/skolem-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

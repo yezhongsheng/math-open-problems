@@ -1,0 +1,108 @@
+{
+ "id": "pie",
+ "zh": "π + e 是否无理数",
+ "en": "Irrationality of π + e",
+ "field": "分析",
+ "field_en": "Analysis",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 13,
+ "prize": null,
+ "year": null,
+ "proposed_by": "Unknown (arises naturally)",
+ "proposed_by_zh": "未知（自然提出）",
+ "statement": {
+  "zh": "π 与 e 各自都是超越数，但 π + e、π·e、π/e、π^e 是否为无理数，至今一个都不知道。",
+  "en": "π and e are each transcendental, but is π + e irrational? Is π·e? π/e? π^e? Not one of these is known."
+ },
+ "why_it_matters": {
+  "zh": "这是「我们其实不了解常数」的最好例证：两个已完全认识的数加起来，我们却无法判断它的基本性质。",
+  "en": "It is the best illustration of how little we know about constants: two numbers we understand completely can be added, and we cannot decide a basic property of the sum."
+ },
+ "key_idea": {
+  "zh": "π + e 是否为无理数，长期未知。已知的易证事实：π + e、π·e、π^e、e^π、π^π 中至少有一个是无理数（但不知是哪个）；若 e^π 是无理数则必为超越数（Gelfond–Schneider 定理，因 e^π = (-1)^{-i}）；π + e 的情况最困难——它的\"无理性证书\"不能从单项的超越性推出。2026 年 Alpöge 声称的成果列表中包含「欧拉常数 γ 的性质」等常数理论条目，但 π+e 是否在其内需以完整发布材料为准。",
+  "en": "Whether π + e is irrational has been open for a long time. What is known: at least one of π + e, π·e, π^e, e^π and π^π is irrational, though not which; and if e^π is irrational then it is transcendental (Gelfond–Schneider, since e^π = (−1)^(−i)). The case of π + e is the hardest, because its \"certificate of irrationality\" cannot be derived from the transcendence of the individual terms. Alpöge's 2026 list of claimed results includes entries on properties of the Euler constant γ and other constant theory, but whether π + e appears among them depends on the complete published material."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 中有 e 与 π 的形式化定义（π 通过 Lean 4 的算术化处理）、一系列精确的数值逼近与有理数界、以及 e 的超越性、π 的超越性在 Lean 中的形式化（基于 Coq 中后来移植的工作）。但「π + e 是无理数」这一猜想本身没有形式化证明——它属于典型的\"可计算但不可判定为一般命题\"的条目。其否定形式（π + e 是有理数）与肯定形式在 Lean 中都是可判定的有限陈述。",
+  "en": "Mathlib4 contains formal definitions of e and π (π through Lean 4's arithmetisation), a series of exact numerical approximations and rational bounds, and formalisations of the transcendence of e and of π (based on work later ported from Coq). The conjecture that π + e is irrational has no formalised proof — it is a textbook case of \"computable but not decidable as a general statement\". Both its negation (π + e is rational) and its affirmation are decidable finite statements in Lean."
+ },
+ "pitfalls": {
+  "zh": "π 与 e 各自的超越性完全无法推出 π+e 的任何性质。两个超越数之和仍可能是有理数，超越性不能相加。",
+  "en": "Transcendence of π and of e individually says nothing about π + e. The two properties cannot be combined; a sum of transcendentals may be rational."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "π 与 e 的超越性分别由 Lindemann（1882）与 Hermite（1873）证明",
+   "但两个超越数的和仍可能是整数，因此无法直接推出",
+   "e^π 已被证明超越（Gelfond–Schneider 定理），但 π^e 仍未知"
+  ],
+  "en": [
+   "The transcendence of π and of e were proved by Lindemann (1882) and Hermite (1873) respectively",
+   "But the sum of two transcendental numbers may still be an integer, so no direct conclusion follows",
+   "e^π is proved transcendental (Gelfond–Schneider), but π^e remains unknown"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026-10：OpenAI 手稿声称 π 的无理性测度最优值恰为 2（此前数学家能证明的上界约 7.1），并顺带解决 Flint Hills 级数是否收敛的问题，两项均附 Lean 形式化"
+  ],
+  "en": [
+   "2026-10: an OpenAI manuscript claims the optimal irrationality measure of π is exactly 2 (mathematicians could previously prove an upper bound of about 7.1), and also settles the question of whether the Flint Hills series converges; both come with Lean formalisations"
+  ]
+ },
+ "references": [
+  {
+   "author": "Hermite (1873)",
+   "title": "Sur la fonction exponentielle",
+   "venue": "C. R. Acad. Sci. Paris 77"
+  },
+  {
+   "author": "Lindemann (1882)",
+   "title": "Über die Zahl π",
+   "venue": "Math. Annalen 20"
+  },
+  {
+   "author": "Gelfond & Schneider (1934)",
+   "title": "Hilbert's seventh problem",
+   "venue": "Math. Annalen 111"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Sondow (2004)",
+   "note": "Criteria for irrationality of Euler's constant",
+   "url": "",
+   "citation": "Proc. AMS 131"
+  },
+  {
+   "title": "Murty & Saradha (2007)",
+   "note": "Transcendental numbers and the Riemann hypothesis",
+   "url": "",
+   "citation": null
+  },
+  {
+   "title": "Alpöge (2026)",
+   "note": "Results in constants theory (Lean statement)",
+   "url": "http://alpo.ge/statements_only.tar.gz",
+   "citation": null
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Irrational Numbers",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Formalised results on e, π and transcendence"
+  },
+  {
+   "title": "alpo.ge/statements_only.tar.gz",
+   "url": "http://alpo.ge/statements_only.tar.gz",
+   "note": "41 Lean statement files, including entries on constants theory"
+  }
+ ],
+ "brief_text": "problems/pie.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-pie"
+}

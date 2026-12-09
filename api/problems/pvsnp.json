@@ -1,0 +1,147 @@
+{
+ "id": "pvsnp",
+ "zh": "P 对 NP 问题",
+ "en": "P versus NP",
+ "field": "理论计算机",
+ "field_en": "Theoretical CS",
+ "source": "克雷千禧年",
+ "source_en": "Clay Millennium",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 75,
+ "prize": "100 万美元",
+ "year": 1971,
+ "proposed_by": "Stephen Cook",
+ "proposed_by_zh": "Stephen Cook",
+ "statement": {
+  "zh": "能否「快速验证」的问题，是否也都「快速求解」？即 P = NP 吗？",
+  "en": "Are problems that can be verified quickly also solvable quickly? That is, is P = NP?"
+ },
+ "why_it_matters": {
+  "zh": "若 P = NP，密码学、最优化、排程、物流将发生根本性改写；若 P ≠ NP，则我们今天依赖的计算困难性就有了数学保证。",
+  "en": "If P = NP, cryptography, optimisation, scheduling and logistics are rewritten at the root. If P ≠ NP, the computational hardness we rely on today finally has a mathematical guarantee."
+ },
+ "key_idea": {
+  "zh": "P vs NP 问：判定\"给定输入是否属于 NP 类\"的判定问题，其时间复杂度是否与确定性验证同阶。Cook–Levin 定理表明 NP-complete 问题（如 SAT）与多项式验证等价：解的验证容易，找解却可能极难。目前最好的通用上界是 1.307^k（Williams 的 SAT 算法）与 1.66^n（Björlund 的数论算法）。2026-10 OpenAI 声称证明唯一博弈猜想（UGC），该结果与 P vs NP 有逻辑关联——UGC 蕴含 RP ≠ NP——但 P vs NP 本身并未因此解决；同月 ETH 被证否，意味着指数时间下界在指数项常数上失效。",
+  "en": "P vs NP asks whether the class of decision problems verifiable in polynomial time is also solvable in polynomial time. The Cook–Levin theorem shows that NP-complete problems such as SAT are equivalent to polynomial verification: checking a solution is easy, finding one may be extremely hard. The best general upper bounds are currently 1.307^k (Williams' SAT algorithm) and 1.66^n (Björlund's number-theoretic algorithm). In October 2026 OpenAI claimed a proof of the Unique Games Conjecture, which is logically related — UGC implies RP ≠ NP — but P vs NP itself was not thereby resolved; in the same month ETH was refuted, meaning that exponential time lower bounds fail in the constant of the exponent."
+ },
+ "formal_verification": {
+  "zh": "P vs NP 本身没有（也不可能有直接的）形式化证明可被完成——它要么为真要么为假，但两种情形在 Lean 中的表达都是可判定的有限陈述。然而围绕它的周边有大量形式化成果：Mathlib4 中有 Cook–Levin 定理的形式化（NP 完备性在 Lean 中被完整证明），以及时间复杂度的形式化框架、NP-complete 问题的归约形式化、复杂性类的形式化层次结构。2026-10 OpenAI 的 UGC 声称附带形式化材料在 openai/math 仓库中，其证明经 Lean 编译通过，但社区对其正确性与新颖性的讨论仍在进行，ETH 被证否的结果同样在形式化社区引发讨论。",
+  "en": "P vs NP has no formalised proof and cannot have a direct one — it is either true or false, and both are decidable finite statements in Lean. Around it, however, there is a great deal of formalised material: Mathlib4 contains a formalised Cook–Levin theorem (NP-completeness proved in Lean), a formal framework for time complexity, formalised reductions between NP-complete problems, and a formal hierarchy of complexity classes. The formalisation material accompanying OpenAI's October 2026 UGC claim lives in the openai/math repository and compiles under Lean, though community discussion of its correctness and novelty continues; the refutation of ETH likewise set off discussion in the formalisation community."
+ },
+ "pitfalls": {
+  "zh": "ETH 死了，P vs NP 没有死。3-SAT 的 2^o(n) 算法在细粒度复杂性上是突破，对 NP 完全问题的多项式时间算法仍然什么都没说。",
+  "en": "ETH is dead; P vs NP is not. A 2^o(n) algorithm for 3-SAT is a breakthrough in fine-grained complexity and still says nothing about polynomial-time algorithms for NP-complete problems."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "已知 NP ⊆ PSPACE ⊆ EXPTIME，即验证比求解慢不到指数级",
+   "Razborov–Rudich 的「自然证明障碍」表明常见电路下界方法难以奏效",
+   "大量问题已被证明 NP 完全，一旦有一个多项式算法则全部解决",
+   "3-SAT 确定性算法此前纪录为 1.328^n，随机算法约 1.308^n"
+  ],
+  "en": [
+   "Known: NP ⊆ PSPACE ⊆ EXPTIME — verification is at most exponentially slower than solving",
+   "The Razborov–Rudich \"natural proofs barrier\" shows why common circuit-lower-bound methods fail",
+   "Many problems are proved NP-complete; a single polynomial-time algorithm would settle them all",
+   "The deterministic record for 3-SAT had been 1.328^n, with randomised algorithms near 1.308^n"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026-10-25：OpenAI 发布署名只有「OpenAI」的论文《指数时间假说是错的》（The Exponential Time Hypothesis is False）",
+   "数小时后 Anthropic 仓库出现 49 页《A 2^o(n) Time Algorithm for 3-SAT》，作者栏只有 Claude；核心算法由内部 Claude 研究模型于 10 月 16 日找到，输出 1 400 万 token，无任何人类输入",
+   "两者均给出计数 k-CNF 满足解的确定性算法（比判定更难的 #3-SAT），时间界低于任何 2^(δn)，故 ETH 不成立；因 SETH 蕴含 ETH，SETH 也一并被推翻；独立集、团、顶点覆盖等 NP 完全问题均获得理论上更快的算法",
+   "关键词是张量网络与秩；伯克利学者 Jelani Nelson 称两份证明时间界大致相同，差别仅在指数里的低阶项；两份证明均配 Lean 4 形式化",
+   "Claude 论文做文献检索发现超过 800 篇论文至少有一个结论只在 ETH 或更强假设（SETH、Gap-ETH）下成立",
+   "局限：纯渐近意义。按 Claude 论文估算，对子句数为变量数 5 倍的一般 3-CNF，新算法要在 n 超过 10 的 10000 次方之后才优于暴力枚举；时间界仍是超多项式的",
+   "2026-11-19：UC San Diego 确认 Impagliazzo、Paturi 与 MIT 的 Ryan Williams 正协助独立审查，已开设社区讨论博客并计划举办学术会议",
+   "2026-10：OpenAI 声称证明唯一博弈猜想（UGC）；11 月 10 日 Scott Aaronson 在博客介绍 Dana Moshkovitz 的三小时讲解，专家正准备更易理解的正式写作",
+   "2026-10-05：Alman 与 Vassilevska Williams 公布 3SUM O(n^1.9992) 与 APSP O(n^2.9995)，核心算法由 Claude 发现，改变细粒度复杂性的若干核心假设"
+  ],
+  "en": [
+   "2026-10-25: OpenAI publishes a paper whose only author line is \"OpenAI\", titled \"The Exponential Time Hypothesis is False\"",
+   "Hours later the Anthropic repository shows a 49-page \"A 2^o(n) Time Algorithm for 3-SAT\" whose author line reads only \"Claude\"; the core algorithm was found by an internal Claude research model on 16 October, emitting 14 million tokens with no human input",
+   "Both give deterministic algorithms for counting satisfying assignments of k-CNF (harder than decision, #3-SAT) with a time bound below any 2^(δn), so ETH fails; because SETH implies ETH, SETH fails as well; independent set, clique and vertex cover all gain theoretically faster algorithms",
+   "The keywords are tensor networks and rank; Berkeley's Jelani Nelson said the two proofs have essentially the same time bound, differing only in lower-order terms inside the exponent; both come with Lean 4 formalisations",
+   "A literature search in the Claude paper found more than 800 papers with at least one conclusion valid only under ETH or stronger hypotheses (SETH, Gap-ETH)",
+   "Limitation: purely asymptotic. By the Claude paper's own estimate, for a general 3-CNF with five times as many clauses as variables, the new algorithm only beats brute force once n exceeds 10^10000; the bound remains super-polynomial",
+   "2026-11-19: UC San Diego confirmed that Impagliazzo, Paturi and Ryan Williams (MIT) are assisting with independent review; a community discussion blog has been set up and a conference is planned",
+   "2026-10: OpenAI claimed a proof of the Unique Games Conjecture; on 10 November Scott Aaronson described Dana Moshkovitz's three-hour explanation in his blog, with the experts preparing a more readable formal write-up",
+   "2026-10-05: Alman and Vassilevska Williams announced 3SUM in O(n^1.9992) and APSP in O(n^2.9995), with the core algorithms discovered by Claude, altering several core assumptions of fine-grained complexity"
+  ]
+ },
+ "references": [
+  {
+   "author": "Cook (1971)",
+   "title": "The complexity of theorem proving procedures",
+   "venue": "Proc. 3rd ACM STOC"
+  },
+  {
+   "author": "Impagliazzo & Paturi (2001)",
+   "title": "On the complexity of k-SAT",
+   "venue": "J. Comput. System Sci. 62"
+  },
+  {
+   "author": "Razborov & Rudich (1997)",
+   "title": "Natural proofs",
+   "venue": "J. Comput. System Sci. 55"
+  },
+  {
+   "author": "OpenAI (2026)",
+   "title": "The Exponential Time Hypothesis is False",
+   "venue": "github.com/openai/math"
+  },
+  {
+   "author": "Anthropic (2026)",
+   "title": "A 2^o(n) Time Algorithm for 3-SAT (49 pages)",
+   "venue": "github.com/anthropics/formal-math"
+  },
+  {
+   "author": "Alman & Vassilevska Williams (2026)",
+   "title": "Polynomial improvements to 3SUM and APSP",
+   "venue": "arXiv 2610.06783"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Cook (1971)",
+   "note": "The complexity of theorem-proving procedures",
+   "url": "",
+   "citation": "STOC"
+  },
+  {
+   "title": "Levin (1973)",
+   "note": "Universal search problems",
+   "url": "",
+   "citation": "TOMS"
+  },
+  {
+   "title": "OpenAI (2026)",
+   "note": "Proof of the Unique Games Conjecture (UGC)",
+   "url": "https://github.com/openai/math",
+   "citation": null
+  },
+  {
+   "title": "Williams (2018)",
+   "note": "Faster all-pairs shortest paths via circuit complexity",
+   "url": "",
+   "citation": "SODA"
+  }
+ ],
+ "code": [
+  {
+   "title": "OpenAI math repository",
+   "url": "https://github.com/openai/math",
+   "note": "Formal material for the UGC proof"
+  },
+  {
+   "title": "Mathlib4 · Computability",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Formalisation of complexity classes, computability and Cook–Levin"
+  }
+ ],
+ "brief_text": "problems/pvsnp.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-pvsnp"
+}

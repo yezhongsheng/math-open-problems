@@ -1,0 +1,136 @@
+==========================================================================
+BRIEF: 雅可比猜想  /  Jacobian Conjecture
+==========================================================================
+id:            jacobi
+field:         代数几何  /  Algebraic Geometry
+source:        Smale 第 16 问题  /  Smale's 16th
+status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
+difficulty:    level 58/100  (heuristic, see api/levels.json)
+proposed:      1939 by Ott-Heinrich Keller
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/jacobi.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/jacobi.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，是否 F 必有多项式逆？
+
+[EN] If a polynomial map F: ℂⁿ → ℂⁿ has Jacobian determinant that is a nonzero constant, must F have a polynomial inverse?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它是代数几何中最著名的「看似显然却无法证明」的问题之一，已被列为 Smale 第 16 问题。
+
+[EN] It is one of algebraic geometry's most famous "looks obvious but cannot be proved" problems, listed as Smale's 16th problem.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 雅可比猜想说：若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，则 F 必有多项式逆。Alpöge 2026-07-20 公布的反例是一个三元映射：F₁ = (1+xy)³z + y²(1+xy)(4+3xy)，F₂ = y + 3x(1+xy)²z + 3xy²(4+3xy)，F₃ = 2x − 3x²y − x³z。它满足 det J_F = −2（常数），但把 (1,−3/2,13/2) 与 (−1,3/2,13/2) 这两个不同的点映到同一点 (−1/4, 0, 0)，因此不是单射——直接反驳了猜想。发现过程借助了 Claude Fable 5，完成于 2026 年世界杯决赛期间。
+
+[EN] The Jacobian conjecture says: if a polynomial map F: ℂⁿ → ℂⁿ has constant nonzero Jacobian determinant, then F has a polynomial inverse. The counterexample Alpöge announced on 2026-07-20 is a map in three variables: F₁ = (1+xy)³z + y²(1+xy)(4+3xy), F₂ = y + 3x(1+xy)²z + 3xy²(4+3xy), F₃ = 2x − 3x²y − x³z. It satisfies det J_F = −2 (constant), yet maps the two distinct points (1, −3/2, 13/2) and (−1, 3/2, 13/2) to the same point (−1/4, 0, 0), so it is not injective — refuting the conjecture outright. The discovery was made with the help of Claude Fable 5, during the 2026 World Cup final.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 这是形式化验证最完整的一例反例。至少三个独立的 Lean 4 形式化同时存在：(1) sebmellen/jacobian-counterexample —— 证明 det J_F = −2 的多项式恒等式与三点纤维，符号计算先在 ℚ 上证明再形式迁移到 ℂ，主定理 Counterexample.complex_jacobian_counterexample 直接陈述常雅可比行列式与 ℂ³ 上的非单射性，固定 Lean 与 Mathlib 到 v4.32.0，lake env lean --trust=0 Counterexample.lean 通过，leanchecker 静默即成功，且主定理仅依赖 propext、Classical.choice、Quot.sound 三个标准公理、不依赖 sorryAx；(2) deancureton/jacobian —— 由 Matthias Hausmann 提出；(3) DrAlexHarrison/jacobian-anatomy —— 独立复现 det J ≡ −2 的三种方法与完整三点纤维，并用 sympy 实现、另在 Singular 与 PARI/GP 中独立验证，还带负对照（扰动输入应被正确拒绝）。此外有 Michael M. Ross 的两份笔记与代码仓库（Zenodo 存档 v1.0.2）、以及 fsantibanezleal/CAOS_RESEARCH 的精确有理算术验证与特征 p 证书。
+
+[EN] This is the most completely formalised counterexample in the whole landscape. At least three independent Lean 4 formalisations exist. (1) sebmellen/jacobian-counterexample: proves the polynomial identity det J_F = −2 and the three-point fibre, with the symbolic computation first carried out over ℚ and then transferred to ℂ; the main theorem Counterexample.complex_jacobian_counterexample states the constant Jacobian and non-injectivity on ℂ³ directly; Lean and Mathlib are pinned to v4.32.0; lake env lean --trust=0 Counterexample.lean passes, a silent leanchecker means success, and the main theorem depends only on the three standard axioms propext, Classical.choice and Quot.sound, with no reliance on sorryAx. (2) deancureton/jacobian, proposed by Matthias Hausmann. (3) DrAlexHarrison/jacobian-anatomy, which independently reproduces det J ≡ −2 in three ways together with the complete three-point fibre, implements it in sympy, verifies it separately in Singular and PARI/GP, and includes a negative control so that perturbed inputs are correctly rejected. There are also two notes and a code repository by Michael M. Ross (Zenodo archive v1.0.2), plus exact rational-arithmetic verification and characteristic-p certificates in fsantibanezleal/CAOS_RESEARCH.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 被形式化的是反例，不是某个一般性定理。Lean 文件证明的是「这个具体的 F 不是单射」——真正有价值的内容是那个显式多项式，而不是机器检查本身。
+
+[EN] The formalisation is of the counterexample, not of a general theorem. The Lean file proves that this particular F fails to be injective — the interesting content is the explicit polynomial, not the machine check.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. Faithfulness of the formalised statement
+      All three Lean formalisations prove that this particular three-variable map is not injective; one must confirm the map matches the counterexample as described.
+  [x] 2. Axiom-dependency check on the main theorem
+      Confirmed to depend only on propext, Classical.choice and Quot.sound, with no reliance on sorryAx.
+  [x] 3. Independent reproduction
+      Verified in sympy, Singular and PARI/GP with a negative control.
+  [ ] 4. Community review
+      The implications for the Jacobian conjecture still need independent assessment by algebraic geometers.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 一维情形显然成立
+  - 二维情形有大量部分结果，但一般情形未解决
+  - 1980 年代起有多次错误证明的案例
+
+  (EN)
+  - The one-dimensional case is trivial
+  - There are many partial results in two dimensions, but the general case is unsolved
+  - There have been several false-proof episodes since the 1980s
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026-07：Anthropic 的 Levent Alpöge 表示借助 Claude Fable 5 找到了雅可比猜想的一个反例
+  - 若被确认，将是 AI 在代数几何领域的一次标志性突破
+
+  (EN)
+  - 2026-07: Levent Alpöge of Anthropic reports finding a counterexample to the Jacobian conjecture with the help of Claude Fable 5
+  - If confirmed, it would be a landmark breakthrough for AI in algebraic geometry
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Keller (1939) — Ganze Cremona-Transformationen  ·  Monatshefte für Math. Phys. 47
+  * Bass, Connell, Wright (1982) — The Jacobian conjecture: reduction of degree and formal expansion of the inverse  ·  Bull. AMS 7
+  * Smale (1998) — Mathematical problems for the next century  ·  Math. Intelligencer 20
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Keller (1939) — Ganze Cremona-Transformationen
+      (cited in Monatshefte für Math. Phys. 47)
+    * Alpöge (2026) — Counterexample to the Jacobian conjecture (ternary polynomial map)
+      https://x.com/__alpoge__/status/2079028340955197566
+    * Tao (2026) — Comments on Alpöge’s counterexample construction
+      
+    * Smale (1998) — Mathematical problems for the next century
+      (cited in Math. Intelligencer 20)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * sebmellen/jacobian-counterexample
+    https://github.com/sebmellen/jacobian-counterexample
+    Lean 4 formalisation; the main theorem does not depend on sorryAx, Apache-2.0
+  * deancureton/jacobian
+    https://github.com/deancureton/jacobian
+    The formalised counterexample
+  * DrAlexHarrison/jacobian-anatomy
+    https://github.com/DrAlexHarrison/jacobian-anatomy
+    Triple independent verification in sympy + Singular + PARI/GP, with a negative control
+  * michaelmross/jacobian
+    https://github.com/michaelmross/jacobian
+    Two notes and a code repository, archived as Zenodo v1.0.2
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"jacobi\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 雅可比猜想 / Jacobian Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/jacobi-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

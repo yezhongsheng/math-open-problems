@@ -1,0 +1,118 @@
+==========================================================================
+BRIEF: Erdős–Straus 猜想  /  Erdős–Straus Conjecture
+==========================================================================
+id:            erdosstraus
+field:         数论  /  Number Theory
+source:        Erdős Problems  /  Erdős Problems
+status:        未解决  /  Unsolved
+difficulty:    level 8/100  (heuristic, see api/levels.json)
+proposed:      1948 by Paul Erdős / Ernst Straus
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/erdosstraus.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/erdosstraus.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 对任意 n ≥ 2，是否都能找到正整数 x、y、z，使 4/n = 1/x + 1/y + 1/z？
+
+[EN] For every n ≥ 2, can we find positive integers x, y, z with 4/n = 1/x + 1/y + 1/z?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 这类「埃及分数」分解问题极其初等，却能难倒整个解析数论。Erdős 本人认为它是一个「不该这么难」的问题。
+
+[EN] This kind of Egyptian-fraction decomposition is extremely elementary, yet it defeats analytic number theory. Erdős himself thought it was a problem that "should not be this hard".
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] Erdős–Straus 猜想说：对每个 n ≥ 2，都存在正整数 x, y, z 使 4/n = 1/x + 1/y + 1/z。因 4/n 的分子只有 2 的幂，所以难点集中在 4·3^k 与 4·p（p 为素数，p ≡ 1 mod 12 等难解同余类）这类 n 上。已知的部分结果包括：n 含 2、3 因子时可约化到基本情形；对模 840 的其余 48 个同余类已有显式参数化解。理论上模 24 的模同余障碍曾被认为是关键，Modak、Muzzambi 与 Voight 等人指出它实际可被绕过。
+
+[EN] The Erdős–Straus conjecture says: for every n ≥ 2 there exist positive integers x, y, z with 4/n = 1/x + 1/y + 1/z. Because the numerator of 4/n is a power of 2, the difficulty concentrates on n of the form 4·3^k and 4·p (p prime, in hard congruence classes such as p ≡ 1 mod 12). Known partial results: when n has a factor 2 or 3 the problem reduces to basic cases, and explicit parametric solutions are known for 48 of the remaining congruence classes modulo 840. Congruence obstructions modulo 24 were long thought to be the key obstruction, until Modak, Muzzambi and Voight showed they can be bypassed.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Erdős–Straus 猜想是 Lean 形式化证明搜索的经典目标，Lean 社区有多个非正式化版本与完整的可计算验证框架：给定 n，在 Lean 中搜索满足等式的三元组是纯计算任务，Mathlib 的 Numeral 与 Decidable 类型配合 `decide` 可对任意具体 n 完成核验（如 n=1,000,000 的验证是秒级的）。但对"对所有 n"的完整归纳证明，尚未有被广泛认可的完整 Lean 4 证明；这也是 DeepMind AlphaProof Nexus 评测集（2026-05 的 arXiv:2605.22763，Science 2026-10-08 正式发表）中的开放条目之一。
+
+[EN] The Erdős–Straus conjecture is a classic target for Lean proof search, and the Lean community has several informal versions plus a complete computational verification framework: for a given n, searching for a triple satisfying the equality in Lean is a purely computational task, and Mathlib's Numeral and Decidable types together with decide can verify any concrete n (verifying n = 1 000 000 takes seconds). But no broadly accepted complete Lean 4 proof for "all n" exists; it is also an open entry in DeepMind's AlphaProof Nexus evaluation set (arXiv:2605.22763, published in Science on 2026-10-08).
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 验证到 10^17 是计算而非证明。已被解决的同余类也不是剩下的同余类，混淆这两者是本题的标准错误。
+
+[EN] Checking n up to 10^17 is a computation, not a proof. The residue classes already solved are also not the residue classes that remain; confusing the two is the standard mistake.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 已验证 n < 10^17 全部成立
+  - 未解决的情形被压缩到 n ≡ 1 (mod 24) 等少数同余类
+  - 已知大量同余类可通过构造性方法统一处理
+
+  (EN)
+  - Verified for all n < 10^17
+  - The unresolved cases have been compressed to a few congruence classes such as n ≡ 1 (mod 24)
+  - A large number of congruence classes are known to be handled uniformly by constructive methods
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 仍无全局证明，但也没有任何反例
+  - 2026 年 AI 在 Erdős 问题上的批量突破尚未触及此题
+
+  (EN)
+  - Still no global proof, but also no counterexample
+  - The 2026 batch of AI breakthroughs on Erdős problems has not touched this particular question
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Erdős (1950) — Az 1/x1 + 1/x2 + … + 1/xn = a/b egyenlet egész számú megoldásairól  ·  Matematikai Lapok 1
+  * Straus (1948) — Original formulation of the conjecture  ·  Not formally published
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Erdős & Straus (1950) — On the rational solutions of x⁻¹+y⁻¹+z⁻¹=1
+      (cited in Acta Arith. 3)
+    * Mordell (1967) — On the covering of spheres
+      (cited in Acta Arith. 14)
+    * Modak, Muzzambi & Voight (2017) — On the Erdos-Straus conjecture
+      https://arxiv.org/abs/1707.07972
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Rationals and decidability
+    https://github.com/leanprover-community/mathlib4
+    Exact rational arithmetic supporting decide-based proofs
+  * Formal Conjectures
+    https://github.com/leanprover-community/formal-conjectures
+    A formal statement of the Erdős–Straus conjecture
+  * AlphaProof Nexus
+    https://arxiv.org/abs/2605.22763
+    DeepMind’s large-scale formal-proof search benchmark, which includes this entry
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"erdosstraus\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] Erdős–Straus 猜想 / Erdős–Straus Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/erdosstraus-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

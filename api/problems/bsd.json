@@ -1,0 +1,121 @@
+{
+ "id": "bsd",
+ "zh": "伯奇与斯温纳顿–戴雅猜想",
+ "en": "Birch and Swinnerton-Dyer Conjecture",
+ "field": "代数几何",
+ "field_en": "Algebraic Geometry",
+ "source": "克雷千禧年",
+ "source_en": "Clay Millennium",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 83,
+ "prize": "100 万美元",
+ "year": 1965,
+ "proposed_by": "Birch / Swinnerton-Dyer",
+ "proposed_by_zh": "Birch / Swinnerton-Dyer",
+ "statement": {
+  "zh": "椭圆曲线有理点群的「秩」，是否恰好等于其 L 函数在 s=1 处零点的阶数？并给出精确的首项系数公式。",
+  "en": "Is the \"rank\" of the group of rational points on an elliptic curve exactly equal to the order of the zero of its L-function at s = 1? And is the leading coefficient given by an explicit formula?"
+ },
+ "why_it_matters": {
+  "zh": "它把算术（有多少个有理点）与分析（L 函数的零点）精确对应起来，是 BSD 纲领的核心，也是现代密码学中椭圆曲线理论的基础。",
+  "en": "It ties arithmetic (how many rational points) precisely to analysis (zeros of L-functions). It is the core of the BSD programme and the foundation of elliptic-curve cryptography."
+ },
+ "key_idea": {
+  "zh": "BSD 猜想把椭圆曲线的有理点群与其 L 函数联系起来，断言两者在阶数上有精确对应：若 E(Q) 的秩为 r，则 L(E, s) 在 s=1 处的零点阶恰为 r，并给出一系列明确的主项常数（实周期、BSD 商的完全平方因子等）。OpenAI 2026-10 的手稿覆盖了完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线——\"完整\"只修饰它所覆盖的曲线范围，而非全体椭圆曲线。证明中包含 Tate–Shafarevich 群有限性（Sha 猜想）的处理。",
+  "en": "BSD links the rational points of an elliptic curve to its L-function and asserts an exact correspondence: if E(Q) has rank r, then L(E, s) has a zero of order exactly r at s = 1, together with a series of explicit leading constants (the real period, the square factor of the BSD quotient, and so on). OpenAI's October 2026 manuscript covers elliptic curves over number fields whose full q-power Selmer group has corank 0 or 1 — \"complete\" modifies the range of curves it covers, not the resolution of BSD for all elliptic curves. The proof includes a treatment of the finiteness of the Tate–Shafarevich group (the Sha conjecture)."
+ },
+ "formal_verification": {
+  "zh": "OpenAI 手稿的 Lean 形式化随仓库一同发布，配套模块位于 openai/math 仓库的 lean/ 目录。low 余秩（rank 0 与 rank 1）情形是 BSD 的核心难点，也是形式化投入最大的部分：需要把 Mordell–Weil 定理、Selmer 群理论、下降法（descent）与 L 函数主项在 Lean 中串联。Tate–Shafarevich 群有限性在 Lean 中还涉及有限群表示与局部配对的精细处理。仓库提供了 formalization.yaml 目录与 Comparator 机制：挑战（Challenge）指定比对目标，解答（Solution）提供证明，比较器核查参考与实际证明的类型、定义体及公理。",
+  "en": "OpenAI's manuscript ships its Lean formalisation alongside the repository, with the accompanying modules in the lean/ directory of openai/math. The low-rank cases (rank 0 and rank 1) are the hard core of BSD and the part where formalisation effort concentrates: Mordell–Weil, Selmer group theory, descent methods and the leading term of the L-function have to be linked inside Lean. Finiteness of the Tate–Shafarevich group additionally involves careful handling of finite group representations and local pairings. The repository provides a formalization.yaml directory and a comparator mechanism: a Challenge specifies the target for comparison, a Solution supplies the proof, and the comparator checks the types, definition bodies and axioms of the reference against the actual proof."
+ },
+ "pitfalls": {
+  "zh": "标题里的「完整」修饰的是所覆盖那批曲线的首项公式。低 Selmer 余秩条件是实质性的范围限制，不是技术细节。",
+  "en": "\"Complete BSD\" in that headline refers to the leading-term formula on a restricted class of curves. The corank-0-or-1 condition is a real limitation, not a technicality."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "秩为 0 与秩为 1 的情形已由 Gross–Zagier、Kolyvagin 等人在相当一般条件下证明",
+   "高秩情形至今未知，甚至无法证明秩为 2 的曲线满足猜想",
+   "2010 年代对「平均秩」与「大部分曲线」的研究取得进展"
+  ],
+  "en": [
+   "Rank 0 and rank 1 were proved by Gross–Zagier and Kolyvagin under fairly general hypotheses",
+   "The higher-rank case is unknown; even rank 2 has not been settled in general",
+   "Work in the 2010s made progress on \"average rank\" and \"most curves\""
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026-10-03：OpenAI 手稿声称，对某个素数 q 上完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线，证明了完整的 BSD 首项公式，包含解析秩与 Mordell–Weil 秩的相等，以及 Tate–Shafarevich 群的有限性",
+   "这里的「完整」修饰的是所覆盖曲线的公式，不是对所有椭圆曲线解决 BSD；低 Selmer 余秩条件仍是实质性的范围限制"
+  ],
+  "en": [
+   "2026-10-03: an OpenAI manuscript claims a proof of the complete BSD leading-term formula for elliptic curves over number fields whose full q-power Selmer group has corank 0 or 1, including the equality of analytic and Mordell–Weil rank and the finiteness of the Tate–Shafarevich group",
+   "Here \"complete\" modifies the formula for the range of curves covered — it does not settle BSD for all elliptic curves; the low Selmer corank condition remains a substantive restriction"
+  ]
+ },
+ "references": [
+  {
+   "author": "Birch & Swinnerton-Dyer (1965)",
+   "title": "Notes on elliptic curves II",
+   "venue": "J. Reine Angew. Math. 218"
+  },
+  {
+   "author": "Gross & Zagier (1986)",
+   "title": "Heegner points and derivatives of L-series",
+   "venue": "Inventiones Mathematicae 84"
+  },
+  {
+   "author": "Kolyvagin (1988)",
+   "title": "Finiteness of E(Q) and Ш for a subclass of Weil curves",
+   "venue": "Izv. Akad. Nauk SSSR 52"
+  },
+  {
+   "author": "OpenAI (2026)",
+   "title": "Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank",
+   "venue": "github.com/openai/math"
+  }
+ ],
+ "papers": [
+  {
+   "title": "OpenAI (2026)",
+   "note": "Manuscript proving the full leading-term BSD formula",
+   "url": "https://github.com/openai/math",
+   "citation": null
+  },
+  {
+   "title": "Birch & Swinnerton-Dyer (1965)",
+   "note": "Notes on elliptic curves (II)",
+   "url": "",
+   "citation": "J. Reine Angew. Math. 220"
+  },
+  {
+   "title": "Gross & Zagier (1986)",
+   "note": "Heegner points and derivatives of L-series",
+   "url": "",
+   "citation": "Invent. Math. 84"
+  },
+  {
+   "title": "Kolyvagin (1988)",
+   "note": "Finiteness of E(Q) and Ш for a subclass of Weil curves",
+   "url": "",
+   "citation": "Izv. Akad. Nauk"
+  }
+ ],
+ "code": [
+  {
+   "title": "OpenAI math repository",
+   "url": "https://github.com/openai/math",
+   "note": "BSD proof manuscript and the lean/ formalisation modules"
+  },
+  {
+   "title": "Lean · Elliptic curves",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Existing infrastructure for elliptic curve groups, Selmer groups and L-functions"
+  }
+ ],
+ "brief_text": "problems/bsd.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-bsd"
+}

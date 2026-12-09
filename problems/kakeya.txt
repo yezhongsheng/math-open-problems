@@ -1,0 +1,122 @@
+==========================================================================
+BRIEF: 挂谷猜想  /  Kakeya Conjecture
+==========================================================================
+id:            kakeya
+field:         分析  /  Analysis
+source:        Green 100 问题  /  Green's 100
+status:        部分解决  /  Partially solved
+difficulty:    level 54/100  (heuristic, see api/levels.json)
+proposed:      1917 by 挂谷宗一
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/kakeya.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/kakeya.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 在 n 维空间中，包含所有方向的「针」的集合（挂谷集），其豪斯多夫维数与闵可夫斯基维数是否都必须等于 n？
+
+[EN] In n dimensions, must a "Kakeya set" — a set containing a unit segment in every direction — have Hausdorff dimension and Minkowski dimension both equal to n?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它源于「武士在狭小空间里旋转长刀」的直观问题，却成为调和分析、偏微分方程与几何测度论交汇处的核心难题。
+
+[EN] It grew out of the picture of a warrior swinging a long sword in a narrow space, yet became the central difficulty where harmonic analysis, PDE and geometric measure theory meet.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 挂谷集是包含所有方向的单位线段的集合；挂谷猜想说在 n 维中这样的集合其豪斯多夫维数与闵可夫斯基维数都必须等于 n（三维情形已被证明）。经典思路把针看作"极细的小管道"，计算管道的重叠并试图证明重叠不能过多。Wang–Zahl 的突破在于多尺度分解：把管道在不同尺度上拆成"grains"（颗粒），再用不聚集（non-clustering）性质证明颗粒不能被过度压扁，然后用精细归纳逐层控制重叠。方法被概括为"管道的 Kakeya 猜想 ⇔ 黏性情形"，而黏性情形由 Wang–Zahl 用 Katz–Tao 建议的路线先行解决。
+
+[EN] A Kakeya set contains a unit line segment in every direction; the conjecture says that in n dimensions such a set must have Hausdorff and Minkowski dimension both equal to n (the three-dimensional case has now been proved). The classical strategy treats the needles as extremely thin "tubes" and computes how much they overlap, trying to show the overlap cannot be too large. Wang and Zahl's breakthrough is a multi-scale decomposition: the tubes are broken into "grains" at different scales, a non-clustering property shows the grains cannot be squashed too flat, and a refined induction then controls the overlap layer by layer. The method is summarised as "the tube Kakeya conjecture ⟺ the sticky case", the sticky case having been solved first by Wang and Zahl via a route Katz and Tao suggested.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 挂谷猜想是调和分析中形式化最困难的问题之一，Lean 4 中没有完整的形式化证明。相关基础组件包括 Mathlib4 中的傅里叶分析、多尺度分析框架、球面与管道的测度论基础。Mathlib4 的完备性为未来形式化提供了基础设施，但 Wang–Zahl 127 页证明中的精细归纳与黏性论证远超当前自动形式化的能力范围。DeepMind 的 AlphaProof Nexus 评测集包含 Erdős 与挂谷相关的形式化猜想条目。
+
+[EN] The Kakeya conjecture is among the hardest problems to formalise in harmonic analysis, and there is no complete Lean 4 proof. Foundational components include Mathlib4's Fourier analysis, multi-scale frameworks and the measure theory of spheres and tubes. Mathlib4's completeness provides infrastructure for future formalisation, but the refined induction and sticky arguments in Wang and Zahl's 127-page proof are far beyond what current automatic formalisation can handle. DeepMind's AlphaProof Nexus evaluation set contains formalised conjecture entries relating to Erdős and Kakeya.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 三维情形被证明不等于 n 维一般猜想被证明；而「黏性情形 ⇔ 管道情形」是方法，不是把困难消掉了的定理。
+
+[EN] Proving the three-dimensional case does not settle the general n-dimensional conjecture, and the "sticky case ⟺ tube case" reduction is a method, not a theorem that removes the difficulty.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 二维情形早在 1971 年就已证明
+  - 三维情形长期未能解决，是数学界最顶尖的难题之一
+  - 传统做法把重叠的针看作无限细的「小管道」并计算交织体积，复杂到令人绝望
+
+  (EN)
+  - The two-dimensional case was proved back in 1971
+  - The three-dimensional case resisted for decades, ranking among the hardest problems in mathematics
+  - The traditional approach treats overlapping needles as infinitely thin tubes and computes the intertwined volume — computationally brutal
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 王虹与 Joshua Zahl 运用精细的多尺度归纳方法证明三维挂谷猜想，把复杂交织的管道在不同尺度下拆解成「微小颗粒」，并证明任何一点都不可能被过度挤压重叠，从而锁死图形退化的上限
+  - 2026-07-23：王虹因调和分析与几何测度论方向的研究获菲尔兹奖，颁奖词特别提到「将多尺度、解耦方法应用于平面波动方程局部光滑猜想」以及在傅里叶限制问题、Falconer 距离集、平面 Furstenberg 集与三维挂谷问题上的关键进展
+  - 王虹与 Guth、Iosevich、欧雨濛合作在二维 Falconer 距离问题上取得重大突破，与任开元合作完全解决 Furstenberg 集合猜想
+  - 2026-10：OpenAI 手稿中包含「四维挂谷问题」相关成果
+
+  (EN)
+  - Hong Wang and Joshua Zahl proved the three-dimensional Kakeya conjecture using a refined multi-scale induction, decomposing the intertwined tubes into "small grains" at different scales and proving that no single point can be overly compressed, thereby locking down the bound on how degenerate the configuration can be
+  - 2026-07-23: Hong Wang receives the Fields Medal for work in harmonic analysis and geometric measure theory; the citation specifically mentions applying multi-scale and decoupling methods to the local smoothness conjecture for the wave equation in the plane, and key progress on Fourier restriction problems, the Falconer distance set problem, planar Furstenberg sets and the three-dimensional Kakeya problem
+  - Hong Wang, with Guth, Iosevich and Ou Yumeng, achieved a major breakthrough on the two-dimensional Falconer distance problem, and with Ren Kaiyuan fully solved the Furstenberg set conjecture
+  - 2026-10: OpenAI manuscripts include results related to the four-dimensional Kakeya problem
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Kakeya (1917) — Some problems on maximum and minimum regarding ovals  ·  Tohoku Sci. Rep. 6
+  * Davies (1971) — Some sets with unusual Hausdorff dimension  ·  Math. Proc. Cambridge Phil. Soc. 70
+  * Wang & Zahl (2025) — Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions  ·  arXiv
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Wang & Zahl (2025) — Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions
+      https://arxiv.org/abs/2502.17655
+    * Guth (2025) — Introduction to the proof of the Kakeya conjecture
+      https://arxiv.org/abs/2505.07695
+    * Guth (2025) — Outline of the Wang-Zahl proof of the Kakeya conjecture in ℝ³
+      https://arxiv.org/abs/2508.05475
+    * Wang, Zahl & Guth (2026) — A streamlined proof of the Kakeya set conjecture in ℝ³
+      (cited in arXiv:2601.14411)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Fourier Analysis
+    https://github.com/leanprover-community/mathlib4
+    Infrastructure for Fourier analysis and multiscale analysis
+  * Formal Conjectures
+    https://github.com/leanprover-community/formal-conjectures
+    Formal statements related to Kakeya
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"kakeya\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 挂谷猜想 / Kakeya Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/kakeya-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

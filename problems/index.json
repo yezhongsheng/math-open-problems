@@ -1,0 +1,231 @@
+{
+ "generated": "2026-12-09",
+ "count": 25,
+ "briefs": [
+  {
+   "id": "riemann",
+   "zh": "黎曼猜想",
+   "en": "Riemann Hypothesis",
+   "level": 100,
+   "status": "claimed",
+   "brief": "problems/riemann.txt",
+   "json": "api/problems/riemann.json"
+  },
+  {
+   "id": "goldbach",
+   "zh": "哥德巴赫猜想",
+   "en": "Goldbach's Conjecture",
+   "level": 25,
+   "status": "open",
+   "brief": "problems/goldbach.txt",
+   "json": "api/problems/goldbach.json"
+  },
+  {
+   "id": "twin",
+   "zh": "孪生素数猜想",
+   "en": "Twin Prime Conjecture",
+   "level": 33,
+   "status": "open",
+   "brief": "problems/twin.txt",
+   "json": "api/problems/twin.json"
+  },
+  {
+   "id": "collatz",
+   "zh": "考拉兹猜想",
+   "en": "Collatz Conjecture",
+   "level": 29,
+   "status": "open",
+   "brief": "problems/collatz.txt",
+   "json": "api/problems/collatz.json"
+  },
+  {
+   "id": "oddperfect",
+   "zh": "奇完全数是否存在",
+   "en": "Existence of Odd Perfect Numbers",
+   "level": 21,
+   "status": "open",
+   "brief": "problems/oddperfect.txt",
+   "json": "api/problems/oddperfect.json"
+  },
+  {
+   "id": "mersenne",
+   "zh": "梅森素数是否有无穷多个",
+   "en": "Infinitude of Mersenne Primes",
+   "level": 4,
+   "status": "open",
+   "brief": "problems/mersenne.txt",
+   "json": "api/problems/mersenne.json"
+  },
+  {
+   "id": "abc",
+   "zh": "ABC 猜想",
+   "en": "ABC Conjecture",
+   "level": 79,
+   "status": "claimed",
+   "brief": "problems/abc.txt",
+   "json": "api/problems/abc.json"
+  },
+  {
+   "id": "continuum",
+   "zh": "连续统假设",
+   "en": "Continuum Hypothesis",
+   "level": 67,
+   "status": "indep",
+   "brief": "problems/continuum.txt",
+   "json": "api/problems/continuum.json"
+  },
+  {
+   "id": "legendre",
+   "zh": "勒让德猜想",
+   "en": "Legendre's Conjecture",
+   "level": 1,
+   "status": "open",
+   "brief": "problems/legendre.txt",
+   "json": "api/problems/legendre.json"
+  },
+  {
+   "id": "eulerconst",
+   "zh": "欧拉常数 γ 是否无理",
+   "en": "Irrationality of Euler–Mascheroni Constant",
+   "level": 38,
+   "status": "open",
+   "brief": "problems/eulerconst.txt",
+   "json": "api/problems/eulerconst.json"
+  },
+  {
+   "id": "erdosstraus",
+   "zh": "Erdős–Straus 猜想",
+   "en": "Erdős–Straus Conjecture",
+   "level": 8,
+   "status": "open",
+   "brief": "problems/erdosstraus.txt",
+   "json": "api/problems/erdosstraus.json"
+  },
+  {
+   "id": "cramer",
+   "zh": "Cramér 猜想",
+   "en": "Cramér's Conjecture",
+   "level": 17,
+   "status": "open",
+   "brief": "problems/cramer.txt",
+   "json": "api/problems/cramer.json"
+  },
+  {
+   "id": "navier",
+   "zh": "纳维–斯托克斯存在性与光滑性",
+   "en": "Navier–Stokes Existence and Smoothness",
+   "level": 96,
+   "status": "claimed",
+   "brief": "problems/navier.txt",
+   "json": "api/problems/navier.json"
+  },
+  {
+   "id": "yangmills",
+   "zh": "杨–米尔斯存在性与质量间隙",
+   "en": "Yang–Mills Existence and Mass Gap",
+   "level": 92,
+   "status": "partial",
+   "brief": "problems/yangmills.txt",
+   "json": "api/problems/yangmills.json"
+  },
+  {
+   "id": "hodge",
+   "zh": "霍奇猜想",
+   "en": "Hodge Conjecture",
+   "level": 88,
+   "status": "partial",
+   "brief": "problems/hodge.txt",
+   "json": "api/problems/hodge.json"
+  },
+  {
+   "id": "bsd",
+   "zh": "伯奇与斯温纳顿–戴雅猜想",
+   "en": "Birch and Swinnerton-Dyer Conjecture",
+   "level": 83,
+   "status": "partial",
+   "brief": "problems/bsd.txt",
+   "json": "api/problems/bsd.json"
+  },
+  {
+   "id": "pvsnp",
+   "zh": "P 对 NP 问题",
+   "en": "P versus NP",
+   "level": 75,
+   "status": "open",
+   "brief": "problems/pvsnp.txt",
+   "json": "api/problems/pvsnp.json"
+  },
+  {
+   "id": "hilbert16",
+   "zh": "希尔伯特第 16 问题",
+   "en": "Hilbert's 16th Problem",
+   "level": 50,
+   "status": "open",
+   "brief": "problems/hilbert16.txt",
+   "json": "api/problems/hilbert16.json"
+  },
+  {
+   "id": "langlands",
+   "zh": "朗兰兹纲领",
+   "en": "Langlands Program",
+   "level": 46,
+   "status": "partial",
+   "brief": "problems/langlands.txt",
+   "json": "api/problems/langlands.json"
+  },
+  {
+   "id": "pie",
+   "zh": "π + e 是否无理数",
+   "en": "Irrationality of π + e",
+   "level": 13,
+   "status": "open",
+   "brief": "problems/pie.txt",
+   "json": "api/problems/pie.json"
+  },
+  {
+   "id": "unitdist",
+   "zh": "Erdős 单位距离问题",
+   "en": "Erdős Unit Distance Problem",
+   "level": 63,
+   "status": "claimed",
+   "brief": "problems/unitdist.txt",
+   "json": "api/problems/unitdist.json"
+  },
+  {
+   "id": "kakeya",
+   "zh": "挂谷猜想",
+   "en": "Kakeya Conjecture",
+   "level": 54,
+   "status": "partial",
+   "brief": "problems/kakeya.txt",
+   "json": "api/problems/kakeya.json"
+  },
+  {
+   "id": "jacobi",
+   "zh": "雅可比猜想",
+   "en": "Jacobian Conjecture",
+   "level": 58,
+   "status": "claimed",
+   "brief": "problems/jacobi.txt",
+   "json": "api/problems/jacobi.json"
+  },
+  {
+   "id": "catalanconst",
+   "zh": "卡塔兰常数是否无理数",
+   "en": "Irrationality of Catalan's Constant",
+   "level": 42,
+   "status": "claimed",
+   "brief": "problems/catalanconst.txt",
+   "json": "api/problems/catalanconst.json"
+  },
+  {
+   "id": "skolem",
+   "zh": "Skolem 可判定性问题",
+   "en": "Skolem's Problem",
+   "level": 71,
+   "status": "claimed",
+   "brief": "problems/skolem.txt",
+   "json": "api/problems/skolem.json"
+  }
+ ]
+}

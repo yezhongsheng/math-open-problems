@@ -1,0 +1,123 @@
+{
+ "id": "langlands",
+ "zh": "朗兰兹纲领",
+ "en": "Langlands Program",
+ "field": "代数几何",
+ "field_en": "Algebraic Geometry",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 46,
+ "prize": null,
+ "year": 1967,
+ "proposed_by": "Robert Langlands",
+ "proposed_by_zh": "Robert Langlands",
+ "statement": {
+  "zh": "数论中的伽罗瓦表示与调和分析中的自守表示，是否存在一套系统性的对应关系（函子性）？",
+  "en": "Is there a systematic correspondence (functoriality) between Galois representations in number theory and automorphic representations in harmonic analysis?"
+ },
+ "why_it_matters": {
+  "zh": "它被誉为「数学的大统一纲领」，把数论、代数几何、表示论、分析学连成一体。费马大定理的证明正是它的一个特例。",
+  "en": "It is called the grand unification programme of mathematics, linking number theory, algebraic geometry, representation theory and analysis. The proof of Fermat's Last Theorem is one of its special cases."
+ },
+ "key_idea": {
+  "zh": "朗兰兹纲领试图统一数论与代数几何，建立自守形式（代数侧）与数域上的 L 函数（解析侧）之间的对应关系。分两块：全局对应（自守表示 ↔ Galois 表示 ↔ L 函数）与互相对应（不同自守表示之间的转移）。函数域一侧由 Drinfeld 的 shtuka 理论基本完成，Laurent Lafforgue 证明了对所有余有限域的对应；数域一侧仍只在部分情形成立（如 GL_n 的模形式对应）。这是把数论中两大板块缝合起来的宏大计划，绝大部分部分仍未完成。",
+  "en": "The Langlands programme tries to unify number theory and algebraic geometry by establishing a correspondence between automorphic forms (the algebraic side) and L-functions over number fields (the analytic side). It has two halves: global correspondences (automorphic representation ↔ Galois representation ↔ L-function) and functoriality between different automorphic representations. The function-field side was essentially completed by Drinfeld's shtuka theory, with Laurent Lafforgue proving the correspondence for all finite fields of positive characteristic; the number-field side holds only in special cases, such as the modular-form correspondence for GL_n. It is a vast plan stitching together two large areas of number theory, and the overwhelming majority of it remains unfinished."
+ },
+ "formal_verification": {
+  "zh": "Lean 侧目前仅有基础组件：自守表示理论、代数群表示、L 函数的基础定义。完整的朗兰兹对应无法形式化，因为其对象本身（数域上自守表示的分类）尚未在数学上建立。相关的是 Alpöge 2026-12-07 声明中的第 6 项「绝对 shtuki」候选概念——这正是为函数域的 shtuka 寻找数域对应物，被视为纲领中缺失的一环；该候选定义已在 statements_only.tar.gz 的 Lean 文件中给出陈述形式（同样以 sorry 结尾）。同批文件还包括 Lang–Silverman 猜想（E(Q) 的 Mordell–Weil 群何时循环）与有效 Zilber–Pink 等朗兰兹/混合几何相关陈述。",
+  "en": "On the Lean side only foundational components exist so far: definitions from the theory of automorphic representations, algebraic group representations and L-functions. The full Langlands correspondence cannot be formalised, because its objects — the classification of automorphic representations over number fields — have not themselves been established in mathematics. A relevant development is item 6 of Alpöge's 2026-12-07 announcement, the candidate definition of \"absolute shtuka\": precisely the number-field analogue of the function-field shtuka, seen as the missing link in the programme. Its statement form appears in the Lean files of statements_only.tar.gz (again ending in sorry). The same batch also contains statements of Lang–Silverman (when is the Mordell–Weil group of E(Q) cyclic?) and effective Zilber–Pink."
+ },
+ "pitfalls": {
+  "zh": "朗兰兹纲领是一个研究纲领，不是一个猜想。说「朗兰兹已被证明」毫无意义，必须指明具体的对应、具体的群、具体的表示类。",
+  "en": "The Langlands programme is a research programme, not a conjecture. Saying \"Langlands is proved\" is meaningless; one must name a specific correspondence, a specific group, and a specific class of representations."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "函数域情形已由 Laurent Lafforgue 于 2002 年证明",
+   "局部朗兰兹对应已由 Harris–Taylor 等人证明",
+   "数域上的一般情形仍未完成"
+  ],
+  "en": [
+   "The function-field case was proved by Laurent Lafforgue in 2002",
+   "The local Langlands correspondence was proved by Harris–Taylor and others",
+   "The general number-field case remains incomplete"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026 年 OpenAI 手稿中出现第 069 号「量子几何朗兰兹对应」相关成果",
+   "Jacob Tsimerman 因极大拓展 o-极小方法在算术几何与复代数几何中的应用范围（不依赖 GRH 证明 André–Oort 猜想）获 2026 年菲尔兹奖，为朗兰兹相关研究开辟新路径",
+   "Alpöge 2026 年 12 月声明中提到「绝对 shtuka」候选定义，正是数域上缺失的函数域式几何工具"
+  ],
+  "en": [
+   "2026: OpenAI manuscript No. 069 concerns a \"quantum geometric Langlands correspondence\"",
+   "Jacob Tsimerman won the 2026 Fields Medal for greatly extending o-minimal methods to arithmetic and complex algebraic geometry (proving the André–Oort conjecture without GRH), opening new routes for Langlands-related research",
+   "Alpöge's December 2026 announcement mentions a candidate \"absolute shtuka\" definition — exactly the function-field-style geometric tool missing on the number-field side"
+  ]
+ },
+ "references": [
+  {
+   "author": "Langlands (1970)",
+   "title": "Problems in the theory of automorphic forms",
+   "venue": "Springer Lecture Notes 170"
+  },
+  {
+   "author": "Lafforgue (2002)",
+   "title": "Chtoucas de Drinfeld et correspondance de Langlands",
+   "venue": "Inventiones Mathematicae 147"
+  },
+  {
+   "author": "Harris & Taylor (2001)",
+   "title": "The geometry and cohomology of some simple Shimura varieties",
+   "venue": "Annals of Mathematics Studies 151"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Langlands (1967)",
+   "note": "Letter to Weil",
+   "url": "",
+   "citation": null
+  },
+  {
+   "title": "Drinfeld (1974)",
+   "note": "Moduli of Drinfeld towers",
+   "url": "",
+   "citation": "Izv. Akad. Nauk"
+  },
+  {
+   "title": "Lafforgue (2002)",
+   "note": "La conjecture de Fontaine–Mazur",
+   "url": "",
+   "citation": "J. Amer. Math. Soc. 15"
+  },
+  {
+   "title": "Alpöge (2026)",
+   "note": "Candidate notion of absolute shtuka (Lean statement)",
+   "url": "http://alpo.ge/statements_only.tar.gz",
+   "citation": null
+  }
+ ],
+ "code": [
+  {
+   "title": "alpo.ge/statements_only.tar.gz",
+   "url": "http://alpo.ge/statements_only.tar.gz",
+   "note": "Statement files covering absolute shtuka, Lang–Silverman, effective Zilber–Pink and more"
+  },
+  {
+   "title": "alpoge-lean-statements",
+   "url": "https://huggingface.co/datasets/nielsr/alpoge-lean-statements",
+   "note": "A 41-file mirror that can be inspected directly"
+  },
+  {
+   "title": "Mathlib4 · Number Theory",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Infrastructure for automorphic representations, L-functions and algebraic group representations"
+  }
+ ],
+ "brief_text": "problems/langlands.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-langlands"
+}

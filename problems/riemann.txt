@@ -1,0 +1,159 @@
+==========================================================================
+BRIEF: 黎曼猜想  /  Riemann Hypothesis
+==========================================================================
+id:            riemann
+field:         数论  /  Number Theory
+source:        克雷千禧年  /  Clay Millennium
+status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
+difficulty:    level 100/100  (heuristic, see api/levels.json)
+prize:         100 万美元
+proposed:      1859 by Bernhard Riemann
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/riemann.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/riemann.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 黎曼 ζ 函数的所有非平凡零点，是否都落在复平面上 Re(s) = ½ 这条竖直的「临界线」上？
+
+[EN] Do all nontrivial zeros of the Riemann zeta function lie on the vertical line Re(s) = ½?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它几乎等价于「素数在数轴上分布得有多均匀」。一旦成立，素数定理的误差项就能被压到 x^(1/2) 量级；一旦被推翻，现代解析数论的相当一部分地基要重修。超过 1 000 条数学命题以它成立为前提。
+
+[EN] It is almost equivalent to asking how evenly the primes are distributed along the number line. If true, the error term in the prime number theorem drops to x^(1/2); if false, a large part of modern analytic number theory has to be rebuilt. More than 1 000 mathematical statements are conditional on it.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 黎曼猜想说的是：ζ(s) 的所有非平凡零点（实部在 0 与 1 之间的解）都落在 Re(s)=1/2 这条竖线上。直观上，ζ 函数的零点对应素数在数轴上的"振动频率"，猜想断言这些振动全都对称地围绕 1/2。Alpöge 2026 年的证明走的是 Stepanov 方法：把零点重数转化为丢番图方程的解数上界，再用迭代 Theta 提升（iterated theta lift）构造出足够强的代数结构，使零点数被一个显式常数严格压住——而常数恰好是"如果存在偏离临界线的零点则矛盾"的量级。
+
+[EN] The Riemann hypothesis says that every nontrivial zero of ζ(s) — a solution whose real part lies between 0 and 1 — sits on the vertical line Re(s)=1/2. Informally, zeros of ζ encode the "frequencies" at which primes oscillate, and the conjecture asserts that all of them are symmetric about 1/2. The 2026 proof announced by Alpöge follows the Stepanov method: it converts the multiplicity of a zero into an upper bound on the number of solutions to a Diophantine equation, then uses iterated theta lifting to build algebraic structure strong enough that the zero count is bounded by an explicit constant — one whose size is precisely the scale that would contradict the existence of an off-critical-line zero.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Lean 4 + Mathlib 形式化。规模约 1 737 万行、175 187 个文件，分 14 个压缩分卷发布；Anthropic 的 Luke Sernau 另提供数十万行的压缩版本以便人类逐步拆解。MIT 的 Andrew Sutherland 独立核验：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明，核心定理与独立目标之间完成命题比对。Lean FRO 与 Mathlib 社区联合声明确认通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐。2026-10-15 起 Lean 正式提供 con-leche、con-ron 等多个独立检查器与带形式化可靠性证明的内核实现，本次核验在此套新机制下进行。
+
+[EN] Formalised in Lean 4 with Mathlib. About 17.37 million lines across 175 187 files, released in 14 compressed volumes; Anthropic's Luke Sernau additionally provided a compressed version of a few hundred thousand lines so that human mathematicians can walk through it step by step. Independent verification by Andrew Sutherland at MIT: all 175 187 modules compile, two independently written kernels accept the full derived proof, and the core theorems are propositionally compared against the independent goals. A joint statement by Lean FRO and the Mathlib community confirms that the proof passed machine compilation and kernel checking, and that the theorem statements align strictly with the community's standard definitions. From 2026-10-15 Lean officially ships multiple independent checkers (con-leche, con-ron) and kernel implementations with formalised soundness proofs, and this verification was carried out under that new mechanism.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 机器核验通过 ≠ 数学界接受。Lean 检查的是「形式化陈述是否成立」，它无法判断该陈述是否忠实表达了论文中的数学命题——这是人类的判断，核验器代替不了。
+
+[EN] A machine-checked proof is not a community-accepted proof. The Lean statement is checked; whether it faithfully formalises the human paper is a separate, human judgement that no kernel can make.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. Independent kernel re-verification
+      Recompile all 175 187 modules, have two mutually independent kernels accept them, and compare the core theorems propositionally against the public statement.
+  [ ] 2. Human review of the theta-lifting chain
+      Check that the iterated theta lifting acts on the right auxiliary variety, and that the simulation of zero multiplicities is faithful.
+  [ ] 3. Fidelity audit of the statement
+      Check that the formalised goal matches the Riemann hypothesis under the community standard definition — the step most often skipped, and the most fatal one.
+  [~] 4. A compressed version for human readers
+      Produce a version a mathematician can read from the start, so the argument is understood and not merely trusted.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1914 年 Hardy 证明临界线上存在无穷多个零点
+  - Levinson（1974）、Conrey（1989）把「落在临界线上的零点比例」推过三分之一，2011 年提升到 41% 以上
+  - 计算机已验证前 10^12 个非平凡零点全部位于临界线上，但有限验证不构成证明
+  - 2000 年被列为千禧年大奖难题
+
+  (EN)
+  - 1914: Hardy proves infinitely many zeros lie on the critical line
+  - Levinson (1974) and Conrey (1989) push the proportion of zeros on the critical line past one third; 2011 raises it above 41%
+  - Computers have verified the first 10^12 nontrivial zeros to lie on the critical line, but finite verification is not a proof
+  - 2000: designated a Millennium Prize Problem
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026-08：Anthropic 公布 Claude 关于临界线零点比例的结果，优化后下界超过 67.25%；Alpöge 与 Ralph Furman 研究该论证并公开形式化材料；洛林大学 Youness Lamzouri 随后给出更短、更概念化的新证明
+  - 2026-09-30 / 10-05：OpenAI 公开「准黎曼猜想」材料，199 页手稿给出 7/8 零点排除界，伴随手稿给出 11/12；较强的 7/8 仍不足以推出实部恰为 1/2
+  - 2026-11-20：Alpöge 宣称与 Claude 合作发现黎曼猜想及广义黎曼猜想的证明，公开约 17.5 万个文件、超 1 737 万行 Lean 代码（14 个压缩分卷），展开超过 25 万页
+  - MIT 的 Andrew Sutherland 公布核验记录：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明，核心定理与独立目标之间完成命题比对
+  - Lean FRO 与 Mathlib 社区发布联合声明，确认证明通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐
+  - 方法线索：借鉴 Stepanov 方法，以迭代 theta 提升模拟重数；对长度为 X 的 von Mangoldt 求和采用约 √X 的提升链
+  - 同日 Alessandro Maria Masullo 公开 940 页未使用 AI 的 GRH 证明草稿（耗时 12 年，Brian Conrad 已审阅数月），数小时后多名研究者借助 AI 模型报告问题
+  - Anthropic 同事 Luke Sernau 将代码库压缩到数十万行级别，便于人类数学家逐步拆解
+  - 现状：尚未获数学界普遍接受，人类理解证明仍需时间
+
+  (EN)
+  - 2026-08: Anthropic publishes Claude's result on the proportion of zeros on the critical line, with an optimised lower bound above 67.25%; Alpöge and Ralph Furman study the argument and release formalisation material; Youness Lamzouri (Laval) then gives a shorter, more conceptual proof
+  - 2026-09-30 / 10-05: OpenAI releases "near-Riemann" material — a 199-page manuscript giving a 7/8 zero-exclusion bound and a companion giving 11/12; 7/8 is still not enough to force a real part of exactly 1/2
+  - 2026-11-20: Alpöge announces a proof of the Riemann hypothesis and the generalised Riemann hypothesis produced together with Claude, releasing roughly 175 000 files and over 17.37 million lines of Lean code in 14 compressed volumes — more than 250 000 pages once expanded
+  - Andrew Sutherland at MIT publishes his verification record: all 175 187 modules compile, two independently written kernels accept the full derived proof, and the core theorems are propositionally compared against the independent goals
+  - A joint statement from Lean FRO and the Mathlib community confirms machine compilation and kernel checking, and strict alignment between the theorem statements and the community's standard definitions
+  - Methodological clue: it borrows the Stepanov method, simulating multiplicity with iterated theta lifting, and uses a lifting chain of roughly √X for von Mangoldt sums of length X
+  - The same day, Alessandro Maria Masullo publishes a 940-page AI-free draft proof of GRH (twelve years in the writing, reviewed by Brian Conrad over several months); within hours several researchers had reported problems with it using AI models
+  - Anthropic colleague Luke Sernau compressed the codebase to a few hundred thousand lines so human mathematicians can decompose it gradually
+  - Status: not yet generally accepted by the mathematical community; human understanding of the proof still takes time
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Riemann (1859) — Über die Anzahl der Primzahlen unter einer gegebenen Grösse  ·  Monatsberichte der Preußischen Akademie der Wissenschaften
+  * Hardy (1914) — Sur les zéros de la fonction ζ(s) de Riemann  ·  C. R. Acad. Sci. Paris 158
+  * Levinson (1974) — More than one third of zeros of Riemann's zeta-function are on ρ=1/2  ·  Advances in Mathematics 13
+  * Conrey (1989) — More than two fifths of the zeros of the Riemann zeta function are on the critical line  ·  J. Reine Angew. Math. 399
+  * Bui, Conrey, Young (2011) — More than 41% of the zeros of the zeta function are on the critical line  ·  Acta Arithmetica 141
+  * Platt & Trudgian (2021) — The Riemann hypothesis is true up to 3·10^12  ·  Bull. London Math. Soc. 53
+  * Alpöge (2026) — Remark on the Riemann Hypothesis (four-page note)  ·  alpo.ge/remark.pdf
+  * Sutherland (2026) — GRH verification log  ·  math.mit.edu/~drew/grh
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Alpöge (2026) — Remark on the Riemann Hypothesis (four-page author note)
+      https://alpo.ge/remark.pdf
+    * Lean / Mathlib community statement — Verification announcement for the formalised Riemann hypothesis proof
+      https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+    * Sutherland (2026) — GRH verification log (compilation log and kernel re-check)
+      https://math.mit.edu/~drew/grh
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Alpöge · GRH formalisation
+    https://github.com/alpoege/grh
+    About 17.37 million lines of Lean 4, in 14 compressed volumes
+  * Anthropic formal-math
+    https://github.com/anthropics/formal-math
+    Formal material for the ETH refutation and for GRH
+  * Lean Mathlib4
+    https://github.com/leanprover-community/mathlib4
+    The shared mathematics library behind every formalisation here
+  * MIT · Sutherland verification log
+    https://math.mit.edu/~drew/grh
+    The compilation and kernel verification log published by Andrew Sutherland: all 175 187 modules compile, and two independent kernels accept the full derived proof.
+  * Alpöge · four-page note on the Riemann hypothesis
+    https://alpo.ge/remark.pdf
+    A short PDF in which the author explains the method and structure of the proof, with pointers to the Stepanov method and iterated theta lifting.
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"riemann\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 黎曼猜想 / Riemann Hypothesis
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/riemann-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

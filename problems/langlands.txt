@@ -1,0 +1,123 @@
+==========================================================================
+BRIEF: 朗兰兹纲领  /  Langlands Program
+==========================================================================
+id:            langlands
+field:         代数几何  /  Algebraic Geometry
+source:        社区提出  /  Community
+status:        部分解决  /  Partially solved
+difficulty:    level 46/100  (heuristic, see api/levels.json)
+proposed:      1967 by Robert Langlands
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/langlands.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/langlands.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 数论中的伽罗瓦表示与调和分析中的自守表示，是否存在一套系统性的对应关系（函子性）？
+
+[EN] Is there a systematic correspondence (functoriality) between Galois representations in number theory and automorphic representations in harmonic analysis?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它被誉为「数学的大统一纲领」，把数论、代数几何、表示论、分析学连成一体。费马大定理的证明正是它的一个特例。
+
+[EN] It is called the grand unification programme of mathematics, linking number theory, algebraic geometry, representation theory and analysis. The proof of Fermat's Last Theorem is one of its special cases.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 朗兰兹纲领试图统一数论与代数几何，建立自守形式（代数侧）与数域上的 L 函数（解析侧）之间的对应关系。分两块：全局对应（自守表示 ↔ Galois 表示 ↔ L 函数）与互相对应（不同自守表示之间的转移）。函数域一侧由 Drinfeld 的 shtuka 理论基本完成，Laurent Lafforgue 证明了对所有余有限域的对应；数域一侧仍只在部分情形成立（如 GL_n 的模形式对应）。这是把数论中两大板块缝合起来的宏大计划，绝大部分部分仍未完成。
+
+[EN] The Langlands programme tries to unify number theory and algebraic geometry by establishing a correspondence between automorphic forms (the algebraic side) and L-functions over number fields (the analytic side). It has two halves: global correspondences (automorphic representation ↔ Galois representation ↔ L-function) and functoriality between different automorphic representations. The function-field side was essentially completed by Drinfeld's shtuka theory, with Laurent Lafforgue proving the correspondence for all finite fields of positive characteristic; the number-field side holds only in special cases, such as the modular-form correspondence for GL_n. It is a vast plan stitching together two large areas of number theory, and the overwhelming majority of it remains unfinished.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Lean 侧目前仅有基础组件：自守表示理论、代数群表示、L 函数的基础定义。完整的朗兰兹对应无法形式化，因为其对象本身（数域上自守表示的分类）尚未在数学上建立。相关的是 Alpöge 2026-12-07 声明中的第 6 项「绝对 shtuki」候选概念——这正是为函数域的 shtuka 寻找数域对应物，被视为纲领中缺失的一环；该候选定义已在 statements_only.tar.gz 的 Lean 文件中给出陈述形式（同样以 sorry 结尾）。同批文件还包括 Lang–Silverman 猜想（E(Q) 的 Mordell–Weil 群何时循环）与有效 Zilber–Pink 等朗兰兹/混合几何相关陈述。
+
+[EN] On the Lean side only foundational components exist so far: definitions from the theory of automorphic representations, algebraic group representations and L-functions. The full Langlands correspondence cannot be formalised, because its objects — the classification of automorphic representations over number fields — have not themselves been established in mathematics. A relevant development is item 6 of Alpöge's 2026-12-07 announcement, the candidate definition of "absolute shtuka": precisely the number-field analogue of the function-field shtuka, seen as the missing link in the programme. Its statement form appears in the Lean files of statements_only.tar.gz (again ending in sorry). The same batch also contains statements of Lang–Silverman (when is the Mordell–Weil group of E(Q) cyclic?) and effective Zilber–Pink.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 朗兰兹纲领是一个研究纲领，不是一个猜想。说「朗兰兹已被证明」毫无意义，必须指明具体的对应、具体的群、具体的表示类。
+
+[EN] The Langlands programme is a research programme, not a conjecture. Saying "Langlands is proved" is meaningless; one must name a specific correspondence, a specific group, and a specific class of representations.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 函数域情形已由 Laurent Lafforgue 于 2002 年证明
+  - 局部朗兰兹对应已由 Harris–Taylor 等人证明
+  - 数域上的一般情形仍未完成
+
+  (EN)
+  - The function-field case was proved by Laurent Lafforgue in 2002
+  - The local Langlands correspondence was proved by Harris–Taylor and others
+  - The general number-field case remains incomplete
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026 年 OpenAI 手稿中出现第 069 号「量子几何朗兰兹对应」相关成果
+  - Jacob Tsimerman 因极大拓展 o-极小方法在算术几何与复代数几何中的应用范围（不依赖 GRH 证明 André–Oort 猜想）获 2026 年菲尔兹奖，为朗兰兹相关研究开辟新路径
+  - Alpöge 2026 年 12 月声明中提到「绝对 shtuka」候选定义，正是数域上缺失的函数域式几何工具
+
+  (EN)
+  - 2026: OpenAI manuscript No. 069 concerns a "quantum geometric Langlands correspondence"
+  - Jacob Tsimerman won the 2026 Fields Medal for greatly extending o-minimal methods to arithmetic and complex algebraic geometry (proving the André–Oort conjecture without GRH), opening new routes for Langlands-related research
+  - Alpöge's December 2026 announcement mentions a candidate "absolute shtuka" definition — exactly the function-field-style geometric tool missing on the number-field side
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Langlands (1970) — Problems in the theory of automorphic forms  ·  Springer Lecture Notes 170
+  * Lafforgue (2002) — Chtoucas de Drinfeld et correspondance de Langlands  ·  Inventiones Mathematicae 147
+  * Harris & Taylor (2001) — The geometry and cohomology of some simple Shimura varieties  ·  Annals of Mathematics Studies 151
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Langlands (1967) — Letter to Weil
+      
+    * Drinfeld (1974) — Moduli of Drinfeld towers
+      (cited in Izv. Akad. Nauk)
+    * Lafforgue (2002) — La conjecture de Fontaine–Mazur
+      (cited in J. Amer. Math. Soc. 15)
+    * Alpöge (2026) — Candidate notion of absolute shtuka (Lean statement)
+      http://alpo.ge/statements_only.tar.gz
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * alpo.ge/statements_only.tar.gz
+    http://alpo.ge/statements_only.tar.gz
+    Statement files covering absolute shtuka, Lang–Silverman, effective Zilber–Pink and more
+  * alpoge-lean-statements
+    https://huggingface.co/datasets/nielsr/alpoge-lean-statements
+    A 41-file mirror that can be inspected directly
+  * Mathlib4 · Number Theory
+    https://github.com/leanprover-community/mathlib4
+    Infrastructure for automorphic representations, L-functions and algebraic group representations
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"langlands\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 朗兰兹纲领 / Langlands Program
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/langlands-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

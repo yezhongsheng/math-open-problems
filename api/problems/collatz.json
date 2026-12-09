@@ -1,0 +1,115 @@
+{
+ "id": "collatz",
+ "zh": "考拉兹猜想",
+ "en": "Collatz Conjecture",
+ "field": "动力系统",
+ "field_en": "Dynamical Systems",
+ "source": "Erdős Problems",
+ "source_en": "Erdős Problems",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 29,
+ "prize": null,
+ "year": 1937,
+ "proposed_by": "Lothar Collatz",
+ "proposed_by_zh": "Lothar Collatz",
+ "statement": {
+  "zh": "对任意正整数，偶数就除以 2，奇数就乘 3 加 1，反复下去是否总会到达 1？",
+  "en": "Starting from any positive integer — halve it if even, triple-and-add-one if odd — does the process always reach 1?"
+ },
+ "why_it_matters": {
+  "zh": "规则小学生都能懂，却没有任何数学工具能处理它。Erdős 曾说：「数学还没准备好回答这类问题。」",
+  "en": "The rule is understandable to any schoolchild, and no mathematical tool can handle it. Erdős once said: \"Mathematics is not ready to answer questions of this kind.\""
+ },
+ "key_idea": {
+  "zh": "考拉兹映射是 n 为奇数时取 3n+1、n 为偶数时取 n/2。对每个初始值，猜想轨道最终都到达 1。已证部分依赖两件工具：一是 3n+1 迭代中\"n 永远不小于 3/2\"这一 descent 论证（等价地，轨道中 3 的倍数占比不能太低）；二是 Tao 2019 年的\"几乎所有轨道达到任意给定阈值\"定理——用 logarithmic density 换掉了\"全部\"，代价是例外集合密度为零但可能非空。真正的难点在于把\"几乎所有\"推进到\"全部\"，需要控制例外轨道的结构性。",
+  "en": "The Collatz map sends n to 3n+1 when n is odd and n/2 when n is even; the conjecture says every orbit eventually reaches 1. The proved part rests on two tools. First, a descent argument showing that during the 3n+1 iteration n never stays above 3/2 — equivalently, that multiples of 3 cannot occupy too small a share of the orbit. Second, Tao's 2019 theorem that \"almost all\" orbits (in the sense of logarithmic density) fall below any given threshold: \"almost all\" replaces \"all\" at the cost of an exceptional set of density zero that may still be non-empty. The real difficulty is pushing \"almost all\" to \"all\", which requires control over the structure of the exceptional orbits."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 中有 Collatz 映射的形式化定义与若干有限步长度的验证，但猜想本身尚未形式化证明。2026 年在 AI 辅助形式化领域出现重要安全事件：研究者 Ramana Kumar 公开了一份借助 AI 完成的 Collatz\"反证\"，代码不含 sorry 却利用了 Lean 内核处理嵌套归纳类型时的漏洞；独立 Rust 检查器 nanoda 也因另一处软件缺陷接受了这份错误证明。OpenAI 研究员 Daniel Selsam 随后于 7–8 月发现多个逻辑内核与运行时漏洞，其中部分能让系统错误接受对 False 的证明；Leo de Moura 于 8 月公开复盘并陆续修复，10 月 15 日宣布提供多个独立检查器与带可靠性证明的内核实现。",
+  "en": "Mathlib4 contains a formal definition of the Collatz map and verifications for bounded lengths, but the conjecture itself is not formally proved. A major safety incident occurred in AI-assisted formalisation in 2026: researcher Ramana Kumar published an AI-assisted \"disproof\" of Collatz whose code contained no sorry but exploited a flaw in the Lean kernel when handling nested inductive types; the independent Rust checker nanoda also accepted the erroneous proof because of a separate software defect. OpenAI researcher Daniel Selsam then found several logic-kernel and runtime vulnerabilities in July–August, some of which let a system wrongly accept a proof of False; Leo de Moura published a post-mortem in August and shipped fixes, announcing on 15 October multiple independent checkers and kernel implementations with soundness proofs."
+ },
+ "pitfalls": {
+  "zh": "2026 年的假证明事件是全领域的警示：代码里没有 sorry、两个检查器都通过了，结果仍然错误，因为 Lean 内核在处理嵌套归纳类型时有漏洞。「内核接受了」的上限就是内核本身的上限。",
+  "en": "The 2026 Collatz incident is the cautionary tale of the whole field: a proof with no sorry, accepted by two checkers, was still wrong because the kernel had a bug. \"The Lean kernel accepted it\" is only as strong as the kernel."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "已验证到约 2^68（约 2.9×10^20）以内的所有数最终都回到 1",
+   "2019 年陶哲轩证明「几乎所有」（对数密度为 1 的）整数在迭代中最终会变小",
+   "2009 年 Conway 等证明其推广形式在一般可计算意义下不可判定"
+  ],
+  "en": [
+   "Every number up to roughly 2^68 (about 2.9×10^20) has been verified to reach 1",
+   "2019: Tao proves that \"almost all\" integers (logarithmic density 1) eventually fall below any fixed threshold",
+   "2009: Conway and others prove that the generalised version is undecidable in the general computable sense"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "至今不知道是否存在一个发散到无穷的轨道",
+   "2026 年的 AI 冲击尚未在此问题上产生实质进展"
+  ],
+  "en": [
+   "It is still unknown whether a single orbit diverges to infinity",
+   "The 2026 AI assault has produced no substantive progress on this problem"
+  ]
+ },
+ "references": [
+  {
+   "author": "Collatz (1937)",
+   "title": "Original formulation of the problem",
+   "venue": "Not formally published"
+  },
+  {
+   "author": "Tao (2022)",
+   "title": "Almost all orbits of the Collatz map attain almost bounded values",
+   "venue": "Forum of Mathematics, Pi 10"
+  },
+  {
+   "author": "Conway (1972)",
+   "title": "Unpredictable iterations",
+   "venue": "Proc. 1972 Number Theory Conf."
+  }
+ ],
+ "papers": [
+  {
+   "title": "Tao (2019)",
+   "note": "Almost all orbits of the Collatz map attain almost bounded values",
+   "url": "https://arxiv.org/abs/1909.03562",
+   "citation": null
+  },
+  {
+   "title": "Lagarias (1985)",
+   "note": "The computational complexity of simulating Collatz maps",
+   "url": "https://arxiv.org/abs/chao-dyn/0503639",
+   "citation": null
+  },
+  {
+   "title": "Terras (1976)",
+   "note": "A stopping time problem on the positive integers",
+   "url": "https://arxiv.org/abs/math/0611040",
+   "citation": null
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Collatz",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "The formal definition of the Collatz map and finite-step verification"
+  },
+  {
+   "title": "Lean kernel security advisory",
+   "url": "https://github.com/leanprover/lean4",
+   "note": "Fixes for the kernel vulnerabilities of 2026 and the new independent checkers"
+  },
+  {
+   "title": "OpenAI · irrationality of Catalan’s constant",
+   "url": "https://github.com/openai/math",
+   "note": "The proof manuscript for the irrationality of Catalan’s constant (G)."
+  }
+ ],
+ "brief_text": "problems/collatz.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-collatz"
+}

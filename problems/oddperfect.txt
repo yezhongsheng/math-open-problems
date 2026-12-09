@@ -1,0 +1,115 @@
+==========================================================================
+BRIEF: 奇完全数是否存在  /  Existence of Odd Perfect Numbers
+==========================================================================
+id:            oddperfect
+field:         数论  /  Number Theory
+source:        经典教科书  /  Classical
+status:        未解决  /  Unsolved
+difficulty:    level 21/100  (heuristic, see api/levels.json)
+proposed:      ancient by 古希腊时期
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/oddperfect.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/oddperfect.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 是否存在一个奇数，恰好等于它所有真因数之和？偶完全数早已被完全刻画（6、28、496…），但奇的一个都没找到。
+
+[EN] Does an odd number exist that equals the sum of its proper divisors? Even perfect numbers are fully classified (6, 28, 496…), but not one odd example has ever been found.
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 欧几里得与欧拉把偶完全数彻底解决了，奇完全数却成了漏网之鱼。数学家掌握了大量「如果它存在就必须是…」的条件，却既没找到也没排除。
+
+[EN] Euclid and Euler finished off the even case completely; the odd case slipped through. Mathematicians have accumulated a long list of conditions that such a number "must" satisfy, yet have neither found one nor ruled it out.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 奇完全数问题问：是否存在奇数的完全数（等于其真因数之和）。已知奇完美数若存在必形如 N = q^α m²，q ≡ α ≡ 1 (mod 4)。Euler 证明了这一结构，Touchard 进一步要求 N 必含至少 9 个不同素因子，Nielsen 给出 10 个素因子的下界。计算已排除 10^1500 以下。难点在于"必需因子的数量"与"最小素因子"的递推约束互相牵制：加入更多素因子会放大 N 的规模，从而超出已经验证的范围。
+
+[EN] The question is whether an odd perfect number — one equal to the sum of its proper divisors — exists. If it does, Euler showed it must have the form N = q^α m² with q ≡ α ≡ 1 (mod 4). Touchard further required at least nine distinct prime factors, and Nielsen raised the bound to ten. Computation has excluded everything below 10^1500. The difficulty is that the constraint on the number of required factors and the constraint on the smallest prime factor pull against each other: adding more prime factors inflates N past the range already checked.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Mathlib4 中有完全数（perfect number）的形式化定义与欧拉型偶完全数（2^(p-1)(2^p−1) 形式）的证明，包括梅森素数充分必要条件相关的工作；但"奇完全数不存在"这一猜想本身尚无形式化证明。相关进展包括 Euler 奇完美数形式与 Touchard 定理在文献中的机器辅助检验工作。
+
+[EN] Mathlib4 contains a formal definition of perfect numbers and proofs of the Eulerian even form 2^(p−1)(2^p−1), including the necessary and sufficient condition on Mersenne primes. The conjecture that no odd perfect number exists is not formally proved. Related work includes machine-assisted checking of the Eulerian odd-perfect-number form and Touchard's theorem.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] N 的下界与素因子个数下界是互相牵制的：证明「至少 11 个不同素因子」的同时也削弱了 N 的规模约束。不要把其中一项的增加读成接近矛盾。
+
+[EN] Lower bounds on N and lower bounds on the number of prime factors pull in opposite directions: proving "at least eleven distinct primes" simultaneously weakens the size constraint you need. Do not read a rise in one as progress toward a contradiction.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 2012 年 Ochem 与 Rao 证明：若存在，则它必须大于 10^1500
+  - 计入重数的素因子总数至少 101 个，不同素因子至少 10 个（Nielsen，2015）
+  - 最大素因子必须大于 10^8，第二大素因子大于 10^4
+  - 笛卡尔曾给出一个「伪奇完全数」，说明纯局部整除推理会遇到壁垒
+
+  (EN)
+  - 2012: Ochem and Rao prove that if one exists it must exceed 10^1500
+  - Counting multiplicity there are at least 101 prime factors and at least 10 distinct ones (Nielsen, 2015)
+  - The largest prime factor must exceed 10^8 and the second largest must exceed 10^4
+  - Descartes produced a "pseudo odd perfect number", showing that purely local divisibility reasoning hits a wall
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026 年尚无新的下界或结构结果公布
+  - 仍是最典型的「条件丰富但无法收口」的问题
+
+  (EN)
+  - No new lower bound or structural result was announced in 2026
+  - It remains the textbook case of "rich in conditions, impossible to close"
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Ochem & Rao (2012) — Odd perfect numbers are greater than 10^1500  ·  Mathematics of Computation 81
+  * Nielsen (2015) — Odd perfect numbers have at least 10 distinct prime factors  ·  Mathematics of Computation 84
+  * Goto & Ohno (2008) — Odd perfect numbers have a prime factor exceeding 10^8  ·  Math. Comp. 77
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Euler (1747) — De formis a + b = c + c^2 …
+      (cited in the classical characterisation of the shape of odd perfect numbers)
+    * Touchard (1953) — On a theorem of Th. Chowla
+      (cited in Bull. Soc. Math. France 81)
+    * Nielsen (2015) — Odd perfect numbers have at least ten distinct prime factors
+      (cited in Math. Comp. 84)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Perfect Numbers
+    https://github.com/leanprover-community/mathlib4
+    Definition of perfect numbers and the theorems on even perfect numbers
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"oddperfect\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 奇完全数是否存在 / Existence of Odd Perfect Numbers
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/oddperfect-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

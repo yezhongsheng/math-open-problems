@@ -1,0 +1,111 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "problems": 25,
+ "millennium": 7,
+ "events": 17,
+ "references": 83,
+ "papers": 86,
+ "code_repositories": 59,
+ "problems_with_formalisation": 25,
+ "problems_with_steps": 6,
+ "status_counts": {
+  "claimed": 7,
+  "open": 12,
+  "indep": 1,
+  "partial": 5
+ },
+ "source_counts": {
+  "克雷千禧年": 6,
+  "经典教科书": 6,
+  "Erdős Problems": 5,
+  "希尔伯特 23 问题": 2,
+  "社区提出": 2,
+  "Green 100 问题": 1,
+  "Smale 第 16 问题": 1,
+  "OEIS 数列": 1,
+  "Kourovka 笔记": 1
+ },
+ "prize_problems": [
+  {
+   "id": "riemann",
+   "zh": "黎曼猜想",
+   "en": "Riemann Hypothesis",
+   "prize": "100 万美元"
+  },
+  {
+   "id": "navier",
+   "zh": "纳维–斯托克斯存在性与光滑性",
+   "en": "Navier–Stokes Existence and Smoothness",
+   "prize": "100 万美元"
+  },
+  {
+   "id": "yangmills",
+   "zh": "杨–米尔斯存在性与质量间隙",
+   "en": "Yang–Mills Existence and Mass Gap",
+   "prize": "100 万美元"
+  },
+  {
+   "id": "hodge",
+   "zh": "霍奇猜想",
+   "en": "Hodge Conjecture",
+   "prize": "100 万美元"
+  },
+  {
+   "id": "bsd",
+   "zh": "伯奇与斯温纳顿–戴雅猜想",
+   "en": "Birch and Swinnerton-Dyer Conjecture",
+   "prize": "100 万美元"
+  },
+  {
+   "id": "pvsnp",
+   "zh": "P 对 NP 问题",
+   "en": "P versus NP",
+   "prize": "100 万美元"
+  }
+ ],
+ "hardest": [
+  {
+   "id": "riemann",
+   "level": 100
+  },
+  {
+   "id": "navier",
+   "level": 96
+  },
+  {
+   "id": "yangmills",
+   "level": 92
+  },
+  {
+   "id": "hodge",
+   "level": 88
+  },
+  {
+   "id": "bsd",
+   "level": 83
+  }
+ ],
+ "easiest": [
+  {
+   "id": "legendre",
+   "level": 1
+  },
+  {
+   "id": "mersenne",
+   "level": 4
+  },
+  {
+   "id": "erdosstraus",
+   "level": 8
+  },
+  {
+   "id": "pie",
+   "level": 13
+  },
+  {
+   "id": "cramer",
+   "level": 17
+  }
+ ]
+}

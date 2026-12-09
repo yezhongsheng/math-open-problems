@@ -1,0 +1,6 @@
+# build artefacts are committed on purpose — they are the agent-facing API.
+# Only local scratch files are ignored.
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

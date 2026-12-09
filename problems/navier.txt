@@ -1,0 +1,150 @@
+==========================================================================
+BRIEF: 纳维–斯托克斯存在性与光滑性  /  Navier–Stokes Existence and Smoothness
+==========================================================================
+id:            navier
+field:         数学物理  /  Mathematical Physics
+source:        克雷千禧年  /  Clay Millennium
+status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
+difficulty:    level 96/100  (heuristic, see api/levels.json)
+prize:         100 万美元
+proposed:      1822 by Navier / Stokes
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/navier.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/navier.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 三维不可压缩流体的运动方程，其解是否永远存在且光滑？还是会在有限时间内出现奇点（爆破）？
+
+[EN] Do the equations of motion of three-dimensional incompressible fluid always have solutions that exist forever and stay smooth — or do singularities (blow-up) appear in finite time?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它是描述流体运动的基本方程，工程上用了几百年，数学上却连「解一定存在」都没能证明。湍流至今缺乏严格的数学解释。
+
+[EN] These are the basic equations of fluid motion, used in engineering for centuries, yet mathematics cannot even prove that solutions always exist. Turbulence still has no rigorous mathematical explanation.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 纳维–斯托克斯问题问：三维不可压缩流体的初值问题是否有唯一的光滑解。难点是三维情况下涡度拉伸项没有控制，方程的正则性无法靠先验估计闭合。OpenAI 2026-09 的路线是走克雷题目的 C、D 方向——不证明"任意初值都有光滑解"，而是构造一个处处光滑的外力，使得某些初始流动在有限时间内必然爆破。这绕开了唯一性证明的困难，转而证明"存在反例"。Alpöge 与 Buckmaster 的 11-20 论文进一步声称连外力都不需要。
+
+[EN] The Navier–Stokes problem asks whether the initial value problem for three-dimensional incompressible fluid has a unique smooth solution. The difficulty in three dimensions is that the vortex-stretching term is uncontrolled, so regularity does not close via a priori estimates. OpenAI's September 2026 route takes directions C and D of the Clay statement: rather than proving that every initial datum yields a smooth solution, it constructs an everywhere-smooth forcing term such that some initial flows must blow up in finite time. That sidesteps the uniqueness problem and proves existence of a counterexample instead. Alpöge and Buckmaster's November paper claims the forcing is not even needed.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] OpenAI 于 2026-09-08 发布约 166 页论文与配套 Lean 验证代码（GPT-6 Astra 另用 17 小时完成形式化）；形式化成果已在 Mathlib 体系中完成并被列为已形式化定理之一（Navier–Stokes 强制爆破）。11-20 Alpöge 与 Buckmaster 发布 79 页无外力爆破论文，其 GitHub 仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建，因此完整复现仍需这些材料。2026 年 9 月围绕成果归属产生争议，Buckmaster 质疑 OpenAI 模型接触过其研究会话数据，25 位数学家联署批评，OpenAI 承认无法完全排除产品数据参与训练。克雷研究所 9-11 声明称"似乎已被解决"，但其问题页仍标 Active 而非 Solved。
+
+[EN] On 2026-09-08 OpenAI released roughly a 166-page paper with accompanying Lean verification code (GPT-6 Astra separately completed the formalisation in 17 hours); the formalised result is listed among the formalised theorems in the Mathlib ecosystem (Navier–Stokes forced blow-up). On 11-20 Alpöge and Buckmaster published a 79-page paper claiming blow-up without forcing; their GitHub README states plainly that the computational certificate and the interval-arithmetic program verifying the conditions are not included and that the patched Lean package has not been rebuilt, so full reproduction still requires those materials. Attribution was disputed in September 2026: Buckmaster questioned whether OpenAI's models had seen his research conversations, 25 mathematicians signed a criticism, and OpenAI denied it while admitting it could not fully rule out that product data had entered training. The Clay Institute said on 11 September that the problem "seems to have been solved", while its problem page still reads Active.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 「克雷意义上的已解决」需要同行评议发表、两年等待与普遍接受。166 页论文加一个 Lean 文件是声明，不是认定——克雷自己的问题页至今仍写 Active。
+
+[EN] "Solved" in the Clay sense needs refereed publication, two years of waiting, and general acceptance. A 166-page paper plus a Lean file is a claim, not a recognition. Clay itself still marks the problem Active.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [ ] 1. Supply the interval-arithmetic certificate
+      The unforced version is missing the computational certificate and the interval-arithmetic program verifying the conditions; without them reproduction cannot be claimed.
+  [ ] 2. Rebuild the patched Lean package
+      The repository README states plainly that the patched Lean package has not been rebuilt.
+  [x] 3. Separate the forced and unforced statements
+      They are two different conclusions and must be stated separately in both the paper and the formalisation artefacts.
+  [ ] 4. The Clay procedure
+      Enter refereed publication, wait two years, and pass the test of general acceptance — the problem page still reads Active.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1934 年 Leray 证明弱解存在，但弱解是否唯一、是否光滑都未知
+  - 二维情形已完全解决：解整体存在且光滑
+  - 1982 年 Caffarelli–Kohn–Nirenberg 证明奇点集在三维空间中的「测度」为零
+  - 克雷官方问题陈述（Charles Fefferman 撰写）列了四个可选答案：A、B 是「解始终光滑」，C、D 是允许光滑外力的「会崩溃」，证明任一即算解决
+
+  (EN)
+  - 1934: Leray proves existence of weak solutions; whether they are unique or smooth remains unknown
+  - The two-dimensional case is completely solved: solutions exist globally and stay smooth
+  - 1982: Caffarelli–Kohn–Nirenberg show the singular set has measure zero in three dimensions
+  - The official Clay statement (written by Charles Fefferman) lists four acceptable answers: A and B ("solutions always stay smooth"), C and D ("blow-up with a smooth forcing allowed"); proving any one of them counts as a solution
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026-09-08：OpenAI 宣布内部系统得到三维不可压纳维–斯托克斯方程在光滑外力下的有限时间爆破解答，公开 166 页论文与 Lean 形式化。声称证明的正是 C 与 D 方向
+  - 约 1 万个 AI 智能体分组并行探索，可读取缓存互联网、运行代码并组内通信；近 100 个智能体先用约 50 小时做出无外力欧拉方程的有限时间奇点，随后资源转向纳维–斯托克斯；GPT-6 Astra 另用 17 小时完成 Lean 形式化
+  - 解题过程中智能体发送 270 万条消息、消耗约 1 300 亿输出 token；OpenAI 表示不申领克雷奖金
+  - 2026-09-11：克雷研究所表示该问题「似乎已被解决」，同时强调评估程序「刻意不急于求成」；其问题页目前仍标为 Active
+  - 归属争议：Buckmaster 与 Alpöge 此前已公布带光滑外力的欧拉方程有限时间奇点成果并完成 Lean 验证（公开时间早约 12 小时）；25 位数学家联署声明批评 OpenAI
+  - 2026-11-20：Alpöge 与 Buckmaster 发布 79 页论文，声称无需外力，三维空间及周期空间中某些光滑初始流动也会有限时间爆破，走自相似结构路线
+  - 该仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建
+
+  (EN)
+  - 2026-09-08: OpenAI announces that an internal system obtained finite-time blow-up for the three-dimensional incompressible Navier–Stokes equations under smooth forcing, releasing a 166-page paper and a Lean formalisation. It claims directions C and D
+  - Roughly 10 000 AI agents explored in parallel groups, able to read cached internet content, run code and communicate within groups; nearly 100 agents first produced finite-time singularities for the unforced Euler equations after about 50 hours, after which resources shifted to Navier–Stokes; GPT-6 Astra separately completed the Lean formalisation in 17 hours
+  - During the work the agents sent 2.7 million messages and consumed roughly 130 billion output tokens; OpenAI stated it would not claim the Clay prize
+  - 2026-09-11: the Clay Institute said the problem "seems to have been solved" while stressing that the evaluation procedure is "deliberately in no hurry"; its problem page still reads Active
+  - Attribution dispute: Buckmaster and Alpöge had already published finite-time singularities for the Euler equations with smooth forcing, with Lean verification, roughly 12 hours earlier; 25 mathematicians signed a statement criticising OpenAI
+  - 2026-11-20: Alpöge and Buckmaster publish a 79-page paper claiming no forcing is required — certain smooth initial flows in three-dimensional and periodic space blow up in finite time, via a self-similar structure
+  - Their repository README states explicitly that the computational certificate and the interval-arithmetic program for the verification conditions are not included and that the patched Lean package has not been rebuilt
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Navier (1822) — Mémoire sur les lois du mouvement des fluides  ·  Mém. Acad. Sci. Inst. France 6
+  * Stokes (1845) — On the theories of the internal friction of fluids in motion  ·  Trans. Cambridge Phil. Soc. 8
+  * Leray (1934) — Sur le mouvement d'un liquide visqueux emplissant l'espace  ·  Acta Mathematica 63
+  * Caffarelli, Kohn, Nirenberg (1982) — Partial regularity of suitable weak solutions of the Navier-Stokes equations  ·  Comm. Pure Appl. Math. 35
+  * Fefferman (2006) — Existence and smoothness of the Navier-Stokes equation  ·  Clay Mathematics Institute
+  * OpenAI (2026) — Navier–Stokes solution (166 pages + Lean)  ·  cdn.openai.com / openai.com/index/navier-stokes-solution
+  * Alpöge & Buckmaster (2026) — Finite-time blow-up of the Navier–Stokes equations (79 pages)  ·  github.com/tristanbuckmaster/navier-stokes
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * OpenAI (2026) — The 166-page paper proving Navier–Stokes (forced case, directions C and D)
+      https://github.com/openai/math
+    * Alpöge & Buckmaster (2026) — Unforced finite-time blow-up paper (79 pages)
+      https://github.com/tristanbuckmaster/navier-stokes
+    * Buckmaster & Vicol (2019) — Nonuniqueness of weak solutions to the Navier–Stokes equation
+      (cited in Ann. Math. 189)
+    * Luo & Xin (2021) — Nonuniqueness of weak solutions for the Navier–Stokes equation in ℝ³
+      (cited in Science 372)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * OpenAI math repository
+    https://github.com/openai/math
+    The Lean formalisation of the forced Navier–Stokes blow-up
+  * Alpöge & Buckmaster repository
+    https://github.com/tristanbuckmaster/navier-stokes
+    Companion material for the 79-page paper; the computation certificates and interval-arithmetic programs are not included yet
+  * Mathlib4 · Navier–Stokes basics
+    https://github.com/leanprover-community/mathlib4
+    Basic formalisation of the Navier–Stokes equations and regularity
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"navier\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 纳维–斯托克斯存在性与光滑性 / Navier–Stokes Existence and Smoothness
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/navier-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

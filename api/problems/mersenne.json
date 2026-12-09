@@ -1,0 +1,100 @@
+{
+ "id": "mersenne",
+ "zh": "梅森素数是否有无穷多个",
+ "en": "Infinitude of Mersenne Primes",
+ "field": "数论",
+ "field_en": "Number Theory",
+ "source": "经典教科书",
+ "source_en": "Classical",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 4,
+ "prize": null,
+ "year": 1644,
+ "proposed_by": "Marin Mersenne",
+ "proposed_by_zh": "Marin Mersenne",
+ "statement": {
+  "zh": "形如 2^p − 1 的素数（梅森素数）是否有无穷多个？",
+  "en": "Are there infinitely many primes of the form 2^p − 1 (Mersenne primes)?"
+ },
+ "why_it_matters": {
+  "zh": "梅森素数与偶完全数一一对应，所以它同时决定了完全数是否有无穷多个。此外它也是已知最大素数的主要来源。",
+  "en": "Mersenne primes correspond one-to-one to even perfect numbers, so they decide whether there are infinitely many perfect numbers. They are also the main source of the largest known primes."
+ },
+ "key_idea": {
+  "zh": "梅森素数是 2^p−1 形式（p 为素数）的素数。2^n−1 在 n 为合数时必为合数（因为 2^ab−1 可被 2^a−1 整除），故只需考察素数指数 p。判定 2^p−1 是否素数用 Lucas–Lehmer 检验：在一处模 2^p 的二次剩余域中迭代 s_{n+1}=s_n²−2，若经过 p−2 步回到 4 则为素数。要证明无穷多个梅森素数存在极难：目前所有已知例子都是偶然发现的，没有控制指数分布的有效工具。",
+  "en": "A Mersenne prime is a prime of the form 2^p − 1 with p prime. Since 2^n − 1 is composite whenever n is composite (because 2^ab − 1 is divisible by 2^a − 1), only prime exponents need be considered. Primality of 2^p − 1 is decided by the Lucas–Lehmer test: iterate s_{n+1} = s_n² − 2 in a quadratic-residue ring modulo 2^p; if after p − 2 steps the sequence returns to 4, the number is prime. Proving infinitude is extremely hard: every known example was found by accident, and no tool controls the distribution of exponents."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 中有 Lucas–Lehmer 检验的形式化：对给定素数 p，检验 2^p−1 的素性已被证明，并在可计算意义上完成核验；也有梅森素数与偶完全数之间的双向刻画（2^p−1 为素数 ⟺ 2^(p−1)(2^p−1) 为完全数）。但\"存在无穷多个梅森素数\"这一猜想本身尚无形式化证明，属于典型的\"计算已核验、猜想未攻克\"状态。",
+  "en": "Mathlib4 contains a formalised Lucas–Lehmer test: for a given prime p, the primality of 2^p − 1 is proved and checked in the computable sense. There is also the two-way characterisation between Mersenne primes and even perfect numbers (2^p − 1 prime ⟺ 2^(p−1)(2^p−1) perfect). The infinitude conjecture itself is not formally proved — a textbook case of \"verified computationally, conjecture untouched\"."
+ },
+ "pitfalls": {
+  "zh": "Lucas–Lehmer 检验证明的是某一个具体的 2^p−1 是素数，对下一个毫无保证。「已检验到 p = X」与「存在无穷多个」是两回事。",
+  "en": "The Lucas–Lehmer test proves a specific 2^p − 1 is prime; it says nothing about the next one. \"Checked for p up to X\" and \"infinitely many exist\" are unrelated statements."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "目前已知 52 个梅森素数",
+   "最大的是 2^136279841 − 1，共 41 024 320 位数字，2024 年 10 月由 Luke Durant 借助 GPU 云算力发现",
+   "GIMPS 分布式计算项目持续运行，联网设备超过 300 万台"
+  ],
+  "en": [
+   "52 Mersenne primes are currently known",
+   "The largest is 2^136279841 − 1 with 41 024 320 digits, found in October 2024 by Luke Durant using GPU cloud computing",
+   "The GIMPS distributed computing project keeps running with more than three million networked machines"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "截至 2026 年 12 月，仍未发现第 53 个梅森素数",
+   "启发式模型预测有无穷多个，但始终没有证明"
+  ],
+  "en": [
+   "As of December 2026, no 53rd Mersenne prime has been found",
+   "Heuristic models predict infinitely many, but there is still no proof"
+  ]
+ },
+ "references": [
+  {
+   "author": "Mersenne (1644)",
+   "title": "Cogitata physico-mathematica",
+   "venue": "Paris"
+  },
+  {
+   "author": "GIMPS project",
+   "title": "Great Internet Mersenne Prime Search",
+   "venue": "mersenne.org"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Lucas (1878)",
+   "note": "Théorie des fonctions numériques simplement périodiques",
+   "url": "",
+   "citation": "J. de Math. Pures Appl. 6"
+  },
+  {
+   "title": "Mersenne (1644)",
+   "note": "Proposition 1348",
+   "url": "",
+   "citation": "Les Nouveaux Éléments de Géométrie"
+  },
+  {
+   "title": "Dubner (1983)",
+   "note": "A new approach to the factorization of M_p",
+   "url": "",
+   "citation": "Math. Comp. 41"
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Lucas–Lehmer",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Formalised checks of the Lucas–Lehmer test for Mersenne primes"
+  }
+ ],
+ "brief_text": "problems/mersenne.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-mersenne"
+}

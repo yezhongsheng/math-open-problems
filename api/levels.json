@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-09",
+ "disclaimer": "A documented heuristic, not a measurement. It ranks problems within this catalogue only and carries no meaning across catalogues.",
+ "formula": "score = 10*lv + status_bonus + prize_bonus + source_bonus + fame_bonus; level = percentile rank of score within the catalogue, 1..100, 100 = hardest",
+ "status_bonus": {
+  "claimed": 25,
+  "solved": 20,
+  "indep": 18,
+  "partial": 8,
+  "open": 0
+ },
+ "source_bonus": {
+  "克雷千禧年": 12,
+  "Erdős Problems": 6,
+  "希尔伯特 23 问题": 8,
+  "Green 100 问题": 4,
+  "Smale 第 16 问题": 3,
+  "Kourovka 笔记": 2,
+  "OEIS 数列": 2,
+  "经典教科书": 0,
+  "社区提出": 0
+ },
+ "levels": {
+  "riemann": 100,
+  "navier": 96,
+  "yangmills": 92,
+  "hodge": 88,
+  "bsd": 83,
+  "abc": 79,
+  "pvsnp": 75,
+  "skolem": 71,
+  "continuum": 67,
+  "unitdist": 63,
+  "jacobi": 58,
+  "kakeya": 54,
+  "hilbert16": 50,
+  "langlands": 46,
+  "catalanconst": 42,
+  "eulerconst": 38,
+  "twin": 33,
+  "collatz": 29,
+  "goldbach": 25,
+  "oddperfect": 21,
+  "cramer": 17,
+  "pie": 13,
+  "erdosstraus": 8,
+  "mersenne": 4,
+  "legendre": 1
+ }
+}

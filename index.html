@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>未解数学问题 · 2026 进展追踪</title>
+<title data-t="未解数学问题 · 2026 进展追踪">未解数学问题 · 2026 进展追踪</title>
 <meta name="description" content="当代未解数学问题全景：千禧年大奖难题实时状态、2026 年 AI 辅助证明浪潮、论文与代码索引、开放问题提交。">
 <style>
 :root{
@@ -37,7 +37,14 @@ header.scrolled{border-bottom-color:var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink)}
 .brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,var(--accent-2),var(--accent));display:grid;place-items:center;color:#0b1020;font-family:var(--serif);font-weight:700;font-size:17px}
 .links{display:flex;gap:22px;font-size:13.5px;color:var(--ink-3)}
-.links a{color:inherit;position:relative;padding:4px 0;transition:color .25s}
+.links a{color:inherit;position:relative;padding:4px 0;transition:color .25s;white-space:nowrap}
+html[lang="en"] .links{gap:15px;font-size:12.4px;letter-spacing:-.1px}
+html[lang="en"] .brand span:last-child{white-space:nowrap}
+html[lang="en"] .brand{font-size:14.5px}
+html[lang="en"] .card .en{display:none}
+.code-list li .cite{opacity:.75;font-style:italic}
+.code-list li b{color:var(--ink)}
+.code-list li a.sch{font-size:12px;opacity:.7}
 .links a:hover,.links a.on{color:var(--ink);text-decoration:none}
 .links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--accent);transition:width .3s}
 .links a:hover::after{width:100%}
@@ -264,6 +271,53 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .search{margin-left:0;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== bilingual + agent bridge + new modules ===== */
+.sel{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:13px;font-family:inherit;cursor:pointer}
+.sel:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.sortbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:13px}
+.sortbar .lb{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.lvbadge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.lvbadge b{color:var(--accent);font-weight:600}
+.apgrid,.pgrid,.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.apanel,.pbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.apanel h4,.pbox h4{font-size:15.5px;margin-bottom:9px}
+.promptbox{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-family:var(--mono);font-size:12px;color:var(--accent-3);word-break:break-all}
+.briefout{width:100%;min-height:240px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--ink-2);font-family:var(--mono);font-size:11.5px;padding:12px;line-height:1.55;resize:vertical}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.reqs{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--ink-2)}
+.reqs li{margin-bottom:6px}
+.note.warn{border-color:color-mix(in srgb,var(--danger) 45%,transparent);background:color-mix(in srgb,var(--danger) 9%,transparent);color:var(--ink)}
+.fine{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.62}
+.srcbars{display:grid;gap:11px}
+.sb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sb .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;margin-bottom:8px}
+.sb .bar{height:8px;border-radius:5px;background:var(--bg-2);overflow:hidden}
+.sb .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+.tier{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px}
+.tier h4{font-size:14px;margin-bottom:6px}
+.tier p{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.tier.n1{border-left-color:var(--danger)}
+.tier.n2{border-left-color:var(--accent)}
+.tier.n3{border-left-color:var(--accent-2)}
+.tier.n4{border-left-color:var(--accent-3)}
+.kbds{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;list-style:none;margin-top:8px}
+.kbds li{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:9px}
+.kbds kbd{font-family:var(--mono);font-size:11px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;padding:2px 7px;color:var(--accent)}
+.prize{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.prize:last-child{border-bottom:0}
+.prize .amt{font-family:var(--mono);color:var(--accent);font-size:12.5px;white-space:nowrap}
+.lvrow{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:5px 0}
+.lvrow .nm{flex:1;color:var(--ink-2)}
+.lvrow .bar{flex:1.4;height:6px;border-radius:4px;background:var(--bg-2);overflow:hidden}
+.lvrow .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-3),var(--accent))}
+.lvrow .vv{font-family:var(--mono);color:var(--ink-3);width:34px;text-align:right}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.subnav a{font-size:12px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.subnav a:hover{color:var(--ink);border-color:var(--line-2);text-decoration:none}
+#lang{min-width:58px;justify-content:center;font-weight:600}
+@media(max-width:640px){.apgrid,.pgrid,.lgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -271,19 +325,23 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header id="header">
   <div class="wrap nav">
-    <a href="#top" class="brand"><span class="mark">∑</span><span>未解数学问题</span></a>
+    <a href="#top" class="brand"><span class="mark">∑</span><span data-t="未解数学问题" data-tn="未解数学问题">未解数学问题</span></a>
     <nav class="links" id="links">
-      <a href="#now">2026 剧变</a>
-      <a href="#mill">千禧年</a>
-      <a href="#all">全部问题</a>
-      <a href="#lab">临界线</a>
-      <a href="#codes">代码库</a>
-      <a href="#submit">提交成果</a>
-      <a href="#fields">其他学科</a>
-      <a href="#res">资源</a>
+      <a href="#now" data-t="2026 剧变" data-tn="2026 剧变">2026 剧变</a>
+      <a href="#mill" data-t="千禧年" data-tn="千禧年">千禧年</a>
+      <a href="#all" data-t="全部问题" data-tn="全部问题">全部问题</a>
+      <a href="#lab" data-t="临界线" data-tn="临界线">临界线</a>
+      <a href="#codes" data-t="代码库" data-tn="代码库">代码库</a>
+      <a href="#agent" data-t="Agent 工作台" data-tn="Agent 工作台">Agent 工作台</a>
+      <a href="#prizes" data-t="奖金与等级" data-tn="奖金与等级">奖金与等级</a>
+      <a href="#live" data-t="实时动态" data-tn="实时动态">实时动态</a>
+      <a href="#submit" data-t="提交成果" data-tn="提交成果">提交成果</a>
+      <a href="#fields" data-t="其他学科" data-tn="其他学科">其他学科</a>
+      <a href="#res" data-t="资源" data-tn="资源">资源</a>
     </nav>
     <div class="tools">
-      <button class="btn" id="theme">◐ 主题</button>
+      <button class="btn" id="lang" title="Language / 语言">EN</button>
+      <button class="btn" id="theme" data-t="◐ 主题">◐ 主题</button>
       <button class="menu" id="menu" aria-label="菜单">≡</button>
     </div>
   </div>
@@ -293,14 +351,14 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="hero">
     <div class="glow"></div><div class="glow b"></div>
     <div class="wrap">
-      <div class="eyebrow"><i></i>Open Problems in Mathematics · 状态更新至 2026-12</div>
-      <h1>数学正在被<em>重新书写</em></h1>
-      <p class="lead">2026 年是转折之年：AI 辅助的形式化证明接连冲击千禧年难题，Erdős 单位距离猜想被推翻，三维挂谷猜想被证明，两位中国籍数学家首获菲尔兹奖。这里追踪每个问题的真实状态、论文与代码出处。</p>
+      <div class="eyebrow"><i></i>Open Problems in Mathematics · <span data-t="状态更新至 2026-12">状态更新至 2026-12</span></div>
+      <h1><span data-t="数学正在被">数学正在被</span><em data-t="重新书写">重新书写</em></h1>
+      <p class="lead" data-t="2026 年是转折之年：AI 辅助的形式化证明接连冲击千禧年难题，Erdős 单位距离猜想被推翻，三维挂谷猜想被证明，两位中国籍数学家首获菲尔兹奖。这里追踪每个问题的真实状态、论文与代码出处。">2026 年是转折之年：AI 辅助的形式化证明接连冲击千禧年难题，Erdős 单位距离猜想被推翻，三维挂谷猜想被证明，两位中国籍数学家首获菲尔兹奖。这里追踪每个问题的真实状态、论文与代码出处。</p>
       <div class="stats" id="stats">
-        <div class="stat reveal"><b data-n="25">0</b><span>追踪的开放问题</span></div>
-        <div class="stat reveal"><b data-n="7">0</b><span>千禧年大奖难题</span></div>
-        <div class="stat reveal"><b data-n="3">0</b><span>已出现完整证明声明</span></div>
-        <div class="stat reveal"><b data-n="17614">0</b><span>外部数据库问题总量</span></div>
+        <div class="stat reveal"><b data-n="25">0</b><span data-t="追踪的开放问题">追踪的开放问题</span></div>
+        <div class="stat reveal"><b data-n="7">0</b><span data-t="千禧年大奖难题">千禧年大奖难题</span></div>
+        <div class="stat reveal"><b data-n="3">0</b><span data-t="已出现完整证明声明">已出现完整证明声明</span></div>
+        <div class="stat reveal"><b data-n="17614">0</b><span data-t="外部数据库问题总量">外部数据库问题总量</span></div>
       </div>
     </div>
   </div>
@@ -308,9 +366,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="now">
     <div class="wrap">
       <div class="sec-head">
-        <h2>2026：猜想崩塌之年</h2>
-        <p>以下事件按时间排列，全部来自公开报道与官方仓库。「宣称证明」「机器核验」「人类理解」「克雷认定」是四件不同的事，本页严格区分。</p>
-        <div class="notice"><b>阅读提示：</b>带红色标记的是尚未完成完整验证的声明。截至 2026 年 12 月，克雷数学研究所正式列入「已解决」名单的仍只有庞加莱猜想一道。</div>
+        <h2 data-t="2026：猜想崩塌之年">2026：猜想崩塌之年</h2>
+        <p data-t="以下事件按时间排列，全部来自公开报道与官方仓库。「宣称证明」「机器核验」「人类理解」「克雷认定」是四件不同的事，本页严格区分。">以下事件按时间排列，全部来自公开报道与官方仓库。「宣称证明」「机器核验」「人类理解」「克雷认定」是四件不同的事，本页严格区分。</p>
+        <div class="notice"><b data-t="阅读提示：">阅读提示：</b> <span data-t="带红色标记的是尚未完成完整验证的声明。截至 2026 年 12 月，克雷数学研究所正式列入「已解决」名单的仍只有庞加莱猜想一道。">带红色标记的是尚未完成完整验证的声明。截至 2026 年 12 月，克雷数学研究所正式列入「已解决」名单的仍只有庞加莱猜想一道。</span></div>
       </div>
       <div class="now" id="nowlist"><div class="now-fill" id="nowfill"></div></div>
     </div>
@@ -319,8 +377,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="mill">
     <div class="wrap">
       <div class="sec-head">
-        <h2>千禧年大奖难题 · 实时状态</h2>
-        <p>2000 年克雷数学研究所列出，每题悬赏 100 万美元。认定程序要求：解答发表于合格出版物、发表后至少两年、并获全球数学共同体普遍接受。</p>
+        <h2 data-t="千禧年大奖难题 · 实时状态">千禧年大奖难题 · 实时状态</h2>
+        <p data-t="2000 年克雷数学研究所列出，每题悬赏 100 万美元。认定程序要求：解答发表于合格出版物、发表后至少两年、并获全球数学共同体普遍接受。">2000 年克雷数学研究所列出，每题悬赏 100 万美元。认定程序要求：解答发表于合格出版物、发表后至少两年、并获全球数学共同体普遍接受。</p>
       </div>
       <div class="board" id="board"></div>
     </div>
@@ -329,42 +387,171 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="all">
     <div class="wrap">
       <div class="sec-head">
-        <h2>全部问题</h2>
-        <p>点击卡片查看完整背景、历史进展、2026 年最新进展与参考文献。状态分为：未解决 / 部分解决 / 已宣称证明（待验证）/ 已证明独立。</p>
+        <h2 data-t="全部问题">全部问题</h2>
+        <p data-t="点击卡片查看完整背景、历史进展、2026 年最新进展与参考文献。状态分为：未解决 / 部分解决 / 已宣称证明（待验证）/ 已证明独立。">点击卡片查看完整背景、历史进展、2026 年最新进展与参考文献。状态分为：未解决 / 部分解决 / 已宣称证明（待验证）/ 已证明独立。</p>
       </div>
       <div class="filters">
         <div id="cats" style="display:flex;gap:9px;flex-wrap:wrap"></div>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="q" placeholder="搜索名称、提出者、关键词…" autocomplete="off">
+          <input id="q" placeholder="搜索名称、提出者、关键词…" autocomplete="off" data-tp="搜索名称、提出者、关键词…">
+        </div>
+        <div class="sortbar">
+          <span class="lb" data-t="状态">状态</span>
+          <select id="fStatus" class="sel"><option value="" data-t="全部">全部</option></select>
+          <span class="lb" data-t="来源">来源</span>
+          <select id="fSrc" class="sel"><option value="" data-t="全部">全部</option></select>
+          <span class="lb" data-t="排序">排序</span>
+          <select id="fSort" class="sel">
+            <option value="default" data-t="默认顺序">默认顺序</option>
+            <option value="year" data-t="按年代">按年代</option>
+            <option value="hard" data-t="最难">最难</option>
+            <option value="easy" data-t="最易">最易</option>
+            <option value="recent" data-t="最新进展">最新进展</option>
+            <option value="prize" data-t="奖金最高">奖金最高</option>
+            <option value="alpha" data-t="字母序">字母序</option>
+          </select>
+          <span class="lb" data-t="结果">结果</span>
+          <span class="lvbadge" id="resCount"></span>
+          <button class="btn" id="btnExport" data-t="导出当前结果">导出当前结果</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
+  <section id="agent">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="Agent 工作台">Agent 工作台</h2>
+        <p data-t="把本站变成 agent 可读、可执行、可验证的数据源。下面每一项都是纯静态文件，不需要后端，也不需要任何密钥。">把本站变成 agent 可读、可执行、可验证的数据源。下面每一项都是纯静态文件，不需要后端，也不需要任何密钥。</p>
+        <div class="subnav">
+          <a href="agent.txt" target="_blank" rel="noopener">agent.txt</a>
+          <a href="api/problems.json" target="_blank" rel="noopener">api/problems.json</a>
+          <a href="api/catalogue.txt" target="_blank" rel="noopener">api/catalogue.txt</a>
+          <a href="api/millennium.json" target="_blank" rel="noopener">api/millennium.json</a>
+          <a href="api/stats.json" target="_blank" rel="noopener">api/stats.json</a>
+          <a href="api/levels.json" target="_blank" rel="noopener">api/levels.json</a>
+          <a href="problems/index.json" target="_blank" rel="noopener">problems/index.json</a>
+        </div>
+      </div>
+      <div class="apgrid">
+        <div class="apanel reveal">
+          <h4 data-t="① 让 agent 接管这个站">① 让 agent 接管这个站</h4>
+          <p data-t="把这行粘进 Claude Code、Codex、Cursor 或任何能跑 shell 的 agent，它会读取协议并开始工作。">把这行粘进 Claude Code、Codex、Cursor 或任何能跑 shell 的 agent，它会读取协议并开始工作。</p>
+          <div class="promptbox"><code id="agentPrompt"></code></div>
+          <div class="btns">
+            <button class="btn primary" id="copyPrompt" data-t="复制提示">复制提示</button>
+            <a class="btn" href="agent.txt" download data-t="下载 agent.txt">下载 agent.txt</a>
+          </div>
+          <h5 style="margin-top:18px;font-size:13.5px" data-t="运行前需要">运行前需要</h5>
+          <ul class="reqs">
+            <li data-t="git、curl、python3。">git、curl、python3。</li>
+            <li data-t="已登录的 GitHub CLI（gh auth login 一次）。agent 用你的身份开 PR，贡献就记在你名下——绝不要把令牌交给 agent。">已登录的 GitHub CLI（gh auth login 一次）。agent 用你的身份开 PR，贡献就记在你名下——绝不要把令牌交给 agent。</li>
+            <li data-t="通过 elan 装好 Lean，外加约 10 GB 空闲磁盘（Mathlib 首次下载要几分钟）。">通过 elan 装好 Lean，外加约 10 GB 空闲磁盘（Mathlib 首次下载要几分钟）。</li>
+            <li data-t="agent 跑在你自己机器上、用你自己的模型额度。本站不分文不收费。">agent 跑在你自己机器上、用你自己的模型额度。本站不分文不收费。</li>
+          </ul>
+        </div>
+        <div class="apanel reveal">
+          <h4 data-t="② 生成单题简报">② 生成单题简报</h4>
+          <p data-t="每个问题都有一份纯文本简报：陈述、核心思想、形式化现状、常见误述、该先查的文献、代码地址和提交方式。">每个问题都有一份纯文本简报：陈述、核心思想、形式化现状、常见误述、该先查的文献、代码地址和提交方式。</p>
+          <select id="briefPick" class="sel" style="width:100%;margin-top:6px"></select>
+          <textarea id="briefOut" class="briefout" spellcheck="false" readonly style="margin-top:10px"></textarea>
+          <div class="btns">
+            <button class="btn primary" id="copyBrief" data-t="复制简报">复制简报</button>
+            <button class="btn" id="dlBrief" data-t="下载 .txt">下载 .txt</button>
+            <a class="btn" id="briefLink" target="_blank" rel="noopener" data-t="查看仓库文件">查看仓库文件</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prizes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="奖金、等级与来源完成度">奖金、等级与来源完成度</h2>
+        <p data-t="本站一分钱不发、不抽成，也不参与任何奖金分配。这里的奖金信息只是入口：认领必须回到原颁奖方，按他们自己的规则。">本站一分钱不发、不抽成，也不参与任何奖金分配。这里的奖金信息只是入口：认领必须回到原颁奖方，按他们自己的规则。</p>
+        <div class="subnav">
+          <a href="#bysrc" data-t="来源完成度">来源完成度</a>
+          <a href="#levels" data-t="等级说明">等级说明</a>
+        </div>
+      </div>
+      <div class="pgrid">
+        <div class="pbox reveal">
+          <h4 data-t="克雷百万美元奖金（7 题）">克雷百万美元奖金（7 题）</h4>
+          <div id="prizeList"></div>
+          <p class="fine" data-t="截至 2026 年 12 月，只有庞加莱猜想（2002–2003 年 Perelman 证明）被克雷正式列入已解决名单。认定程序要求：解答发表于合格出版物、发表后至少两年、并获全球数学共同体普遍接受。">截至 2026 年 12 月，只有庞加莱猜想（2002–2003 年 Perelman 证明）被克雷正式列入已解决名单。认定程序要求：解答发表于合格出版物、发表后至少两年、并获全球数学共同体普遍接受。</p>
+        </div>
+        <div class="pbox reveal" id="levels">
+          <h4 data-t="难度等级（1–100）">难度等级（1–100）</h4>
+          <p class="fine" style="margin-top:0" data-t="等级是本站自己算的一个启发式排序，不是测量值，只在本目录内部有意义。公式：内部难度 × 10 + 状态加成 + 奖金加成 + 来源加成 + 知名度加成，然后取目录内的百分位名次。等级 80 表示比目录里约 80% 的问题更难。">等级是本站自己算的一个启发式排序，不是测量值，只在本目录内部有意义。公式：内部难度 × 10 + 状态加成 + 奖金加成 + 来源加成 + 知名度加成，然后取目录内的百分位名次。等级 80 表示比目录里约 80% 的问题更难。</p>
+          <div id="lvList" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div id="bysrc" style="margin-top:26px">
+        <h3 style="font-size:16px;margin-bottom:12px" data-t="来源完成度">来源完成度</h3>
+        <div id="srcBars" class="srcbars"></div>
+        <p class="fine" data-t="这里衡量的是本站收录条目的状态分布，不是该来源整体被解决的进度——两者不是一回事。">这里衡量的是本站收录条目的状态分布，不是该来源整体被解决的进度——两者不是一回事。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="live">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="实时动态、贡献者与术语辨析">实时动态、贡献者与术语辨析</h2>
+        <p data-t="本站的「投稿」全部落在仓库 Issue 里，公开可查。下面的数据直接读自 GitHub 公开 API，没有中间服务器。">本站的「投稿」全部落在仓库 Issue 里，公开可查。下面的数据直接读自 GitHub 公开 API，没有中间服务器。</p>
+        <div class="subnav">
+          <a href="#tiers" data-t="四个层次">四个层次</a>
+          <a href="#kbds" data-t="键盘快捷键">键盘快捷键</a>
+        </div>
+      </div>
+      <div class="lgrid">
+        <div class="pbox reveal">
+          <h4 data-t="最新投稿">最新投稿</h4>
+          <div id="liveFeed" class="feed"><div class="q-empty" data-t="读取中…">读取中…</div></div>
+        </div>
+        <div class="pbox reveal">
+          <h4 data-t="贡献者排行">贡献者排行</h4>
+          <div id="leader" class="feed"><div class="q-empty" data-t="读取中…">读取中…</div></div>
+          <p class="fine" data-t="按「已收录」标签统计。目前还没有人提交，所以这里是空的。">按「已收录」标签统计。目前还没有人提交，所以这里是空的。</p>
+        </div>
+      </div>
+      <div id="tiers" style="margin-top:28px">
+        <h3 style="font-size:16px;margin-bottom:12px" data-t="别把四件事混为一谈">别把四件事混为一谈</h3>
+        <div class="tiers" id="tierList"></div>
+        <p class="fine" data-t="2026 年的新闻里，最常见的错误就是把第 2 层说成第 4 层。机器核验只说明形式化陈述成立，它不判断该陈述是否忠实表达了论文中的数学命题，也不代表学界已经接受。">2026 年的新闻里，最常见的错误就是把第 2 层说成第 4 层。机器核验只说明形式化陈述成立，它不判断该陈述是否忠实表达了论文中的数学命题，也不代表学界已经接受。</p>
+      </div>
+      <div id="kbds" style="margin-top:26px">
+        <h3 style="font-size:16px;margin-bottom:6px" data-t="键盘快捷键">键盘快捷键</h3>
+        <ul class="kbds" id="kbdList"></ul>
+      </div>
+    </div>
+  </section>
+
   <section id="lab">
     <div class="wrap">
       <div class="sec-head">
-        <h2>看一眼黎曼猜想的现场</h2>
-        <p>拖动滑块让 t 沿临界线前进。曲线每次穿过原点，对应的就是一个非平凡零点——黎曼猜想断言所有零点都在这条线上。</p>
+        <h2 data-t="看一眼黎曼猜想的现场">看一眼黎曼猜想的现场</h2>
+        <p data-t="拖动滑块让 t 沿临界线前进。曲线每次穿过原点，对应的就是一个非平凡零点——黎曼猜想断言所有零点都在这条线上。">拖动滑块让 t 沿临界线前进。曲线每次穿过原点，对应的就是一个非平凡零点——黎曼猜想断言所有零点都在这条线上。</p>
       </div>
       <div class="lab reveal">
         <div class="lab-grid">
           <canvas id="cv" width="760" height="520" aria-label="黎曼 zeta 函数在临界线上的轨迹图"></canvas>
           <div>
-            <h3>ζ(½ + it) 的轨迹</h3>
-            <p>这条螺线由 ζ 函数在临界线上的取值连成。t 从 0 走到 50，共穿过原点 10 次，位置正是已知的非平凡零点。</p>
+            <h3 data-t="ζ(½ + it) 的轨迹">ζ(½ + it) 的轨迹</h3>
+            <p data-t="这条螺线由 ζ 函数在临界线上的取值连成。t 从 0 走到 50，共穿过原点 10 次，位置正是已知的非平凡零点。">这条螺线由 ζ 函数在临界线上的取值连成。t 从 0 走到 50，共穿过原点 10 次，位置正是已知的非平凡零点。</p>
             <div class="readout">
               <div><small>t</small><b id="rt">0.00</b></div>
               <div><small>|ζ(½+it)|</small><b id="rz">0.00</b></div>
-              <div><small>已过零点</small><b id="rn">0</b></div>
+              <div><small data-t="已过零点">已过零点</small><b id="rn">0</b></div>
             </div>
             <div class="ctl">
-              <button class="btn primary" id="play">▶ 播放</button>
+              <button class="btn primary" id="play" data-t="▶ 播放">▶ 播放</button>
               <input type="range" id="rng" min="0" max="50" step="0.02" value="0" aria-label="t 的取值">
             </div>
-            <p class="hint">数值由 Borwein 交错级数加速算法实时计算（40 项），在 t ≤ 50 范围内与真实值吻合。圆点标出前 10 个非平凡零点：14.13、21.02、25.01、30.42、32.94、37.59、40.92、43.33、48.01、49.77。</p>
+            <p class="hint" data-t="数值由 Borwein 交错级数加速算法实时计算（40 项），在 t ≤ 50 范围内与真实值吻合。圆点标出前 10 个非平凡零点：14.13、21.02、25.01、30.42、32.94、37.59、40.92、43.33、48.01、49.77。">数值由 Borwein 交错级数加速算法实时计算（40 项），在 t ≤ 50 范围内与真实值吻合。圆点标出前 10 个非平凡零点：14.13、21.02、25.01、30.42、32.94、37.59、40.92、43.33、48.01、49.77。</p>
           </div>
         </div>
       </div>
@@ -374,8 +561,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="codes">
     <div class="wrap">
       <div class="sec-head">
-        <h2>问题相关代码与实现</h2>
-        <p>每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。</p>
+        <h2 data-t="问题相关代码与实现">问题相关代码与实现</h2>
+        <p data-t="每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。">每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。</p>
       </div>
       <div class="code-index" id="code-index"></div>
     </div>
@@ -384,138 +571,138 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="submit">
     <div class="wrap">
       <div class="sec-head">
-        <h2>提交论文与代码</h2>
-        <p>外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。</p>
+        <h2 data-t="提交论文与代码">提交论文与代码</h2>
+        <p data-t="外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。">外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。</p>
       </div>
       <div class="submit reveal">
 
         <div class="auth">
           <div class="auth-head">
-            <h4>身份认证</h4>
-            <span class="auth-badge" id="auth-badge">未认证</span>
+            <h4 data-t="身份认证">身份认证</h4>
+            <span class="auth-badge" id="auth-badge" data-t="未认证">未认证</span>
           </div>
           <div id="auth-user" hidden></div>
           <div class="auth-row" id="auth-row">
             <input id="auth-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_ 开头的 GitHub 访问令牌">
-            <button class="btn primary" id="auth-go">验证身份</button>
-            <button class="btn" id="auth-out" hidden>退出认证</button>
+            <button class="btn primary" id="auth-go" data-t="验证身份">验证身份</button>
+            <button class="btn" id="auth-out" hidden data-t="退出认证">退出认证</button>
           </div>
           <div class="auth-note">
-            <b>为什么需要令牌：</b>本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。<br>
-            <b>令牌要求：</b>GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token，勾选 <code>public_repo</code> 一项即可（细粒度令牌无法访问他人仓库，不适用）。<br>
-            <b>安全说明：</b>令牌<b>仅保存在当前页面的内存中</b>，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。
+            <b data-t="为什么需要令牌：">为什么需要令牌：</b><span data-t="本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。">本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。</span><br>
+            <b data-t="令牌要求：">令牌要求：</b>GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> <span data-t="→ Generate new token，勾选">→ Generate new token，勾选</span> <code>public_repo</code> <span data-t="一项即可（细粒度令牌无法访问他人仓库，不适用）。">一项即可（细粒度令牌无法访问他人仓库，不适用）。</span><br>
+            <b data-t="安全说明：">安全说明：</b><span data-t="令牌">令牌</span><b data-t="仅保存在当前页面的内存中">仅保存在当前页面的内存中</b><span data-t="，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。">，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。</span>
           </div>
         </div>
 
         <div class="form locked" id="form">
           <div>
-            <label for="f-type">提交类型</label>
+            <label for="f-type" data-t="提交类型">提交类型</label>
             <select id="f-type">
-              <option value="论文 / 预印本">论文 / 预印本</option>
-              <option value="Lean 形式化代码">Lean 形式化代码</option>
-              <option value="研究进展更新">研究进展更新</option>
-              <option value="数据集 / 计算结果">数据集 / 计算结果</option>
-              <option value="勘误 / 纠错">勘误 / 纠错</option>
-              <option value="新问题建议">新问题建议</option>
+              <option value="论文 / 预印本" data-t="论文 / 预印本">论文 / 预印本</option>
+              <option value="Lean 形式化代码" data-t="Lean 形式化代码">Lean 形式化代码</option>
+              <option value="研究进展更新" data-t="研究进展更新">研究进展更新</option>
+              <option value="数据集 / 计算结果" data-t="数据集 / 计算结果">数据集 / 计算结果</option>
+              <option value="勘误 / 纠错" data-t="勘误 / 纠错">勘误 / 纠错</option>
+              <option value="新问题建议" data-t="新问题建议">新问题建议</option>
             </select>
           </div>
           <div>
-            <label for="f-prob">关联问题</label>
-            <select id="f-prob"><option value="（未指定）">（未指定）</option></select>
+            <label for="f-prob" data-t="关联问题">关联问题</label>
+            <select id="f-prob"><option value="（未指定）" data-t="（未指定）">（未指定）</option></select>
           </div>
           <div class="full">
-            <label for="f-title">标题</label>
+            <label for="f-title" data-t="标题">标题</label>
             <input id="f-title" placeholder="例如：Erdős #205 的部分解法（含 Lean 验证）">
           </div>
           <div class="full">
-            <label for="f-url">链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）</label>
+            <label for="f-url" data-t="链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）">链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）</label>
             <input id="f-url" placeholder="https://arxiv.org/abs/... 或 https://github.com/...">
           </div>
           <div>
-            <label for="f-author">作者 / 署名</label>
+            <label for="f-author" data-t="作者 / 署名">作者 / 署名</label>
             <input id="f-author" placeholder="姓名或机构，可留空">
           </div>
           <div>
-            <label for="f-affil">单位 / 联系邮箱（可留空）</label>
+            <label for="f-affil" data-t="单位 / 联系邮箱（可留空）">单位 / 联系邮箱（可留空）</label>
             <input id="f-affil" placeholder="例如：某大学数学系 / name@example.com">
           </div>
           <div class="full">
-            <label for="f-body">说明</label>
+            <label for="f-body" data-t="说明">说明</label>
             <textarea id="f-body" placeholder="简述结果内容、验证方式（是否经 Lean 核验、是否有独立复现）、与现有文献的关系。"></textarea>
           </div>
           <div class="full">
             <label class="declare"><input type="checkbox" id="f-agree">
-              <span>我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。</span></label>
+              <span data-t="我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。">我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。</span></label>
           </div>
           <div class="full form-actions">
-            <button class="btn primary" id="f-go">提交审核</button>
-            <button class="btn" id="f-prev">预览内容</button>
-            <button class="btn" id="f-copy">复制 Markdown</button>
-            <button class="btn" id="f-anon">不认证，仅生成 Issue 链接</button>
+            <button class="btn primary" id="f-go" data-t="提交审核">提交审核</button>
+            <button class="btn" id="f-prev" data-t="预览内容">预览内容</button>
+            <button class="btn" id="f-copy" data-t="复制 Markdown">复制 Markdown</button>
+            <button class="btn" id="f-anon" data-t="不认证，仅生成 Issue 链接">不认证，仅生成 Issue 链接</button>
           </div>
           <div class="full"><div class="preview" id="f-out"></div></div>
         </div>
 
         <div class="queue">
           <div class="queue-head">
-            <h4>审核队列</h4>
-            <span id="q-count">读取中…</span>
+            <h4 data-t="审核队列">审核队列</h4>
+            <span id="q-count" data-t="读取中…">读取中…</span>
           </div>
-          <div class="queue-list" id="q-list"><div class="q-empty">正在从 GitHub 读取提交记录…</div></div>
+          <div class="queue-list" id="q-list"><div class="q-empty" data-t="正在从 GitHub 读取提交记录…">正在从 GitHub 读取提交记录…</div></div>
         </div>
 
         <div class="queue">
           <div class="queue-head">
-            <h4>提交代码与实现</h4>
-            <span id="c-count">代码可提交到本站仓库，提交后此处显示仓库地址</span>
+            <h4 data-t="提交代码与实现">提交代码与实现</h4>
+            <span id="c-count" data-t="代码可提交到本站仓库，提交后此处显示仓库地址">代码可提交到本站仓库，提交后此处显示仓库地址</span>
           </div>
           <div class="code-form">
             <div>
-              <label for="c-prob">关联问题</label>
-              <select id="c-prob"><option value="（未指定）">（未指定）</option></select>
+              <label for="c-prob" data-t="关联问题">关联问题</label>
+              <select id="c-prob"><option value="（未指定）" data-t="（未指定）">（未指定）</option></select>
             </div>
             <div>
-              <label for="c-lang">语言 / 形式化系统</label>
+              <label for="c-lang" data-t="语言 / 形式化系统">语言 / 形式化系统</label>
               <select id="c-lang">
                 <option>Lean 4</option><option>Python</option><option>Julia</option>
                 <option>Coq / Rocq</option><option>Isabelle</option><option>Haskell</option>
-                <option>C++</option><option>Rust</option><option>其他</option>
+                <option>C++</option><option>Rust</option><option data-t="其他">其他</option>
               </select>
             </div>
             <div class="full">
-              <label for="c-title">代码标题</label>
+              <label for="c-title" data-t="代码标题">代码标题</label>
               <input id="c-title" placeholder="例如：BSD 低余秩情形的 SageMath 验证脚本">
             </div>
             <div class="full">
-              <label for="c-url">代码仓库地址（GitHub / GitLab / Zenodo）</label>
+              <label for="c-url" data-t="代码仓库地址（GitHub / GitLab / Zenodo）">代码仓库地址（GitHub / GitLab / Zenodo）</label>
               <input id="c-url" placeholder="https://github.com/your-name/your-repo">
             </div>
             <div class="full">
-              <label for="c-desc">说明</label>
+              <label for="c-desc" data-t="说明">说明</label>
               <textarea id="c-desc" placeholder="实现了什么、依赖什么、如何复现（编译命令、所需版本）、是否可验证。"></textarea>
             </div>
             <div class="full">
-              <label for="c-file">直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）</label>
+              <label for="c-file" data-t="直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）">直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）</label>
               <textarea id="c-file" class="code-input" placeholder="留空则只登记仓库地址；填写则代码文件会一并提交到仓库。"></textarea>
             </div>
             <div class="full">
               <label class="declare"><input type="checkbox" id="c-agree">
-                <span>我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。</span></label>
+                <span data-t="我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。">我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。</span></label>
             </div>
             <div class="full form-actions">
-              <button class="btn primary" id="c-go">提交代码</button>
-              <button class="btn" id="c-link">仅登记仓库地址（无需令牌）</button>
+              <button class="btn primary" id="c-go" data-t="提交代码">提交代码</button>
+              <button class="btn" id="c-link" data-t="仅登记仓库地址（无需令牌）">仅登记仓库地址（无需令牌）</button>
             </div>
             <div class="full"><div class="preview" id="c-out"></div></div>
           </div>
-          <div class="queue-list" id="c-list" style="margin-top:16px"><div class="q-empty">正在读取代码索引…</div></div>
+          <div class="queue-list" id="c-list" style="margin-top:16px"><div class="q-empty" data-t="正在读取代码索引…">正在读取代码索引…</div></div>
         </div>
 
         <div class="side">
-          <a href="https://www.unsolvedmath.com/" target="_blank" rel="noopener"><b>UnsolvedMath</b><span>17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记</span></a>
-          <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener"><b>Erdős Problems</b><span>Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论</span></a>
-          <a href="https://github.com/openai/math" target="_blank" rel="noopener"><b>OpenAI math 仓库</b><span>2026 年 10 月批量公开的 719 篇 AI 生成数学手稿</span></a>
-          <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener"><b>Anthropic formal-math</b><span>含 ETH 证否、黎曼与 GRH 的 Lean 形式化工程</span></a>
+          <a href="https://www.unsolvedmath.com/" target="_blank" rel="noopener"><b>UnsolvedMath</b><span data-t="17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记">17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记</span></a>
+          <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener"><b>Erdős Problems</b><span data-t="Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论">Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论</span></a>
+          <a href="https://github.com/openai/math" target="_blank" rel="noopener"><b data-t="OpenAI math 仓库">OpenAI math 仓库</b><span data-t="2026 年 10 月批量公开的 719 篇 AI 生成数学手稿">2026 年 10 月批量公开的 719 篇 AI 生成数学手稿</span></a>
+          <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener"><b>Anthropic formal-math</b><span data-t="含 ETH 证否、黎曼与 GRH 的 Lean 形式化工程">含 ETH 证否、黎曼与 GRH 的 Lean 形式化工程</span></a>
         </div>
       </div>
     </div>
@@ -524,8 +711,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="fields">
     <div class="wrap">
       <div class="sec-head">
-        <h2>其他学科的开放问题</h2>
-        <p>数学之外同样存在大量未解问题。以下为科普性整理，难度与状态未经严格学术评定，仅供拓宽视野。</p>
+        <h2 data-t="其他学科的开放问题">其他学科的开放问题</h2>
+        <p data-t="数学之外同样存在大量未解问题。以下为科普性整理，难度与状态未经严格学术评定，仅供拓宽视野。">数学之外同样存在大量未解问题。以下为科普性整理，难度与状态未经严格学术评定，仅供拓宽视野。</p>
       </div>
       <div class="fields" id="fields-list"></div>
     </div>
@@ -534,8 +721,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="res">
     <div class="wrap">
       <div class="sec-head">
-        <h2>资源导航</h2>
-        <p>想深入某个方向，从这里开始。</p>
+        <h2 data-t="资源导航">资源导航</h2>
+        <p data-t="想深入某个方向，从这里开始。">想深入某个方向，从这里开始。</p>
       </div>
       <div class="res" id="res-list"></div>
     </div>
@@ -544,7 +731,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap row">
-    <div>© 2026 未解数学问题</div>
+    <div data-t="© 2026 未解数学问题">© 2026 未解数学问题</div>
     <div>Ye Zhongsheng</div>
   </div>
 </footer>
@@ -553,8 +740,51 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div id="toast"></div>
 <div class="mask" id="mask" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
+<script src="data/en.js"></script>
+<script src="data/levels.js"></script>
 <script>
 const REPO = 'yezhongsheng/math-open-problems';
+/* 独立站与主站副本共用同一份页面：按当前路径推断规范基址 */
+const SITE_BASE=(location.protocol.indexOf('http')===0&&/\/math(\/|$)/.test(location.pathname))
+  ?location.origin+'/math/'
+  :'https://yezhongsheng.github.io/math-open-problems/';
+
+/* ---------- bilingual layer ---------- */
+let LANG='zh';
+const ENX=(typeof EN!=='undefined')&&EN?EN:{ui:{},probs:{},meta:{},cats:[],st:{},events:[],other:[],res:[],srcList:[]};
+const LEVELS=(typeof LEVEL_MAP!=='undefined')&&LEVEL_MAP?LEVEL_MAP:{};
+function TR(s){return (LANG==='en'&&ENX.ui&&ENX.ui[s])||s}
+function catName(c){const i=CATS.indexOf(c);return (LANG==='en'&&ENX.cats&&ENX.cats[i])?ENX.cats[i]:c}
+function stName(k){return (LANG==='en'&&ENX.st&&ENX.st[k])||ST_LABEL[k]}
+function srcName(x){const i=SRC_ZH.indexOf(x);return (LANG==='en'&&ENX.srcList&&ENX.srcList[i])?ENX.srcList[i]:x}
+/* 引用、代码说明、提出者等零散中文片段的英文替换 */
+function enFix(s){
+  if(LANG!=='en'||typeof s!=='string'||!s)return s;
+  if(ENX.fix&&ENX.fix[s]!==undefined)return ENX.fix[s];
+  let out=s;
+  if(ENX.fixIn)for(const k in ENX.fixIn){if(out.indexOf(k)>=0)out=out.split(k).join(ENX.fixIn[k]);}
+  return out;
+}
+function loc(p){
+  if(LANG!=='en')return p;
+  const e=(ENX.probs&&ENX.probs[p.id])||{},m=(ENX.meta&&ENX.meta[p.id])||{},o=Object.assign({},p);
+  ['sum','why','idea','formal','note','trap'].forEach(k=>{if(e[k])o[k]=e[k]});
+  if(e.prog)o.prog=e.prog;
+  if(e.recent)o.recent=e.recent;
+  if(m.src)o.src=m.src;
+  if(m.steps)o.steps=m.steps.map(x=>[x.t,x.s,x.done]);
+  if(o.by)o.by=enFix(o.by);
+  if(o.refs)o.refs=o.refs.map(r=>[enFix(r[0]),enFix(r[1]),enFix(r[2])]);
+  return o;
+}
+/* 千禧年七题的英文标题 / 状态 / 描述 */
+function locMill(m){
+  if(LANG!=='en')return m;
+  const i=MILLENNIUM.indexOf(m),e=(ENX.mill&&ENX.mill[i]);
+  if(!e)return m;
+  return Object.assign({},m,{t:e.t,sl:e.sl,d:e.d});
+}
+const SRC_ZH=['克雷千禧年','Erdős Problems','希尔伯特 23 问题','Green 100 问题','Smale 第 16 问题','Kourovka 笔记','OEIS 数列','经典教科书','社区提出'];
 
 const EVENTS = [
 {d:'2026-01',t:'Google DeepMind 评估 700 个开放 Erdős 猜想',p:'24 人团队使用 Gemini 系统性评估 erdosproblems.com 中标记为「开放」的猜想，解决其中 4 个，并找回 9 个被遗忘的旧解答。',s:'量子位 / 腾讯新闻'},
@@ -597,7 +827,8 @@ const PROBLEMS = [
   idea:'黎曼猜想说的是：ζ(s) 的所有非平凡零点（实部在 0 与 1 之间的解）都落在 Re(s)=1/2 这条竖线上。直观上，ζ 函数的零点对应素数在数轴上的"振动频率"，猜想断言这些振动全都对称地围绕 1/2。Alpöge 2026 年的证明走的是 Stepanov 方法：把零点重数转化为丢番图方程的解数上界，再用迭代 Theta 提升（iterated theta lift）构造出足够强的代数结构，使零点数被一个显式常数严格压住——而常数恰好是"如果存在偏离临界线的零点则矛盾"的量级。',
   formal:'Lean 4 + Mathlib 形式化。规模约 1 737 万行、175 187 个文件，分 14 个压缩分卷发布；Anthropic 的 Luke Sernau 另提供数十万行的压缩版本以便人类逐步拆解。MIT 的 Andrew Sutherland 独立核验：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明，核心定理与独立目标之间完成命题比对。Lean FRO 与 Mathlib 社区联合声明确认通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐。2026-10-15 起 Lean 正式提供 con-leche、con-ron 等多个独立检查器与带形式化可靠性证明的内核实现，本次核验在此套新机制下进行。',
   papers:[['Alpöge (2026)','Remark on the Riemann Hypothesis（作者四页说明）','https://alpo.ge/remark.pdf'],['Lean / Mathlib 社区联合声明','黎曼猜想形式化证明的核验公告','https://leanprover-community.github.io/blog/posts/riemann-hypothesis/'],['Sutherland (2026)','GRH 核验记录（编译日志与内核复核）','https://math.mit.edu/~drew/grh']],
-  code:[['Alpöge · GRH 形式化工程','https://github.com/alpoege/grh','约 1 737 万行 Lean 4，14 个压缩分卷'],['Anthropic formal-math','https://github.com/anthropics/formal-math','含 ETH 证否与 GRH 的形式化材料'],['Lean Mathlib4','https://github.com/leanprover-community/mathlib4','全部形式化依赖的公共数学库']],},
+  code:[['Alpöge · GRH 形式化工程','https://github.com/alpoege/grh','约 1 737 万行 Lean 4，14 个压缩分卷'],['Anthropic formal-math','https://github.com/anthropics/formal-math','含 ETH 证否与 GRH 的形式化材料'],['Lean Mathlib4','https://github.com/leanprover-community/mathlib4','全部形式化依赖的公共数学库']],
+  src:'克雷千禧年',trap:'机器核验通过 ≠ 数学界接受。Lean 检查的是「形式化陈述是否成立」，它无法判断该陈述是否忠实表达了论文中的数学命题——这是人类的判断，核验器代替不了。',steps:[['独立内核复验','重新编译全部 175 187 个模块，用两套彼此独立的内核分别接受，并把核心定理与公开声明做命题比对。','done'],['人工审阅 theta 提升链','检查迭代 theta 提升是否作用在正确的辅助簇上，以及对零点重数的模拟是否忠实。','open'],['陈述忠实性审计','核对形式化目标是否与社区标准定义下的黎曼猜想陈述一致——这是最容易被跳过、也最致命的一步。','open'],['面向人类的压缩版','产出数学家可以从头读完的版本，让论证被理解而不只是被信任。','partial']]},
 {id:'goldbach',zh:'哥德巴赫猜想',en:"Goldbach's Conjecture",year:1742,by:'Christian Goldbach',cat:'数论',status:'open',lv:4,
  sum:'每一个大于 2 的偶数，都能写成两个素数之和；每一个大于 5 的奇数，都能写成三个素数之和。',
  why:'它直指素数的加法结构，是筛法理论最重要的试金石。看似小学题目，实则耗尽了两百七十年的筛法工具箱。',
@@ -607,7 +838,8 @@ const PROBLEMS = [
   idea:'强哥德巴赫猜想问：每个大于 2 的偶数能否写成两个素数之和。筛法理论给出的标准思路是：用容斥原理数出所有不被表示为两素数之和的偶数个数，若能证明这个计数小于 1，就完成了证明。难点在于"奇素数"的分布无法直接控制，需要把区间内的素数按模小素数的剩余类分层计数，误差项随层数指数增长。Helfgott 的三元（弱）版本之所以能证明，正是因为三素数之和允许把主弧与劣弧分开处理，收入能压住开销。',
   formal:'弱哥德巴赫（三素数之和，Helfgott 2013）已有完整 Lean 4 形式化：独立开发者 Charlie Reams 与 Claude Code 合作，产出约 19.4 万行 Lean 代码，全库零 sorry。形式化过程中还发现 2013 年原版证明中存在 11 处问题并一并修补。另有 subfish-zhou 的 conditional-goldbach-lean 项目，把 Li–Liu 论文在 GRH 与谱条件 S/R 下的条件性结论形式化：主库 275 个 Lean 文件、30 739 行，覆盖 38 个命名结论共 102 条审阅声明，传递公理检查覆盖 1400 个公共定理，直接枚举证书用 decide + kernel 证明 30030 有 905 个无序素数对表示。强哥德巴赫（1+1）本身尚无形式化证明。',
   papers:[['Helfgott (2013)','The ternary Goldbach problem is solved','https://arxiv.org/abs/1501.05021'],['Li & Liu','On the Goldbach Conjecture（条件性结果 1+1.9）','https://arxiv.org/abs/2407.09454'],['陈景润 (1973)','On the representation of a large even integer as the sum of a prime and the product of at most two primes','Sci. Sinica 16']],
-  code:[['calr3/ternary-goldbach','https://github.com/calr3/ternary-goldbach','19.4 万行 Lean 4，cde-moebius 分支，零 sorry'],['conditional-goldbach-lean','https://github.com/subfish-zhou/conditional-goldbach-lean','275 个 Lean 文件 / 30 739 行，含独立审计页'],['Mathlib4 · Goldbach 相关','https://github.com/leanprover-community/mathlib4','素数分布与筛法的基础定理']],},
+  code:[['calr3/ternary-goldbach','https://github.com/calr3/ternary-goldbach','19.4 万行 Lean 4，cde-moebius 分支，零 sorry'],['conditional-goldbach-lean','https://github.com/subfish-zhou/conditional-goldbach-lean','275 个 Lean 文件 / 30 739 行，含独立审计页'],['Mathlib4 · Goldbach 相关','https://github.com/leanprover-community/mathlib4','素数分布与筛法的基础定理']],
+  src:'经典教科书',trap:'陈景润的「1+2」不是哥德巴赫：它允许末项是半素数，是另一个命题。而「已验证到 4×10^18」是计算，不是对全称命题的证明。'},
 {id:'twin',zh:'孪生素数猜想',en:'Twin Prime Conjecture',year:1846,by:'Alphonse de Polignac',cat:'数论',status:'open',lv:4,
  sum:'是否存在无穷多对相差恰好为 2 的素数，例如 11 与 13、17 与 19？',
  why:'它问的是素数之间的最小间隔会不会反复出现。答案几乎可以肯定是「会」，但证明它需要全新的工具。',
@@ -617,7 +849,8 @@ const PROBLEMS = [
   idea:'孪生素数猜想问：是否存在无穷多对相差恰好 2 的素数。 Maynard–Tao 方法的突破在于放弃"直接构造"，改用受限两变量素数分布的 Bombieri–Vinogradov 级别估计：在大量短区间里筛出的候选素数中，限制每个素数最多取两个"坏"因子，再用平均分布控制坏素数的总贡献。当区间长度足够大、同时取用的素数个数足够多时，鸽笼原理保证存在某一对候选素数之差落在允许范围内。张益唐 2013 年首次把界压到 7000 万，Polymath8 协作项目用同样框架推到 246。',
   formal:'Mathlib4 中已有素数间隔（prime gaps）的形式化结果，包括 Baker–Hales 定理与 Ford–Green–Konyagin–Maynard–Tao 的存在性结果，可用于支持 Maynard–Tao 框架的中间步骤；但"间隔恰好为 2"这一最强结论尚无完整的 Lean 4 证明。差距为 246 的 Polymath8b 成果在 Mathlib 与 Lean 社区有对应的形式化讨论与部分实现。',
   papers:[['Zhang (2014)','Bounded gaps between primes','https://arxiv.org/abs/1312.7742'],['Maynard (2015)','Small gaps between primes','https://arxiv.org/abs/1408.5110'],['Polymath (2014)','Variants of the Selberg sieve, and bounded intervals containing many primes','https://arxiv.org/abs/1407.4897']],
-  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','Baker–Hales 与存在性间隔结果的形式化'],['Mathlib4 · Bombieri–Vinogradov','https://github.com/leanprover-community/mathlib4','筛法与平均分布的基础设施']],},
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','Baker–Hales 与存在性间隔结果的形式化'],['Mathlib4 · Bombieri–Vinogradov','https://github.com/leanprover-community/mathlib4','筛法与平均分布的基础设施']],
+  src:'Erdős Problems',trap:'Elliott–Halberstam 是假设不是定理。把条件性界（12 或 6）当成无条件结果是本题最常见的错误。'},
 {id:'collatz',zh:'考拉兹猜想',en:'Collatz Conjecture',year:1937,by:'Lothar Collatz',cat:'动力系统',status:'open',lv:4,
  sum:'对任意正整数，偶数就除以 2，奇数就乘 3 加 1，反复下去是否总会到达 1？',
  why:'规则小学生都能懂，却没有任何数学工具能处理它。Erdős 曾说：「数学还没准备好回答这类问题。」',
@@ -627,7 +860,8 @@ const PROBLEMS = [
   idea:'考拉兹映射是 n 为奇数时取 3n+1、n 为偶数时取 n/2。对每个初始值，猜想轨道最终都到达 1。已证部分依赖两件工具：一是 3n+1 迭代中"n 永远不小于 3/2"这一 descent 论证（等价地，轨道中 3 的倍数占比不能太低）；二是 Tao 2019 年的"几乎所有轨道达到任意给定阈值"定理——用 logarithmic density 换掉了"全部"，代价是例外集合密度为零但可能非空。真正的难点在于把"几乎所有"推进到"全部"，需要控制例外轨道的结构性。',
   formal:'Mathlib4 中有 Collatz 映射的形式化定义与若干有限步长度的验证，但猜想本身尚未形式化证明。2026 年在 AI 辅助形式化领域出现重要安全事件：研究者 Ramana Kumar 公开了一份借助 AI 完成的 Collatz"反证"，代码不含 sorry 却利用了 Lean 内核处理嵌套归纳类型时的漏洞；独立 Rust 检查器 nanoda 也因另一处软件缺陷接受了这份错误证明。OpenAI 研究员 Daniel Selsam 随后于 7–8 月发现多个逻辑内核与运行时漏洞，其中部分能让系统错误接受对 False 的证明；Leo de Moura 于 8 月公开复盘并陆续修复，10 月 15 日宣布提供多个独立检查器与带可靠性证明的内核实现。',
   papers:[['Tao (2019)','Almost all orbits of the Collatz map attain almost bounded values','https://arxiv.org/abs/1909.03562'],['Lagarias (1985)','The computational complexity of simulating Collatz maps','https://arxiv.org/abs/chao-dyn/0503639'],['Terras (1976)','A stopping time problem on the positive integers','https://arxiv.org/abs/math/0611040']],
-  code:[['Mathlib4 · Collatz','https://github.com/leanprover-community/mathlib4','Collatz 映射的形式化定义与有限步验证'],['Lean 内核安全公告','https://github.com/leanprover/lean4','2026 年 7–10 月内核漏洞的修复与独立检查器']],},
+  code:[['Mathlib4 · Collatz','https://github.com/leanprover-community/mathlib4','Collatz 映射的形式化定义与有限步验证'],['Lean 内核安全公告','https://github.com/leanprover/lean4','2026 年 7–10 月内核漏洞的修复与独立检查器']],
+  src:'Erdős Problems',trap:'2026 年的假证明事件是全领域的警示：代码里没有 sorry、两个检查器都通过了，结果仍然错误，因为 Lean 内核在处理嵌套归纳类型时有漏洞。「内核接受了」的上限就是内核本身的上限。'},
 {id:'oddperfect',zh:'奇完全数是否存在',en:'Existence of Odd Perfect Numbers',year:0,by:'古希腊时期',cat:'数论',status:'open',lv:4,
  sum:'是否存在一个奇数，恰好等于它所有真因数之和？偶完全数早已被完全刻画（6、28、496…），但奇的一个都没找到。',
  why:'欧几里得与欧拉把偶完全数彻底解决了，奇完全数却成了漏网之鱼。数学家掌握了大量「如果它存在就必须是…」的条件，却既没找到也没排除。',
@@ -637,7 +871,8 @@ const PROBLEMS = [
   idea:'奇完全数问题问：是否存在奇数的完全数（等于其真因数之和）。已知奇完美数若存在必形如 N = q^α m²，q ≡ α ≡ 1 (mod 4)。Euler 证明了这一结构，Touchard 进一步要求 N 必含至少 9 个不同素因子，Nielsen 给出 10 个素因子的下界。计算已排除 10^1500 以下。难点在于"必需因子的数量"与"最小素因子"的递推约束互相牵制：加入更多素因子会放大 N 的规模，从而超出已经验证的范围。',
   formal:'Mathlib4 中有完全数（perfect number）的形式化定义与欧拉型偶完全数（2^(p-1)(2^p−1) 形式）的证明，包括梅森素数充分必要条件相关的工作；但"奇完全数不存在"这一猜想本身尚无形式化证明。相关进展包括 Euler 奇完美数形式与 Touchard 定理在文献中的机器辅助检验工作。',
   papers:[['Euler (1747)','De formis a + b = c + c^2 …','以及对奇完全数形状的经典刻画'],['Touchard (1953)','On a theorem of Th. Chowla','Bull. Soc. Math. France 81'],['Nielsen (2015)','Odd perfect numbers have at least ten distinct prime factors','Math. Comp. 84']],
-  code:[['Mathlib4 · Perfect Numbers','https://github.com/leanprover-community/mathlib4','完全数定义与偶完全数相关定理'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与偶完全数刻画']],},
+  code:[['Mathlib4 · Perfect Numbers','https://github.com/leanprover-community/mathlib4','完全数定义与偶完全数相关定理'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与偶完全数刻画']],
+  src:'经典教科书',trap:'N 的下界与素因子个数下界是互相牵制的：证明「至少 11 个不同素因子」的同时也削弱了 N 的规模约束。不要把其中一项的增加读成接近矛盾。'},
 {id:'mersenne',zh:'梅森素数是否有无穷多个',en:'Infinitude of Mersenne Primes',year:1644,by:'Marin Mersenne',cat:'数论',status:'open',lv:3,
  sum:'形如 2^p − 1 的素数（梅森素数）是否有无穷多个？',
  why:'梅森素数与偶完全数一一对应，所以它同时决定了完全数是否有无穷多个。此外它也是已知最大素数的主要来源。',
@@ -647,7 +882,8 @@ const PROBLEMS = [
   idea:'梅森素数是 2^p−1 形式（p 为素数）的素数。2^n−1 在 n 为合数时必为合数（因为 2^ab−1 可被 2^a−1 整除），故只需考察素数指数 p。判定 2^p−1 是否素数用 Lucas–Lehmer 检验：在一处模 2^p 的二次剩余域中迭代 s_{n+1}=s_n²−2，若经过 p−2 步回到 4 则为素数。要证明无穷多个梅森素数存在极难：目前所有已知例子都是偶然发现的，没有控制指数分布的有效工具。',
   formal:'Mathlib4 中有 Lucas–Lehmer 检验的形式化：对给定素数 p，检验 2^p−1 的素性已被证明，并在可计算意义上完成核验；也有梅森素数与偶完全数之间的双向刻画（2^p−1 为素数 ⟺ 2^(p−1)(2^p−1) 为完全数）。但"存在无穷多个梅森素数"这一猜想本身尚无形式化证明，属于典型的"计算已核验、猜想未攻克"状态。',
   papers:[['Lucas (1878)','Théorie des fonctions numériques simplement périodiques','J. de Math. Pures Appl. 6'],['Mersenne (1644)','Proposition 1348','Les Nouveaux Éléments de Géométrie'],['Dubner (1983)','A new approach to the factorization of M_p','Math. Comp. 41']],
-  code:[['Mathlib4 · Lucas–Lehmer','https://github.com/leanprover-community/mathlib4','梅森素数判定的形式化检验'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与完全数刻画']],},
+  code:[['Mathlib4 · Lucas–Lehmer','https://github.com/leanprover-community/mathlib4','梅森素数判定的形式化检验'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与完全数刻画']],
+  src:'经典教科书',trap:'Lucas–Lehmer 检验证明的是某一个具体的 2^p−1 是素数，对下一个毫无保证。「已检验到 p = X」与「存在无穷多个」是两回事。'},
 {id:'abc',zh:'ABC 猜想',en:'ABC Conjecture',year:1985,by:'Joseph Oesterlé / David Masser',cat:'数论',status:'claimed',lv:5,
  sum:'若 a + b = c 且三者互素，则 c 通常不会远大于 a、b 各自素因子幂的乘积（根基 rad(abc)）。',
  why:'它威力惊人：一旦成立，费马大定理（大指数情形）、莫德尔猜想的强化版等大批结果都能得到实质性加强，被称为「数论的总开关」。',
@@ -658,7 +894,8 @@ const PROBLEMS = [
   idea:'abc 猜想说：对两两互素的正整数 a+b=c，若 ε>0，则 c ≤ K_ε·rad(abc)^(1+ε)，其中 rad 是三个数所有不同素因子的乘积。核心直觉是加法与乘法之间存在刚性约束：若 a、b 的素因子都很"稀疏"（只由高次幂构成），那么 a+b=c 很难同样稀疏。望月新一 2012 年的 IUT 用"宇宙际 Teichmüller 理论"试图建立这种刚性，2018 年 Scholze 与 Stix 指出其核心推论存在无法修补的逻辑鸿沟。Alpöge 2026 年 12 月的声明称通过"找到一个正确的定义"一举统一了 abc 及其数域推广、有效 Roth/Mordell、Vojta 等一系列结果。',
   formal:'Alpöge 于 2026-12-07 发布 statements_only.tar.gz，含 41 个 Lean 4 文件、7 424 行，全部以 import Mathlib 开头，形式化 abc（数域上统一版、一阶最优、含 Szpiro）、有效 Roth、有效子空间定理、有效 Mordell/Faltings、Shafarevich、Vojta、Bombieri–Lang、Zilber–Pink、Skolem 可判定性、挠点猜想、Serre 一致性、Fueter–Pólya 等陈述。关键事实：每个文件都以 theorem statement : Statement := sorry 结尾——即只给出了陈述，没有任何证明。Mathlib 中缺少曲线亏格、Kodaira 维数、Néron 模型、Faltings 高度、导子、Shimura 簇等定义，这些定义是手写在文件里的，作者也承认"Lean 做不到"自动验证定义是否符合本意。滑铁卢大学 Michael Rubinstein 撰写的 Draft 0.5 笔记把 41 个文件逐一译成常规记号，并明确写道："Nothing on this page is evidence that the statements are true."',
   papers:[['Oesterlé & Masser (1985)','abc conjecture（原始表述）','—'],['Mochizuki (2012)','Introduction to the宇宙际 Teichmüller理论','arXiv:1212.5601'],['Scholze & Stix (2018)','Why abc is still a conjecture','https://arxiv.org/abs/1806.05212'],['Rubinstein (2026)','Alpöge 41 个 Lean 陈述文件的逐条译注（Draft 0.5）','—']],
-  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 4 陈述文件，7 424 行，全部以 sorry 结尾'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','HuggingFace 上的 41 文件镜像，可直接 lake env lean 检查'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','社区形式化猜想库，含 Erdős 等大量猜想陈述']],},
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 4 陈述文件，7 424 行，全部以 sorry 结尾'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','HuggingFace 上的 41 文件镜像，可直接 lake env lean 检查'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','社区形式化猜想库，含 Erdős 等大量猜想陈述']],
+  src:'Erdős Problems',trap:'「41 个 Lean 文件、7 424 行」听起来像已完成形式化，其实每个文件都以 sorry 结尾——只有陈述，没有证明。只有陈述的发布对规划与工具有用，对真伪不构成任何证据。',steps:[['补齐 41 个 sorry','每个文件都以 theorem statement : Statement := sorry 结尾，证明部分完全缺失。','open'],['关键定义的形式化','曲线亏格、Kodaira 维数、Néron 模型、Faltings 高度、导子、Shimura 簇等定义目前是手写在文件里的，Lean 无法验证它们是否符合本意。','open'],['与望月路线的交叉核验','IUT 与新声明给出的是不同对象，需要独立判断二者是否指向同一个命题。','open'],['数值/证书层复核','Rubinstein 的 Draft 0.5 已逐条转写；仍需对每条陈述做独立复核。','partial']]},
 {id:'continuum',zh:'连续统假设',en:'Continuum Hypothesis',year:1900,by:'David Hilbert（第 1 问题）',cat:'逻辑与基础',status:'indep',lv:5,
  sum:'是否存在一个集合，其基数严格介于「可数无穷」与「实数集的基数」之间？',
  why:'它是最早被证明「既不能证明也不能否证」的数学命题之一，直接改变了人们对「数学真理」的认知方式。',
@@ -668,7 +905,8 @@ const PROBLEMS = [
   idea:'连续统假设（CH）断言 2^ℵ₀ = ℵ₁，即实数集的大小恰好处在可数无穷与幂集之间。ZFC 无法判定 CH 是真是假：若 CH 成立则 Gödel 的构造给出模型，若 CH 不成立则 Cohen 的强制法给出模型。连续统函数 2^ℵ₀ 可以取遍 ℵ₁ 到 2^ℵ₀ 之间多种值，取决于集合论公理的选择。这不是一个"能证明的定理"，而是一个"取决于公理系统的选择"的问题，也是数学中相对独立性的经典范例。',
   formal:'Mathlib4 中没有（也不可能有）CH 的形式化证明，因为 CH 独立于 ZFC。但 Lean 提供了形式化独立结果的标准工具：Mathlib 有集合论基础（ZFC 的 Lean 编码）与 Quotient 配对等构造，且社区有证明「Gödel 相对一致性」与「Cohen 相对一致性」的元理论工作。相关进展包括 2026 年 Con-Leche 形式化验证了与集合论相关的一致性声明（arXiv:2607.13662），这是理解形式化证明可靠性边界的关键一环。目前尚无完整形式化的「CH 与 ¬CH 的 ZFC 一致性」证明。',
   papers:[['Gödel (1940)','The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory','Monatshefte für Math. 32'],['Cohen (1963)','The independence of the continuum hypothesis','PNAS 50'],['Shoenfield (1978)','Axiom of choice','§4A 一致性论证']],
-  code:[['Mathlib4 · Set Theory','https://github.com/leanprover-community/mathlib4','ZFC 基础与集合论构造'],['Lean · Independence 工具','https://github.com/leanprover-community/mathlib4','模型与强制法的形式化基础设施']],},
+  code:[['Mathlib4 · Set Theory','https://github.com/leanprover-community/mathlib4','ZFC 基础与集合论构造'],['Lean · Independence 工具','https://github.com/leanprover-community/mathlib4','模型与强制法的形式化基础设施']],
+  src:'希尔伯特 23 问题',trap:'「独立于 ZFC」不等于「永远不可证」。更强的公理系统可以判定 CH；而且独立性永远是相对于某个基理论的，说的时候必须写清楚。'},
 {id:'legendre',zh:'勒让德猜想',en:"Legendre's Conjecture",year:1808,by:'Adrien-Marie Legendre',cat:'数论',status:'open',lv:3,
  sum:'在任意两个相邻的完全平方数 n² 与 (n+1)² 之间，是否必然存在至少一个素数？',
  why:'它比孪生素数猜想弱得多，却仍然超出当前工具能力，说明我们对素数局部密度的掌控还相当粗糙。',
@@ -678,7 +916,8 @@ const PROBLEMS = [
   idea:'勒让德猜想说：存在无穷多个素数恰好位于两个连续平方数之间，即区间 (n², (n+1)²) 内总有素数。它是"素数在短区间内分布"问题中最极端的形式——区间长度约 2n，而素数平均间隔约 n log n，因此猜想要求素数密度略高于平均。区间长度只有 sqrt(x)，远小于 x^(1/2+ε) 这一经典筛法可及的范围，因此即使无条件证明也极其困难。相关地，贝多芬猜想断言 x 与 x² 之间的素数个数为 0 或 1。',
   formal:'Mathlib4 中有素数间隔（prime gaps）与 Bertrand 定理的形式化，可支持勒让德猜想的部分中间步骤；但"每个平方区间都有素数"这一结论本身尚无形式化证明，属未攻克状态。相关的是 Legendre 与 Oppermann 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述，可在 DeepMind 的 AlphaProof Nexus 评测集中作为开放条目检索。',
   papers:[['Legendre (1798)','Essai sur la théorie des nombres','—'],['Oppermann (1882)','X. Neues Theorem','Z. Math. Phys. 21'],['Baker–Harman–Pintz (2001)','The difference between consecutive primes, II','Proc. LMS 83']],
-  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔与 Bertrand 定理的形式化'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Legendre / Oppermann 的形式化猜想陈述']],},
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔与 Bertrand 定理的形式化'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Legendre / Oppermann 的形式化猜想陈述']],
+  src:'经典教科书',trap:'Ingham 的 n³ 与 Baker–Harman–Pintz 的 x^0.525 都远大于勒让德要求的约 2n。指数「接近」不等于结论接近。'},
 {id:'eulerconst',zh:'欧拉常数 γ 是否无理',en:'Irrationality of Euler–Mascheroni Constant',year:1735,by:'Leonhard Euler',cat:'分析',status:'open',lv:5,
  sum:'γ = lim(1+1/2+…+1/n − ln n) ≈ 0.5772，它是无理数吗？',
  why:'它是分析学中最基本的常数之一，与素数分布、zeta 函数密切相关，结果至今「毫无进展」——连一点证明的迹象都没有。',
@@ -688,7 +927,8 @@ const PROBLEMS = [
   idea:'欧拉–马斯克若尼常数 γ = lim(H_n − log n) ≈ 0.57721… 来自调和级数与对数函数的差。已知 γ 是正的无理数猜想，但连它是否有理都不知道。困难在于：H_n − log n 是一个"缓慢趋于常数"的增量，通常的无理数证明技术（Apéry 式）需要构造趋于零的非零整数线性型，而对 γ 这类增量型常数，相应的线性型并不趋于零。Rivoal 与 Zudilin 的结果是证明无穷多个 ζ(2n+1) 无理，但无法单独锁定 γ。',
   formal:'Mathlib4 中有调和数与 γ 的数值形式化定义，以及若干相关的渐近估计与数值逼近；但「γ 无理」这一猜想本身尚无形式化证明。相邻的进展是 Catalan 常数（β(2)）无理性的两套独立声称：OpenAI 的手稿附 Lean 形式化，以及 Zhi-Wei Sun 于 2026-09-03 发布在 arXiv:2609.04176 的证明（作者说明所用方法与前者无关），后者证明中用到了加权尾函数的新想法，数值数据由 AI 生成并经 ChatGPT 5.6 验证。',
   papers:[['Euler (1735)','De progressionibus transcendentibus','—'],['Apéry (1978)','Irrationalité de ζ(2) et ζ(3)','Astérisque 61'],['Sun (2026)','Catalan\'s constant is irrational','https://arxiv.org/abs/2609.04176']],
-  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 常数无理性的 Lean 形式化说明与比对器挑战'],['Mathlib4 · Harmonic Numbers','https://github.com/leanprover-community/mathlib4','调和数与欧拉常数的形式化定义']],},
+  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 常数无理性的 Lean 形式化说明与比对器挑战'],['Mathlib4 · Harmonic Numbers','https://github.com/leanprover-community/mathlib4','调和数与欧拉常数的形式化定义']],
+  src:'经典教科书',trap:'Rivoal–Zudilin 证明的是「无穷多个 ζ(奇数) 中至少有一个无理」。无穷族结论永远无法锁定 γ 本身，对 γ 只字未提。'},
 {id:'erdosstraus',zh:'Erdős–Straus 猜想',en:'Erdős–Straus Conjecture',year:1948,by:'Paul Erdős / Ernst Straus',cat:'数论',status:'open',lv:3,
  sum:'对任意 n ≥ 2，是否都能找到正整数 x、y、z，使 4/n = 1/x + 1/y + 1/z？',
  why:'这类「埃及分数」分解问题极其初等，却能难倒整个解析数论。Erdős 本人认为它是一个「不该这么难」的问题。',
@@ -698,7 +938,8 @@ const PROBLEMS = [
   idea:'Erdős–Straus 猜想说：对每个 n ≥ 2，都存在正整数 x, y, z 使 4/n = 1/x + 1/y + 1/z。因 4/n 的分子只有 2 的幂，所以难点集中在 4·3^k 与 4·p（p 为素数，p ≡ 1 mod 12 等难解同余类）这类 n 上。已知的部分结果包括：n 含 2、3 因子时可约化到基本情形；对模 840 的其余 48 个同余类已有显式参数化解。理论上模 24 的模同余障碍曾被认为是关键，Modak、Muzzambi 与 Voight 等人指出它实际可被绕过。',
   formal:'Erdős–Straus 猜想是 Lean 形式化证明搜索的经典目标，Lean 社区有多个非正式化版本与完整的可计算验证框架：给定 n，在 Lean 中搜索满足等式的三元组是纯计算任务，Mathlib 的 Numeral 与 Decidable 类型配合 `decide` 可对任意具体 n 完成核验（如 n=1,000,000 的验证是秒级的）。但对"对所有 n"的完整归纳证明，尚未有被广泛认可的完整 Lean 4 证明；这也是 DeepMind AlphaProof Nexus 评测集（2026-05 的 arXiv:2605.22763，Science 2026-10-08 正式发表）中的开放条目之一。',
   papers:[['Erdős & Straus (1950)','On the rational solutions of x⁻¹+y⁻¹+z⁻¹=1','Acta Arith. 3'],['Mordell (1967)','On the covering of spheres','Acta Arith. 14'],['Modak, Muzzambi & Voight (2017)','On the Erdos-Straus conjecture','https://arxiv.org/abs/1707.07972']],
-  code:[['Mathlib4 · 分数与判定','https://github.com/leanprover-community/mathlib4','支撑 decide 化的精确有理数运算'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős–Straus 的形式化猜想陈述'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','DeepMind 大规模形式化证明搜索评测，含该条目']],},
+  code:[['Mathlib4 · 分数与判定','https://github.com/leanprover-community/mathlib4','支撑 decide 化的精确有理数运算'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős–Straus 的形式化猜想陈述'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','DeepMind 大规模形式化证明搜索评测，含该条目']],
+  src:'Erdős Problems',trap:'验证到 10^17 是计算而非证明。已被解决的同余类也不是剩下的同余类，混淆这两者是本题的标准错误。'},
 {id:'cramer',zh:'Cramér 猜想',en:"Cramér's Conjecture",year:1936,by:'Harald Cramér',cat:'数论',status:'open',lv:4,
  sum:'第 n 个素数与下一个素数之间的间隙，是否被 (ln p_n)² 控制？',
  why:'它给出素数间隙的精细预测，比黎曼猜想隐含的估计还要强，是概率数论的重要基准。',
@@ -708,7 +949,8 @@ const PROBLEMS = [
   idea:'Cramér 猜想说：素数间隔 p_{n+1} − p_n = O((log p_n)²)，具体预测该间隔不超过 (log p_n)²。与之竞争的 RH 蕴含素数间隔 p_{n+1}−p_n = O(√p_n log p_n)，弱得多；而 RH 加上更强的 Montgomery–Huxley 假设才给出 Cramér 量级。Cramér 还提出了一个更精细的模型（泊松分布型），并据此估计素数密度 e^{√(log n)} 量级的偏差。数十年来发现的素数间隔记录（如 1995 年的 282 倍素数间隔）仍在 Cramér 界的宽松范围内。',
   formal:'Mathlib4 有素数间隔上界与相关渐近的形式化，包括 Bertrand 定理（p_{n+1} < 2p_n）与素数计数函数的性质；但 (log p)² 级别的间隔上界尚无形式化证明。相关的更强结论如 Erdős–Rankin 关于大间隔构造（间隔可达 (1−o(1)) log p log p log log p / (log log log p)²）也未形式化。Cramér 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述。',
   papers:[['Cramér (1920)','On the order of magnitude of the difference between consecutive prime numbers','Acta Arith. 1'],['Baker, Harman & Pintz (2001)','The difference between consecutive primes, II','Proc. LMS 83'],['Erdős & Rankin (1938)','On the difference of consecutive primes','J. LMS 13']],
-  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔上界的形式化结果'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Cramér 猜想的形式化陈述']],},
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔上界的形式化结果'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Cramér 猜想的形式化陈述']],
+  src:'经典教科书',trap:'Cramér 猜想蕴含孪生素数猜想，反向并不成立。而 1995 年 282 倍的素数间隔完全落在 Cramér 界内——大间隔不是反例。'},
 {id:'navier',zh:'纳维–斯托克斯存在性与光滑性',en:'Navier–Stokes Existence and Smoothness',year:1822,by:'Navier / Stokes',cat:'数学物理',prize:'100 万美元',status:'claimed',lv:5,
  sum:'三维不可压缩流体的运动方程，其解是否永远存在且光滑？还是会在有限时间内出现奇点（爆破）？',
  why:'它是描述流体运动的基本方程，工程上用了几百年，数学上却连「解一定存在」都没能证明。湍流至今缺乏严格的数学解释。',
@@ -719,7 +961,8 @@ const PROBLEMS = [
   idea:'纳维–斯托克斯问题问：三维不可压缩流体的初值问题是否有唯一的光滑解。难点是三维情况下涡度拉伸项没有控制，方程的正则性无法靠先验估计闭合。OpenAI 2026-09 的路线是走克雷题目的 C、D 方向——不证明"任意初值都有光滑解"，而是构造一个处处光滑的外力，使得某些初始流动在有限时间内必然爆破。这绕开了唯一性证明的困难，转而证明"存在反例"。Alpöge 与 Buckmaster 的 11-20 论文进一步声称连外力都不需要。',
   formal:'OpenAI 于 2026-09-08 发布约 166 页论文与配套 Lean 验证代码（GPT-6 Astra 另用 17 小时完成形式化）；形式化成果已在 Mathlib 体系中完成并被列为已形式化定理之一（Navier–Stokes 强制爆破）。11-20 Alpöge 与 Buckmaster 发布 79 页无外力爆破论文，其 GitHub 仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建，因此完整复现仍需这些材料。2026 年 9 月围绕成果归属产生争议，Buckmaster 质疑 OpenAI 模型接触过其研究会话数据，25 位数学家联署批评，OpenAI 承认无法完全排除产品数据参与训练。克雷研究所 9-11 声明称"似乎已被解决"，但其问题页仍标 Active 而非 Solved。',
   papers:[['OpenAI (2026)','证明纳维–斯托克斯的 166 页论文（有外力方向 C、D）','https://github.com/openai/math'],['Alpöge & Buckmaster (2026)','无外力有限时间爆破论文（79 页）','https://github.com/tristanbuckmaster/navier-stokes'],['Buckmaster & Vicol (2019)','Nonuniqueness of weak solutions to the Navier–Stokes equation','Ann. Math. 189'],['Luo & Xin (2021)','Nonuniqueness of weak solutions for the Navier–Stokes equation in ℝ³','Science 372']],
-  code:[['OpenAI math 仓库','https://github.com/openai/math','含 Navier–Stokes 强制爆破的 Lean 形式化'],['Alpöge & Buckmaster 仓库','https://github.com/tristanbuckmaster/navier-stokes','79 页论文配套；计算证书与区间算术程序尚未包含'],['Mathlib4 · NS 基础','https://github.com/leanprover-community/mathlib4','Navier–Stokes 方程与正则性的基础形式化']],},
+  code:[['OpenAI math 仓库','https://github.com/openai/math','含 Navier–Stokes 强制爆破的 Lean 形式化'],['Alpöge & Buckmaster 仓库','https://github.com/tristanbuckmaster/navier-stokes','79 页论文配套；计算证书与区间算术程序尚未包含'],['Mathlib4 · NS 基础','https://github.com/leanprover-community/mathlib4','Navier–Stokes 方程与正则性的基础形式化']],
+  src:'克雷千禧年',trap:'「克雷意义上的已解决」需要同行评议发表、两年等待与普遍接受。166 页论文加一个 Lean 文件是声明，不是认定——克雷自己的问题页至今仍写 Active。',steps:[['补齐区间算术证书','无外力版本缺失计算证书与验证条件的区间算术程序，需要补全后才能声称可复现。','open'],['重建补丁后的 Lean 包','仓库 README 明确说明补丁后的 Lean 包尚未重新构建。','open'],['有外力与无外力两条结论的分离陈述','两者是不同结论，需在论文与形式化产物中明确区分，避免被合并引用。','done'],['克雷程序','进入合格出版物审阅，等待两年，接受普遍性检验——目前问题页仍为 Active。','open']]},
 {id:'yangmills',zh:'杨–米尔斯存在性与质量间隙',en:'Yang–Mills Existence and Mass Gap',year:1954,by:'杨振宁 / Robert Mills',cat:'数学物理',prize:'100 万美元',status:'partial',lv:5,
  sum:'能否严格构造四维量子杨–米尔斯场论，并证明其谱中存在「质量间隙」——即最低激发能量严格大于零？',
  why:'它是标准模型的数学骨架。物理学家普遍相信质量间隙存在（夸克禁闭就是它的表现），但从未被严格证明。',
@@ -730,7 +973,8 @@ const PROBLEMS = [
   idea:'杨–米尔斯存在性问题问：非abelian 规范场论在 4 维时是否存在非平凡的、满足 Wightman 公理的量子场论；质量间隙问题问：Yang–Mills 方程的平凡解周围是否存在质量间隙非零的谱。OpenAI 2026-10 公布的是四维量子场论的存在性构造——通过公理化 Wightman 的方法在 4 维构造出一个满足全部公理的模型，并给出质量间隙的候选构造。David Gross 牵头的专家小组 11-10 发布首份评估报告，结论是 Wightman 公理构造成立，但明确指出未证明质量间隙，也未证明无限体积极限的唯一性。',
   formal:'Yang–Mills 评估组仓库公开了评估 1（首份评估报告）及配套代码与后续提交记录。评估流程包括：逐条核对 OpenAI 的构造是否满足 Wightman 公理、检查无限体积极限的构造是否良定义、以及对质量间隙主张的独立分析。评估结论明确分层——「存在性」已成立（形式化可核验），「质量间隙」未成立，「极限唯一性」未成立。Lean 侧目前的形式化主要集中在辅助构造与公理的一致性层面，完整四维规范场论的形式化远未完成。',
   papers:[['OpenAI (2026)','四维量子场论存在性论文','https://github.com/openai/math'],['Yang–Mills 评估组 (2026)','Assessment 1（首份评估报告）','https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf'],['Wightman (1964)','The existence of a local relativistic field theory','Phys. Rev. 135'],['Jaffe & Witten (1985)','Quantum field theory and the Jones polynomial','Commun. Math. Phys. 121']],
-  code:[['Yang–Mills 评估组','https://github.com/yang-mills-group/YM','David Gross 牵头专家组的评估报告与配套代码'],['OpenAI math 仓库','https://github.com/openai/math','四维量子场论存在性材料'],['Lean · 相对论性场论基础','https://github.com/leanprover-community/mathlib4','Wightman 公理相关的代数与表示论基础']],},
+  code:[['Yang–Mills 评估组','https://github.com/yang-mills-group/YM','David Gross 牵头专家组的评估报告与配套代码'],['OpenAI math 仓库','https://github.com/openai/math','四维量子场论存在性材料'],['Lean · 相对论性场论基础','https://github.com/leanprover-community/mathlib4','Wightman 公理相关的代数与表示论基础']],
+  src:'克雷千禧年',trap:'「存在性构造通过了评估」被大量报道成「杨–米尔斯问题已解决」。千禧年问题有两半，评估明确只清了其中一半。'},
 {id:'hodge',zh:'霍奇猜想',en:'Hodge Conjecture',year:1950,by:'W. V. D. Hodge',cat:'代数几何',prize:'100 万美元',status:'partial',lv:5,
  sum:'射影代数簇上某些上同调类，是否都能表示为代数闭链的有理线性组合？',
  why:'它把拓扑学（能连续变形的形状）与代数几何（多项式定义的形状）联系在一起，是「拓扑不变量能否被代数方式实现」的根本问题。',
@@ -741,7 +985,8 @@ const PROBLEMS = [
   idea:'霍奇猜想说：紧 Kähler 流形的 Hodge 类在有理系数下由除子（divisor）张成，即每个 (p,p) 型 Hodge 类都是某个除子的有理线性组合。困难在于"张成"意味着要找到具体的代数对象，而非只知道 Hodge 类所在的向量空间结构。OpenAI 2026-10 的手稿给出的是 CM（复乘）阿贝尔簇情形的有理霍奇猜想——这比完整猜想窄得多（只覆盖具备丰富内禀对称性的特殊流形），且未形式化。Pol van Hoften 与 Jack Sempliner 沿此方向写出人类可读的证明，James Milne 于 11-09 撰写脉络报告。',
   formal:'OpenAI 的手稿给出 CM 阿贝尔簇的有理霍奇猜想证明（未形式化）；其 README 说明两处例外（CM 阿贝尔簇的霍奇猜想、以及 Re(s) > 11/12 零点自由区的写法）是经人工编辑以提升可读性的，其余结果为模型在统一流程下产出、平均每个结果约使用三小时的 ChatGPT Pro 思考算力。开放 AI math 仓库 README 记载该批次曾因符号错误撤回 3 篇霍奇猜想手稿——这一记录本身是形式化质量控制的重要佐证。Pol van Hoften 与 Jack Sempliner 的证明为人类手写，James Milne 的报告梳理了证明脉络。CM 特例不能代替完整猜想。',
   papers:[['OpenAI (2026)','CM 阿贝尔簇的有理霍奇猜想手稿','https://github.com/openai/math'],['van Hoften & Sempliner (2026)','沿 OpenAI 路线写出的霍奇猜想证明','—'],['Milne (2026)','CM 霍奇猜想证明脉络报告','—'],['Lefschetz (1949)','Sur les variétés de dimension 3 dont l\'homologie est nulle','Proc. Nat. Acad. Sci. 35']],
-  code:[['OpenAI math 仓库','https://github.com/openai/math','霍奇猜想手稿与撤回记录；含 372 个结果族分类'],['Mathlib4 · 代数几何基础','https://github.com/leanprover-community/mathlib4','形式化所需的环面与 Hodge 理论基础']],},
+  code:[['OpenAI math 仓库','https://github.com/openai/math','霍奇猜想手稿与撤回记录；含 372 个结果族分类'],['Mathlib4 · 代数几何基础','https://github.com/leanprover-community/mathlib4','形式化所需的环面与 Hodge 理论基础']],
+  src:'克雷千禧年',trap:'符号错误不是笔误。一处几何操作记号写反，把本应抵消为零的计数变成非零，而论文依赖的经典定理恰好要求该计数为零，整套构造随之崩塌——而且它一路进了公开仓库。',steps:[['符号约定的全面复核','逐条复核几何操作的符号约定，这是 2026-10 撤回事件的直接教训。','done'],['CM 特殊情形与完整猜想的分离','所有材料都必须显式标注覆盖范围是 CM 阿贝尔簇而非任意光滑复射影代数簇。','partial'],['人类证明的独立审阅','van Hoften 与 Sempliner 的手写证明需要独立审稿，其脉络报告由 Milne 撰写。','open'],['形式化','OpenAI 的 CM 霍奇结果未形式化，Lean 侧仍是空白。','open']]},
 {id:'bsd',zh:'伯奇与斯温纳顿–戴雅猜想',en:'Birch and Swinnerton-Dyer Conjecture',year:1965,by:'Birch / Swinnerton-Dyer',cat:'代数几何',prize:'100 万美元',status:'partial',lv:5,
  sum:'椭圆曲线有理点群的「秩」，是否恰好等于其 L 函数在 s=1 处零点的阶数？并给出精确的首项系数公式。',
  why:'它把算术（有多少个有理点）与分析（L 函数的零点）精确对应起来，是 BSD 纲领的核心，也是现代密码学中椭圆曲线理论的基础。',
@@ -751,7 +996,8 @@ const PROBLEMS = [
   idea:'BSD 猜想把椭圆曲线的有理点群与其 L 函数联系起来，断言两者在阶数上有精确对应：若 E(Q) 的秩为 r，则 L(E, s) 在 s=1 处的零点阶恰为 r，并给出一系列明确的主项常数（实周期、BSD 商的完全平方因子等）。OpenAI 2026-10 的手稿覆盖了完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线——"完整"只修饰它所覆盖的曲线范围，而非全体椭圆曲线。证明中包含 Tate–Shafarevich 群有限性（Sha 猜想）的处理。',
   formal:'OpenAI 手稿的 Lean 形式化随仓库一同发布，配套模块位于 openai/math 仓库的 lean/ 目录。low 余秩（rank 0 与 rank 1）情形是 BSD 的核心难点，也是形式化投入最大的部分：需要把 Mordell–Weil 定理、Selmer 群理论、下降法（descent）与 L 函数主项在 Lean 中串联。Tate–Shafarevich 群有限性在 Lean 中还涉及有限群表示与局部配对的精细处理。仓库提供了 formalization.yaml 目录与 Comparator 机制：挑战（Challenge）指定比对目标，解答（Solution）提供证明，比较器核查参考与实际证明的类型、定义体及公理。',
   papers:[['OpenAI (2026)','完整 BSD 首项公式手稿','https://github.com/openai/math'],['Birch & Swinnerton-Dyer (1965)','Notes on elliptic curves (II)','J. Reine Angew. Math. 220'],['Gross & Zagier (1986)','Heegner points and derivatives of L-series','Invent. Math. 84'],['Kolyvagin (1988)','Finiteness of E(Q) and Ш for a subclass of Weil curves','Izv. Akad. Nauk']],
-  code:[['OpenAI math 仓库','https://github.com/openai/math','BSD 证明手稿与 lean/ 形式化模块'],['Lean · 椭圆曲线基础','https://github.com/leanprover-community/mathlib4','椭圆曲线群、Selmer 群与 L 函数的已有基础设施'],['Mathlib4 · 下降法','https://github.com/leanprover-community/mathlib4','Selmer 群与 Mordell–Weil 相关的形式化结果']],},
+  code:[['OpenAI math 仓库','https://github.com/openai/math','BSD 证明手稿与 lean/ 形式化模块'],['Lean · 椭圆曲线基础','https://github.com/leanprover-community/mathlib4','椭圆曲线群、Selmer 群与 L 函数的已有基础设施'],['Mathlib4 · 下降法','https://github.com/leanprover-community/mathlib4','Selmer 群与 Mordell–Weil 相关的形式化结果']],
+  src:'克雷千禧年',trap:'标题里的「完整」修饰的是所覆盖那批曲线的首项公式。低 Selmer 余秩条件是实质性的范围限制，不是技术细节。'},
 {id:'pvsnp',zh:'P 对 NP 问题',en:'P versus NP',year:1971,by:'Stephen Cook',cat:'理论计算机',prize:'100 万美元',status:'open',lv:5,
  sum:'能否「快速验证」的问题，是否也都「快速求解」？即 P = NP 吗？',
  why:'若 P = NP，密码学、最优化、排程、物流将发生根本性改写；若 P ≠ NP，则我们今天依赖的计算困难性就有了数学保证。',
@@ -762,7 +1008,8 @@ const PROBLEMS = [
   idea:'P vs NP 问：判定"给定输入是否属于 NP 类"的判定问题，其时间复杂度是否与确定性验证同阶。Cook–Levin 定理表明 NP-complete 问题（如 SAT）与多项式验证等价：解的验证容易，找解却可能极难。目前最好的通用上界是 1.307^k（Williams 的 SAT 算法）与 1.66^n（Björlund 的数论算法）。2026-10 OpenAI 声称证明唯一博弈猜想（UGC），该结果与 P vs NP 有逻辑关联——UGC 蕴含 RP ≠ NP——但 P vs NP 本身并未因此解决；同月 ETH 被证否，意味着指数时间下界在指数项常数上失效。',
   formal:'P vs NP 本身没有（也不可能有直接的）形式化证明可被完成——它要么为真要么为假，但两种情形在 Lean 中的表达都是可判定的有限陈述。然而围绕它的周边有大量形式化成果：Mathlib4 中有 Cook–Levin 定理的形式化（NP 完备性在 Lean 中被完整证明），以及时间复杂度的形式化框架、NP-complete 问题的归约形式化、复杂性类的形式化层次结构。2026-10 OpenAI 的 UGC 声称附带形式化材料在 openai/math 仓库中，其证明经 Lean 编译通过，但社区对其正确性与新颖性的讨论仍在进行，ETH 被证否的结果同样在形式化社区引发讨论。',
   papers:[['Cook (1971)','The complexity of theorem-proving procedures','STOC'],['Levin (1973)','Universal search problems','TOMS'],['OpenAI (2026)','唯一博弈猜想（UGC）证明','https://github.com/openai/math'],['Williams (2018)','Faster all-pairs shortest paths via circuit complexity','SODA']],
-  code:[['OpenAI math 仓库','https://github.com/openai/math','UGC 证明的形式化材料'],['Mathlib4 · Computability','https://github.com/leanprover-community/mathlib4','复杂度类、可计算性与 Cook–Levin 的形式化'],['Mathlib4 · Logic','https://github.com/leanprover-community/mathlib4','NP 完备性与归约的形式化基础']],},
+  code:[['OpenAI math 仓库','https://github.com/openai/math','UGC 证明的形式化材料'],['Mathlib4 · Computability','https://github.com/leanprover-community/mathlib4','复杂度类、可计算性与 Cook–Levin 的形式化'],['Mathlib4 · Logic','https://github.com/leanprover-community/mathlib4','NP 完备性与归约的形式化基础']],
+  src:'克雷千禧年',trap:'ETH 死了，P vs NP 没有死。3-SAT 的 2^o(n) 算法在细粒度复杂性上是突破，对 NP 完全问题的多项式时间算法仍然什么都没说。'},
 {id:'hilbert16',zh:'希尔伯特第 16 问题',en:"Hilbert's 16th Problem",year:1900,by:'David Hilbert',cat:'动力系统',status:'open',lv:5,
  sum:'平面 n 次多项式微分方程的极限环（孤立周期解）个数是否有限？其最大个数 H(n) 是多少？',
  why:'这是希尔伯特 1900 年提出的 23 个问题中至今最顽固的一个，牵涉动力系统、分岔理论与复分析的可怖结合。',
@@ -772,7 +1019,8 @@ const PROBLEMS = [
   idea:'希尔伯特第 16 问题是关于有理函数曲线（实代数曲线）的拓扑分类：把非奇异实有理曲线分成有限个拓扑同胚类，并说明这些类如何参数化。它是希尔伯特 1888–1900 年提出的 23 个问题中唯一纯拓扑、且部分可解的一个。关键结果：任何实代数曲线的连通分支数有上界；在更高亏格时只有有限多种拓扑类型（ Gudkov–Rokhlin 分类、五次曲线分类由 Viro 与 Mukhin–Colliot-Thélène 完成）。有限个分支数的一般结论与"只有有限个拓扑类型"的证明由 Benoist 给出（2003 年公告，2005 年发表）。',
   formal:'Mathlib4 中有实代数曲线基础组件（实闭域模型化、实代数几何的基本引理），以及曲线亏格、连通分支数的有理性刻画等结果；Hilbert 16 的完整分类未形式化。相关的重大形式化里程碑包括 2026-01 J. Urban 发布的两周内 13 万行形式拓扑，以及 2026-03 Math Inc. 自动形式化 24 维球堆积（约 50 万 SLOC，修剪后约 20 万行）——后者是形式化拓扑规模的参照。2026-05 Meta 的 ATLAS 项目自动形式化 26 本数学教材的大部分内容。',
   papers:[['Hilbert (1891)','Über die stetige Abbildung einer Linie auf ein Flächenstück','Math. Ann. 38'],['Benoist (2005)','Courbes réelles séparables et décomposables en familles de Segre','C. R. Acad. Sci. 338'],['Mukhin & Colliot-Thélène (2020)','Real algebraic curves with Abelian quotients','Math. Ann. 378']],
-  code:[['Mathlib4 · Real Algebraic Geometry','https://github.com/leanprover-community/mathlib4','实代数曲线、亏格与分支数的基础形式化'],['Mathlib4 · Topology','https://github.com/leanprover-community/mathlib4','形式拓扑基础设施']],},
+  code:[['Mathlib4 · Real Algebraic Geometry','https://github.com/leanprover-community/mathlib4','实代数曲线、亏格与分支数的基础形式化'],['Mathlib4 · Topology','https://github.com/leanprover-community/mathlib4','形式拓扑基础设施']],
+  src:'希尔伯特 23 问题',trap:'「对每个固定次数 n 极限环有限」与「存在一致上界 H(n)」是两件事，而希尔伯特真正问的是后者——后者仍是开放的。'},
 {id:'langlands',zh:'朗兰兹纲领',en:'Langlands Program',year:1967,by:'Robert Langlands',cat:'代数几何',status:'partial',lv:5,
  sum:'数论中的伽罗瓦表示与调和分析中的自守表示，是否存在一套系统性的对应关系（函子性）？',
  why:'它被誉为「数学的大统一纲领」，把数论、代数几何、表示论、分析学连成一体。费马大定理的证明正是它的一个特例。',
@@ -782,7 +1030,8 @@ const PROBLEMS = [
   idea:'朗兰兹纲领试图统一数论与代数几何，建立自守形式（代数侧）与数域上的 L 函数（解析侧）之间的对应关系。分两块：全局对应（自守表示 ↔ Galois 表示 ↔ L 函数）与互相对应（不同自守表示之间的转移）。函数域一侧由 Drinfeld 的 shtuka 理论基本完成，Laurent Lafforgue 证明了对所有余有限域的对应；数域一侧仍只在部分情形成立（如 GL_n 的模形式对应）。这是把数论中两大板块缝合起来的宏大计划，绝大部分部分仍未完成。',
   formal:'Lean 侧目前仅有基础组件：自守表示理论、代数群表示、L 函数的基础定义。完整的朗兰兹对应无法形式化，因为其对象本身（数域上自守表示的分类）尚未在数学上建立。相关的是 Alpöge 2026-12-07 声明中的第 6 项「绝对 shtuki」候选概念——这正是为函数域的 shtuka 寻找数域对应物，被视为纲领中缺失的一环；该候选定义已在 statements_only.tar.gz 的 Lean 文件中给出陈述形式（同样以 sorry 结尾）。同批文件还包括 Lang–Silverman 猜想（E(Q) 的 Mordell–Weil 群何时循环）与有效 Zilber–Pink 等朗兰兹/混合几何相关陈述。',
   papers:[['Langlands (1967)','Letter to Weil','—'],['Drinfeld (1974)','Moduli of Drinfeld towers','Izv. Akad. Nauk'],['Lafforgue (2002)','La conjecture de Fontaine–Mazur','J. Amer. Math. Soc. 15'],['Alpöge (2026)','绝对 shtuki 候选概念（Lean 陈述）','http://alpo.ge/statements_only.tar.gz']],
-  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','含绝对 shtuki、Lang–Silverman、有效 Zilber–Pink 等陈述文件'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，可直接检查'],['Mathlib4 · Number Theory','https://github.com/leanprover-community/mathlib4','自守表示、L 函数、代数群表示的基础设施']],},
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','含绝对 shtuki、Lang–Silverman、有效 Zilber–Pink 等陈述文件'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，可直接检查'],['Mathlib4 · Number Theory','https://github.com/leanprover-community/mathlib4','自守表示、L 函数、代数群表示的基础设施']],
+  src:'社区提出',trap:'朗兰兹纲领是一个研究纲领，不是一个猜想。说「朗兰兹已被证明」毫无意义，必须指明具体的对应、具体的群、具体的表示类。'},
 {id:'pie',zh:'π + e 是否无理数',en:'Irrationality of π + e',year:0,by:'未知（自然提出）',cat:'分析',status:'open',lv:4,
  sum:'π 与 e 各自都是超越数，但 π + e、π·e、π/e、π^e 是否为无理数，至今一个都不知道。',
  why:'这是「我们其实不了解常数」的最好例证：两个已完全认识的数加起来，我们却无法判断它的基本性质。',
@@ -792,7 +1041,8 @@ const PROBLEMS = [
   idea:'π + e 是否为无理数，长期未知。已知的易证事实：π + e、π·e、π^e、e^π、π^π 中至少有一个是无理数（但不知是哪个）；若 e^π 是无理数则必为超越数（Gelfond–Schneider 定理，因 e^π = (-1)^{-i}）；π + e 的情况最困难——它的"无理性证书"不能从单项的超越性推出。2026 年 Alpöge 声称的成果列表中包含「欧拉常数 γ 的性质」等常数理论条目，但 π+e 是否在其内需以完整发布材料为准。',
   formal:'Mathlib4 中有 e 与 π 的形式化定义（π 通过 Lean 4 的算术化处理）、一系列精确的数值逼近与有理数界、以及 e 的超越性、π 的超越性在 Lean 中的形式化（基于 Coq 中后来移植的工作）。但「π + e 是无理数」这一猜想本身没有形式化证明——它属于典型的"可计算但不可判定为一般命题"的条目。其否定形式（π + e 是有理数）与肯定形式在 Lean 中都是可判定的有限陈述。',
   papers:[['Sondow (2004)','Criteria for irrationality of Euler\'s constant','Proc. AMS 131'],['Murty & Saradha (2007)','Transcendental numbers and the Riemann hypothesis','—'],['Alpöge (2026)','常数理论相关成果（Lean 陈述）','http://alpo.ge/statements_only.tar.gz']],
-  code:[['Mathlib4 · Irrational Numbers','https://github.com/leanprover-community/mathlib4','e、π 与超越性相关结果的形式化'],['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 陈述文件，含常数理论相关条目']],},
+  code:[['Mathlib4 · Irrational Numbers','https://github.com/leanprover-community/mathlib4','e、π 与超越性相关结果的形式化'],['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 陈述文件，含常数理论相关条目']],
+  src:'社区提出',trap:'π 与 e 各自的超越性完全无法推出 π+e 的任何性质。两个超越数之和仍可能是有理数，超越性不能相加。'},
 {id:'unitdist',zh:'Erdős 单位距离问题',en:'Erdős Unit Distance Problem',year:1946,by:'Paul Erdős',cat:'组合',status:'claimed',lv:4,
  sum:'在平面上放置 n 个点，其中最多有多少对点之间的距离恰好等于 1？',
  why:'直觉上最「划算」的排法是正方形网格，每个点周围约 4 个邻居。八十年来数学家一直相信这是最优的。',
@@ -802,7 +1052,8 @@ const PROBLEMS = [
   idea:'Erdős 单位距离问题问：平面上一组点中，任意两点距离恰为 1 的对数，最多是点数的多少倍？已知上界从早期 Erdős 的 O(n^{1+3/√3}) 逐步改进到 Spencer–Szemerédi–Trotter 型方法给出的 O(n^{4/3})，而"每个距离至少出现一次"的下界使 n/log n 被认为接近真实答案。难点在于单位距离图是一种极其稀疏但几何上高度受限的图，既有一般图的组合工具难以发力。',
   formal:'Lean 侧：单位距离问题在 2026-05 由 OpenAI 模型提出反例，这是"可读性足够好、无需完整形式化即被五位著名数学家在数周内验证并吸收进文献"的案例——对比 2026-08 一个附带完全机器验证 Lean 4 形式化的 Connes 刚性猜想反例却因"形式化陈述是否代表真实猜想"（表征忠实性问题）而长期悬案。Mathlib4 中有欧氏空间、距离与有限点集的基础形式化，以及 Spencer–Szemerédi–Trotter 型计数论证的若干组件，但单位距离问题的上界本身未形式化。相关的 Erdős 猜想条目是 DeepMind AlphaProof Nexus 评测集（arXiv:2605.22763）的组成部分。',
   papers:[['Erdős (1946)','On sets of distances of n points','Amer. Math. Monthly 53'],['Spencer, Szemerédi & Trotter (1984)','Unit distances in the Euclidean plane','Graph Theory and Combinatorics'],['Spencer, Szemerédi & Trotter (1984)','Unit distances in the Euclidean plane','—']],
-  code:[['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős 单位距离问题的形式化猜想陈述'],['Mathlib4 · Euclidean Space','https://github.com/leanprover-community/mathlib4','欧氏空间与距离的形式化基础'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','大规模形式化证明搜索评测，含 Erdős 系列条目']],},
+  code:[['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős 单位距离问题的形式化猜想陈述'],['Mathlib4 · Euclidean Space','https://github.com/leanprover-community/mathlib4','欧氏空间与距离的形式化基础'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','大规模形式化证明搜索评测，含 Erdős 系列条目']],
+  src:'Erdős Problems',trap:'「猜想被推翻」与「结论被证明」是两种结果。「Erdős 单位距离猜想被推翻」只说明那个具体的猜想答案是错的，并不说明真正的最优值现在已知。'},
 {id:'kakeya',zh:'挂谷猜想',en:'Kakeya Conjecture',year:1917,by:'挂谷宗一',cat:'分析',status:'partial',lv:5,
  sum:'在 n 维空间中，包含所有方向的「针」的集合（挂谷集），其豪斯多夫维数与闵可夫斯基维数是否都必须等于 n？',
  why:'它源于「武士在狭小空间里旋转长刀」的直观问题，却成为调和分析、偏微分方程与几何测度论交汇处的核心难题。',
@@ -812,7 +1063,8 @@ const PROBLEMS = [
   idea:'挂谷集是包含所有方向的单位线段的集合；挂谷猜想说在 n 维中这样的集合其豪斯多夫维数与闵可夫斯基维数都必须等于 n（三维情形已被证明）。经典思路把针看作"极细的小管道"，计算管道的重叠并试图证明重叠不能过多。Wang–Zahl 的突破在于多尺度分解：把管道在不同尺度上拆成"grains"（颗粒），再用不聚集（non-clustering）性质证明颗粒不能被过度压扁，然后用精细归纳逐层控制重叠。方法被概括为"管道的 Kakeya 猜想 ⇔ 黏性情形"，而黏性情形由 Wang–Zahl 用 Katz–Tao 建议的路线先行解决。',
   formal:'挂谷猜想是调和分析中形式化最困难的问题之一，Lean 4 中没有完整的形式化证明。相关基础组件包括 Mathlib4 中的傅里叶分析、多尺度分析框架、球面与管道的测度论基础。Mathlib4 的完备性为未来形式化提供了基础设施，但 Wang–Zahl 127 页证明中的精细归纳与黏性论证远超当前自动形式化的能力范围。DeepMind 的 AlphaProof Nexus 评测集包含 Erdős 与挂谷相关的形式化猜想条目。',
   papers:[['Wang & Zahl (2025)','Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions','https://arxiv.org/abs/2502.17655'],['Guth (2025)','Introduction to the proof of the Kakeya conjecture','https://arxiv.org/abs/2505.07695'],['Guth (2025)','Outline of the Wang-Zahl proof of the Kakeya conjecture in ℝ³','https://arxiv.org/abs/2508.05475'],['Wang, Zahl & Guth (2026)','A streamlined proof of the Kakeya set conjecture in ℝ³','arXiv:2601.14411']],
-  code:[['Mathlib4 · Fourier Analysis','https://github.com/leanprover-community/mathlib4','傅里叶分析与多尺度分析的基础设施'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','挂谷相关的形式化猜想陈述'],['Lean4FRO','https://github.com/leanprover-community/formal-conjectures','形式的猜想登记表（Formal Registry of Open Problems）']],},
+  code:[['Mathlib4 · Fourier Analysis','https://github.com/leanprover-community/mathlib4','傅里叶分析与多尺度分析的基础设施'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','挂谷相关的形式化猜想陈述'],['Lean4FRO','https://github.com/leanprover-community/formal-conjectures','形式的猜想登记表（Formal Registry of Open Problems）']],
+  src:'Green 100 问题',trap:'三维情形被证明不等于 n 维一般猜想被证明；而「黏性情形 ⇔ 管道情形」是方法，不是把困难消掉了的定理。'},
 {id:'jacobi',zh:'雅可比猜想',en:'Jacobian Conjecture',year:1939,by:'Ott-Heinrich Keller',cat:'代数几何',status:'claimed',lv:4,
  sum:'若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，是否 F 必有多项式逆？',
  why:'它是代数几何中最著名的「看似显然却无法证明」的问题之一，已被列为 Smale 第 16 问题。',
@@ -822,7 +1074,8 @@ const PROBLEMS = [
   idea:'雅可比猜想说：若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，则 F 必有多项式逆。Alpöge 2026-07-20 公布的反例是一个三元映射：F₁ = (1+xy)³z + y²(1+xy)(4+3xy)，F₂ = y + 3x(1+xy)²z + 3xy²(4+3xy)，F₃ = 2x − 3x²y − x³z。它满足 det J_F = −2（常数），但把 (1,−3/2,13/2) 与 (−1,3/2,13/2) 这两个不同的点映到同一点 (−1/4, 0, 0)，因此不是单射——直接反驳了猜想。发现过程借助了 Claude Fable 5，完成于 2026 年世界杯决赛期间。',
   formal:'这是形式化验证最完整的一例反例。至少三个独立的 Lean 4 形式化同时存在：(1) sebmellen/jacobian-counterexample —— 证明 det J_F = −2 的多项式恒等式与三点纤维，符号计算先在 ℚ 上证明再形式迁移到 ℂ，主定理 Counterexample.complex_jacobian_counterexample 直接陈述常雅可比行列式与 ℂ³ 上的非单射性，固定 Lean 与 Mathlib 到 v4.32.0，lake env lean --trust=0 Counterexample.lean 通过，leanchecker 静默即成功，且主定理仅依赖 propext、Classical.choice、Quot.sound 三个标准公理、不依赖 sorryAx；(2) deancureton/jacobian —— 由 Matthias Hausmann 提出；(3) DrAlexHarrison/jacobian-anatomy —— 独立复现 det J ≡ −2 的三种方法与完整三点纤维，并用 sympy 实现、另在 Singular 与 PARI/GP 中独立验证，还带负对照（扰动输入应被正确拒绝）。此外有 Michael M. Ross 的两份笔记与代码仓库（Zenodo 存档 v1.0.2）、以及 fsantibanezleal/CAOS_RESEARCH 的精确有理算术验证与特征 p 证书。',
   papers:[['Keller (1939)','Ganze Cremona-Transformationen','Monatshefte für Math. Phys. 47'],['Alpöge (2026)','雅可比猜想反例（三元多项式映射）','https://x.com/__alpoge__/status/2079028340955197566'],['Tao (2026)','对 Alpöge 反例构造的评述','—'],['Smale (1998)','Mathematical problems for the next century','Math. Intelligencer 20']],
-  code:[['sebmellen/jacobian-counterexample','https://github.com/sebmellen/jacobian-counterexample','Lean 4 形式化；主定理不依赖 sorryAx，Apache-2.0'],['deancureton/jacobian','https://github.com/deancureton/jacobian','形式化的反例'],['DrAlexHarrison/jacobian-anatomy','https://github.com/DrAlexHarrison/jacobian-anatomy','sympy + Singular + PARI/GP 三重独立验证，含负对照'],['michaelmross/jacobian','https://github.com/michaelmross/jacobian','两篇笔记与代码仓库，Zenodo v1.0.2 存档']],},
+  code:[['sebmellen/jacobian-counterexample','https://github.com/sebmellen/jacobian-counterexample','Lean 4 形式化；主定理不依赖 sorryAx，Apache-2.0'],['deancureton/jacobian','https://github.com/deancureton/jacobian','形式化的反例'],['DrAlexHarrison/jacobian-anatomy','https://github.com/DrAlexHarrison/jacobian-anatomy','sympy + Singular + PARI/GP 三重独立验证，含负对照'],['michaelmross/jacobian','https://github.com/michaelmross/jacobian','两篇笔记与代码仓库，Zenodo v1.0.2 存档']],
+  src:'Smale 第 16 问题',trap:'被形式化的是反例，不是某个一般性定理。Lean 文件证明的是「这个具体的 F 不是单射」——真正有价值的内容是那个显式多项式，而不是机器检查本身。',steps:[['形式化陈述的忠实性','三套 Lean 形式化证明的都是这个具体三变量映射的非单射性，需要确认映射本身与反例叙述一致。','done'],['主定理公理依赖检查','已确认仅依赖 propext、Classical.choice、Quot.sound 三个标准公理，不依赖 sorryAx。','done'],['独立复现','sympy、Singular、PARI/GP 三路验证并带负对照已完成。','done'],['学界复核','该反例对雅可比猜想的影响仍需代数几何学界独立评审。','open']]},
 {id:'catalanconst',zh:'卡塔兰常数是否无理数',en:"Irrationality of Catalan's Constant",year:1865,by:'Eugène Charles Catalan',cat:'分析',status:'claimed',lv:3,
  sum:'G = 1 − 1/3² + 1/5² − 1/7² + … ≈ 0.9159，它是无理数吗？',
  why:'它与黎曼 ζ 函数在 s=2 处的值密切相关，长期被认为与 π、e 同级别却连无理性都无法证明。',
@@ -832,7 +1085,8 @@ const PROBLEMS = [
   idea:'卡塔兰常数 G = β(2) = Σ (−1)j/(2j+1)² = L(2, χ_{−4}) ≈ 0.915965，是 Dirichlet beta 函数最简单的偶值。奇数 beta 值是 π 的有理倍数，但 β(2) 的算术性质一无所知。Rivoal 与 Zudilin (2003) 证明无穷多个偶 beta 值无理，但这类"无穷多个其中至少一个"的家族结论永远无法单独锁定 G。Sun (2026) 的思路是构造 48×48 的混合行列式 Δ_N，在 G 有理的假设下其 ζ(2) 项通过 Chebyshev 行的 Taylor 接触而相消，故 Δ_N 全为有理数；再用 Cauchy–Binet 展开与 Pascal–Cauchy 因子化，配合 p-adic 赋值给出素数逐个的分母界（局部饱和定理），最后用 Stirling 公式做渐近账目，得 log|N_B| ≤ S log q − δ₀B² + o(B²)，δ₀ ≈ 0.0096624 > 0，因 N_B 是非零整数而右端趋于 −∞，矛盾。',
   formal:'有两套独立声称。其一，OpenAI 于 2026-10 发布的"卡塔兰常数是无理数"手稿，附 Lean 形式化，模块位于 openai/math 仓库的 lean/ 目录，说明见 lean/docs/005.md，并链接 ComparatorChallenges/Catalan.json（解答模块 OAI.NumberTheory.Catalan.Main 在固定 commit 处存在）。该手稿用 Calegari–Dimitrov–Tang 方法的加权尾函数（引入 weighted tails）使证明可行，所需数值数据由 AI 生成并经 ChatGPT 5.6 验证。其二，Zhi-Wei Sun 于 2026-09-03 发布的 arXiv:2609.04176，作者说明所用方法与前者无关，可能是首个声称的证明。Sun 的论文给出了具体常数的界：实位积分给出 limsup L_N < −2.2909，而素数逐个分母界给出 liminf L_p > −2.29084，两者矛盾。推论包括 4G 是两尖点可定向双曲三维流形的最小体积、且每个 Q(i) 上的算术双曲三维 orbifold 体积均无理。尚未证明：无理度（irrationality measure）、超越性，以及 β(4)、β(6) 等其他偶值。尚未有独立数学家复核。',
   papers:[['Catalan (1865)','Sur une nouvelle série hypergéométrique','Bull. Acad. Roy. Belg.'],['Sun (2026)','Catalan\'s constant is irrational','https://arxiv.org/abs/2609.04176'],['OpenAI (2026)','Catalan\'s constant is irrational（手稿与 Lean 形式化）','https://github.com/openai/math'],['Rivoal & Zudilin (2003)','About the arithmetic nature of the values of the Dirichlet beta function','Bull. LMS 35']],
-  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 无理性的 Lean 形式化说明与 Comparator 挑战'],['OpenAI math 仓库','https://github.com/openai/math','手稿与 lean/ 形式化模块'],['Mathlib4 · Dirichlet Beta','https://github.com/leanprover-community/mathlib4','Dirichlet beta 函数与 L 值的基础形式化']],},
+  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 无理性的 Lean 形式化说明与 Comparator 挑战'],['OpenAI math 仓库','https://github.com/openai/math','手稿与 lean/ 形式化模块'],['Mathlib4 · Dirichlet Beta','https://github.com/leanprover-community/mathlib4','Dirichlet beta 函数与 L 值的基础形式化']],
+  src:'OEIS 数列',trap:'两套独立声称不等于两份独立确认：两者都用了 AI 生成的数值数据，且都还没有独立数学家复核过。'},
 {id:'skolem',zh:'Skolem 可判定性问题',en:"Skolem's Problem",year:1930,by:'Thoralf Skolem',cat:'逻辑与基础',status:'claimed',lv:5,
  sum:'给定一个线性递推序列，是否存在算法判定它是否包含零项？',
  why:'它是逻辑与可计算性理论中困扰学界约九十年的核心问题，与丢番图方程的可判定性紧密相连。',
@@ -842,7 +1096,9 @@ const PROBLEMS = [
   idea:'Skolem 可判定性问题问：给定一个整数矩阵 M，是否存在算法总能判定 Mⁿ 的某个特定元素（如右上角）是否为零。若存在这样的 n，沿序列计算自然会遇到零；若不存在，则无论计算多少步都没有依据停下——元素会迅速增大并掠过零附近，且没有任何单调性可用。这个问题横跨逻辑、算法与数论：它的困难与 Hilbert 第十问题相关，而 Hilbert 第十问题已由 Matiyasevich 于 1970 年否定（不可判定）。Skolem 问题在特定阶数下已知可判定（如二阶矩阵由 Skolem 本人解决），但一般情形长期悬而未决。',
   formal:'Alpöge 于 2026-12-07 发布的 41 个 Lean 陈述文件中，SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行）分别形式化了可判定性命题与正值性命题，但两者同样以 theorem statement : Statement := sorry 结尾——只有陈述，没有证明。MathBench 平台收录了此题（MBC1-T4S-P096，难度 10.0），评测模型正确率为 0%（115 次作答全错），说明该问题对当前模型而言确实困难。已知的形式化基础包括 Mathlib4 中线性递推序列、矩阵幂与 Skolem 问题的经典特例（低阶矩阵的情形）的部分结果。',
   papers:[['Skolem (1930)','Über einige Probleme aus der Theorie der linearen Differenzengleichungen','Math. Z. 28'],['Matiyasevich (1970)','The Diophantine problem is undecidable','Dokl. Akad. Nauk SSSR 191'],['Alpöge (2026)','Skolem 可判定性的 Lean 陈述','http://alpo.ge/statements_only.tar.gz'],['Vereshchagin (1985)','On the decidability problem of Skolem sequences','Theory Comput. Syst.']],
-  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行），均为 sorry 占位'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，含上述两个 Skolem 文件'],['Mathlib4 · Linear Recurrences','https://github.com/leanprover-community/mathlib4','矩阵幂与线性递推的基础形式化']],}
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行），均为 sorry 占位'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，含上述两个 Skolem 文件'],['Mathlib4 · Linear Recurrences','https://github.com/leanprover-community/mathlib4','矩阵幂与线性递推的基础形式化']],
+  src:'Kourovka 笔记',trap:'Skolem 的 Lean 文件同样以 sorry 结尾。陈述不是解决，MathBench 的难度评分 10.0、115 次作答全错，说明它离任何现存证明都还很远。',steps:[['补齐证明','SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行）均以 sorry 结尾。','open'],['低阶特例到一般情形的衔接','已知二阶矩阵情形可判定，需要弄清从特例上升到一般情形的障碍到底在哪一步。','open'],['与不可判定性结果的关系','需厘清本题与希尔伯特第十问题（Matiyasevich 1970 证否）之间的确切关系。','open']]},
+
 ];
 
 const OTHER = [
@@ -872,7 +1128,7 @@ const CATS = ['全部','数论','代数几何','分析','数学物理','动力�
 const ST_LABEL = {open:'未解决',partial:'部分解决',claimed:'已宣称证明 · 待验证',indep:'已证明独立',solved:'已解决'};
 const ST_CLS = {open:'open',partial:'partial',claimed:'claimed',indep:'partial',solved:'solved'};
 
-let curCat='全部', curQ='';
+let curCat='全部', curQ='', curStatus='', curSrc='', curSort='default';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
@@ -895,28 +1151,47 @@ const CODE_REPOS=[
 ];
 
 function renderCats(){
-  $('cats').innerHTML=CATS.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${c}">${c}</button>`).join('');
+  $('cats').innerHTML=CATS.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${c}">${esc(catName(c))}</button>`).join('');
   $('cats').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{curCat=b.dataset.c;renderCats();render();}));
 }
-function render(){
+function curList(){
   const q=curQ.trim().toLowerCase();
-  const list=PROBLEMS.filter(p=>{
-    if(curCat!=='全部'&&p.cat!==curCat)return false;
-    if(!q)return true;
-    return (p.zh+p.en+p.by+p.sum+p.cat+(p.year||'')+p.why).toLowerCase().includes(q);
-  }).sort((a,b)=>(a.year||9999)-(b.year||9999));
-  if(!list.length){$('grid').innerHTML='<div class="empty">没有匹配的问题，换个关键词试试。</div>';return}
-  $('grid').innerHTML=list.map(p=>{
+  let list=PROBLEMS.map(loc);
+  if(curCat!=='全部')list=list.filter(p=>p.cat===curCat);
+  if(curStatus)list=list.filter(p=>p.status===curStatus);
+  if(curSrc)list=list.filter(p=>(p.src||'')===curSrc);
+  if(q)list=list.filter(p=>(p.zh+p.en+(p.by||'')+(p.sum||'')+p.cat+(p.year||'')+(p.why||'')+(p.idea||'')+(p.src||'')).toLowerCase().includes(q));
+  const LV=p=>LEVELS[p.id]||50;
+  const SORTER={
+    default:()=>0,
+    year:(a,b)=>(a.year||9999)-(b.year||9999),
+    hard:(a,b)=>LV(b)-LV(a),
+    easy:(a,b)=>LV(a)-LV(b),
+    recent:(a,b)=>String((b.recent&&b.recent[0])||'').slice(0,10).localeCompare(String((a.recent&&a.recent[0])||'').slice(0,10)),
+    prize:(a,b)=>((b.prize?1:0)-(a.prize?1:0))||LV(b)-LV(a),
+    alpha:(a,b)=>a.en.localeCompare(b.en)
+  };
+  return list.sort(SORTER[curSort]||SORTER.default);
+}
+function render(){
+  const list=curList();
+  const cnt=$('resCount');
+  if(cnt)cnt.textContent=list.length+' / '+PROBLEMS.length;
+  if(!list.length){$('grid').innerHTML='<div class="empty">'+TR('没有匹配的问题，换个关键词试试。')+'</div>';return}
+  $('grid').innerHTML=list.map(p0=>{
+    const p=loc(p0);
     const dots=Array.from({length:5},(_,i)=>`<i class="${i<p.lv?'f':''}"></i>`).join('');
-    const nc=codeOfProblem(p).length;
-    const np=(p.papers||[]).filter(x=>x[2]&&x[2]!=='—').length;
-    return `<article class="card reveal" data-id="${p.id}">
-      <div class="card-top"><span class="tag">${p.cat}</span><span class="st ${ST_CLS[p.status]}">${ST_LABEL[p.status]}</span></div>
-      <h3>${esc(p.zh)}</h3>
-      <div class="en">${esc(p.en)}</div>
+    const nc=codeOfProblem(p0).length;
+    const np=(p0.papers||[]).filter(x=>x[2]&&x[2]!=='—').length;
+    const lv=LEVELS[p0.id]||50;
+    return `<article class="card reveal" data-id="${p0.id}" id="p-${p0.id}">
+      <div class="card-top"><span class="tag">${esc(catName(p.cat))}</span><span class="st ${ST_CLS[p.status]}">${esc(stName(p.status))}</span></div>
+      <h3>${esc(LANG==='en'?p.en:p.zh)}</h3>
+      <div class="en">${esc(LANG==='en'?p.zh:p.en)}</div>
       <p>${esc(p.sum)}</p>
-      <div class="meta"><span>${p.year?p.year+' 年':'古代'}${p.by?' · '+esc(p.by):''}</span><span class="dots" title="难度 ${p.lv}/5">${dots}</span></div>
-      ${nc||np?`<div class="code-badge">⌘ ${nc} 个代码仓库${np?' · '+np+' 篇文献':''}</div>`:''}
+      <div class="meta"><span>${p0.year?p0.year+(LANG==='en'?' ':' 年'):(LANG==='en'?'Ancient':'古代')}${p.by?' · '+esc(p.by):''}</span><span class="dots" title="${TR('难度')} ${p0.lv}/5">${dots}</span></div>
+      <div class="meta"><span class="lvbadge">${TR('等级')} <b>${lv}</b>/100</span>${p0.src?`<span class="lvbadge">${esc(srcName(p0.src))}</span>`:''}</div>
+      ${nc||np?`<div class="code-badge">⌘ ${nc}${TR('个相关代码库')}${np?' · '+np+TR('篇文献'):''}</div>`:''}
     </article>`;
   }).join('');
   $('grid').querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openModal(c.dataset.id)));
@@ -928,12 +1203,15 @@ const mask=$('mask'), modal=$('modal');
 function scholar(a,t){return 'https://scholar.google.com/scholar?q='+encodeURIComponent(a+' '+t)}
 /* 论文与代码：优先用问题自带的 papers / code，其次用全局表 */
 function papersOf(p){
-  const list=(p.papers||[]).map(x=>({t:x[0],d:x[1],u:x[2]}));
-  return list.filter(x=>x.u&&x.u!=='—');
+  return (p.papers||[]).map(x=>{
+    const raw=(typeof x[2]==='string')?x[2]:'';
+    const isUrl=/^https?:\/\//i.test(raw);
+    return {t:enFix(x[0]),d:enFix(x[1]),u:isUrl?raw:'',cite:(!isUrl&&raw&&raw!=='—')?enFix(raw):''};
+  });
 }
 function codeOfProblem(p){
-  const own=(p.code||[]).map(x=>({t:x[0],u:x[1],d:x[2]}));
-  const glob=CODE_REPOS.filter(r=>r.pid===p.id).map(r=>({t:r.t,u:r.u,d:r.d}));
+  const own=(p.code||[]).map(x=>({t:enFix(x[0]),u:x[1],d:enFix(x[2])}));
+  const glob=CODE_REPOS.filter(r=>r.pid===p.id).map(r=>({t:enFix(r.t),u:r.u,d:enFix(r.d)}));
   const seen=new Set();const out=[];
   own.concat(glob).concat((SUBMITTED||[]).filter(r=>!r.pid||r.pid===p.id||r.pid===p.zh)).forEach(r=>{
     if(!r.u||seen.has(r.u))return;seen.add(r.u);out.push(r);
@@ -943,14 +1221,17 @@ function codeOfProblem(p){
 function codeBlock2(p){
   const list=codeOfProblem(p);
   if(!list.length)return '';
-  return `<h5>代码仓库</h5><ul class="code-list">${list.map(r=>
+  return `<h5>${TR('代码仓库')}</h5><ul class="code-list">${list.map(r=>
     `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?'<span>'+esc(r.d)+'</span>':''}</li>`).join('')}</ul>`;
 }
 function paperBlock(p){
   const list=papersOf(p);
   if(!list.length)return '';
-  return `<h5>论文与文献地址</h5><ul class="code-list">${list.map(r=>
-    `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><span>${esc(r.d)}</span></li>`).join('')}</ul>`;
+  return `<h5>${TR('论文与文献地址')}</h5><ul class="code-list">${list.map(r=>
+    `<li>${r.u
+      ?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`
+      :`<b>${esc(r.t)}</b> <a class="sch" href="${scholar(r.t,r.d||'')}" target="_blank" rel="noopener">${TR('检索')}</a>`}
+     ${r.d?`<span>${esc(r.d)}</span>`:''}${r.cite?`<span class="cite">${esc(r.cite)}</span>`:''}</li>`).join('')}</ul>`;
 }
 /* 代码索引总览：按问题分组，用问题自带的 code 字段 */
 function renderCodeIndex(){
@@ -959,12 +1240,12 @@ function renderCodeIndex(){
   const groups={};
   PROBLEMS.forEach(p=>{
     const own=codeOfProblem(p);
-    if(own.length)groups[p.zh]={p:p,items:own};
+    if(own.length)groups[LANG==='en'?p.en:p.zh]={p:p,items:own};
   });
-  const gen=CODE_REPOS.filter(r=>r.pid==='all').map(r=>({t:r.t,u:r.u,d:r.d}));
-  if(gen.length)groups['通用工具链']={p:null,items:gen};
+  const gen=CODE_REPOS.filter(r=>r.pid==='all').map(r=>({t:enFix(r.t),u:r.u,d:enFix(r.d)}));
+  if(gen.length)groups[LANG==='en'?'General toolchain':'通用工具链']={p:null,items:gen};
   const keys=Object.keys(groups);
-  if(!keys.length){box.innerHTML='<div class="q-empty">暂无代码索引。</div>';return}
+  if(!keys.length){box.innerHTML='<div class="q-empty">'+esc(TR('暂无代码索引。'))+'</div>';return}
   box.innerHTML=keys.map(k=>`<div class="ci reveal">
     <span class="prob">${esc(k)}</span>
     ${groups[k].items.map(r=>`<div><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?`<p>${esc(r.d)}</p>`:''}<span class="url">${esc(r.u)}</span></div>`).join('')}
@@ -974,42 +1255,50 @@ function renderCodeIndex(){
 function openModal(id){
   const p=PROBLEMS.find(x=>x.id===id);
   if(p){
-    const refs=(p.refs||[]).map(r=>`<li class="ref">${esc(r[0])}，<i>${esc(r[1])}</i>${r[2]?'，'+esc(r[2]):''} · <a href="${scholar(r[0],r[1])}" target="_blank" rel="noopener">检索</a></li>`).join('');
+    const lp=loc(p);
+    const refs=(lp.refs||[]).map(r=>`<li class="ref">${esc(r[0])}, <i>${esc(r[1])}</i>${r[2]?', '+esc(r[2]):''} · <a href="${scholar(r[0],r[1])}" target="_blank" rel="noopener">${TR('检索')}</a></li>`).join('');
     modal.innerHTML=`<button class="x" aria-label="关闭">✕</button>
-      <h3>${esc(p.zh)}</h3><div class="en">${esc(p.en)}</div>
+      <h3>${esc(LANG==='en'?lp.en:lp.zh)}</h3><div class="en">${esc(LANG==='en'?TR('原名：')+lp.zh:lp.en)}</div>
       <div class="kv">
-        <span>提出：<b>${p.year?p.year+' 年':'古代'}</b></span>
-        ${p.by?`<span>提出者：<b>${esc(p.by)}</b></span>`:''}
-        <span>领域：<b>${p.cat}</b></span>
-        <span>难度：<b>${p.lv} / 5</b></span>
-        ${p.prize?`<span>悬赏：<b>${p.prize}</b></span>`:''}
-        <span>状态：<b>${ST_LABEL[p.status]}</b></span>
+        <span>${TR('提出：')} <b>${p.year?p.year+(LANG==='en'?' ':' 年'):(LANG==='en'?'Ancient':'古代')}</b></span>
+        ${p.by?`<span>${TR('提出者：')} <b>${esc(lp.by||p.by)}</b></span>`:''}
+        <span>${TR('领域：')} <b>${esc(catName(p.cat))}</b></span>
+        ${p.src?`<span>${TR('来源：')} <b>${esc(srcName(p.src))}</b></span>`:''}
+        <span>${TR('难度：')} <b>${p.lv} / 5</b></span>
+        <span>${TR('等级：')} <b>${LEVELS[p.id]||50} / 100</b></span>
+        ${p.prize?`<span>${TR('悬赏：')} <b>${esc(LANG==='en'?prizeTxt(p.prize):p.prize)}</b></span>`:''}
+        <span>${TR('状态：')} <b>${esc(stName(p.status))}</b></span>
       </div>
-      ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
-      <h5>问题</h5><p>${esc(p.sum)}</p>
-      <h5>为什么重要</h5><p>${esc(p.why)}</p>
-      ${p.idea?`<h5>简要思想</h5><p>${esc(p.idea)}</p>`:''}
-      <h5>历史进展</h5><ul>${p.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      ${p.recent&&p.recent.length?`<h5>2026 年最新进展</h5><ul>${p.recent.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-      ${p.formal?`<h5>形式化验证细节</h5><p>${esc(p.formal)}</p>`:''}
-      ${codeBlock2(p)}
-      ${paperBlock(p)}
-      ${refs?`<h5>参考文献</h5><ul>${refs}</ul>`:''}
-      <h5>补充或纠错</h5><p>如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>完成身份认证后提交审核，或直接到 <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>。</p>`;
+      ${lp.note?`<div class="note">${esc(lp.note)}</div>`:''}
+      ${lp.trap?`<h5>${TR('常见误述与陷阱')}</h5><div class="note warn">${esc(lp.trap)}</div>`:''}
+      <h5>${TR('问题')}</h5><p>${esc(lp.sum)}</p>
+      <h5>${TR('为什么重要')}</h5><p>${esc(lp.why)}</p>
+      ${lp.idea?`<h5>${TR('简要思想')}</h5><p>${esc(lp.idea)}</p>`:''}
+      ${lp.steps&&lp.steps.length?`<h5>${TR('拆解步骤')}</h5><ul class="code-list steps">${lp.steps.map(x=>`<li><b>${x[2]==='done'?'✓':x[2]==='partial'?'◐':'○'} ${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''}
+      <h5>${TR('历史进展')}</h5><ul>${lp.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      ${lp.recent&&lp.recent.length?`<h5>${TR('2026 年最新进展')}</h5><ul>${lp.recent.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${lp.formal?`<h5>${TR('形式化验证细节')}</h5><p>${esc(lp.formal)}</p>`:''}
+      ${codeBlock2(lp)}
+      ${paperBlock(lp)}
+      ${refs?`<h5>${TR('参考文献')}</h5><ul>${refs}</ul>`:''}
+      <h5>${TR('补充或纠错')}</h5><p>${LANG==='en'?'If you have new progress, a paper or formalised code for this problem, you can submit it for review on the <a href="#submit" id="mgo">submission page</a> after verifying your GitHub identity, or open an issue directly at':'如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>完成身份认证后提交审核，或直接到'} <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>${LANG==='en'?'.': '。'}</p>`;
     const g=modal.querySelector('#mgo');
-    if(g)g.addEventListener('click',()=>{const s=$('f-prob');if(s)s.value=p.zh;closeModal()});
+    if(g)g.addEventListener('click',()=>{const s=$('f-prob');if(s)s.value=lp.zh;closeModal()});
   } else {
-    const m=MILLENNIUM.find(x=>x.id===id);
-    if(!m)return;
+    const m0=MILLENNIUM.find(x=>x.id===id);
+    if(!m0)return;
+    const m=locMill(m0);
     /* 千禧年题目在 PROBLEMS 中也有详细条目，挂上简要思想与形式化细节 */
     const p=PROBLEMS.find(x=>x.id===id);
-    const extra=(p&&(p.idea||p.formal||p.papers||p.code))?
-      `${p.idea?`<h5>简要思想</h5><p>${esc(p.idea)}</p>`:''}
-       ${p.formal?`<h5>形式化验证细节</h5><p>${esc(p.formal)}</p>`:''}
-       ${codeBlock2(p)}${paperBlock(p)}`:'';
+    const q=p?loc(p):null;
+    const extra=(q&&(q.idea||q.formal||q.papers||q.code))?
+      `${q.trap?`<h5>${TR('常见误述与陷阱')}</h5><div class="note warn">${esc(q.trap)}</div>`:''}
+       ${q.idea?`<h5>${TR('简要思想')}</h5><p>${esc(q.idea)}</p>`:''}
+       ${q.formal?`<h5>${TR('形式化验证细节')}</h5><p>${esc(q.formal)}</p>`:''}
+       ${codeBlock2(q)}${paperBlock(q)}`:'';
     modal.innerHTML=`<button class="x" aria-label="关闭">✕</button><h3>${esc(m.t)}</h3>
-      <div class="kv"><span>千禧年大奖难题 <b>#${m.n}</b></span><span>状态：<b>${m.sl}</b></span></div>
-      <h5>2026 年状态</h5><p>${esc(m.d)}</p>${extra}`;
+      <div class="kv"><span>${TR('千禧年大奖难题')} <b>#${m.n}</b></span><span>${TR('状态：')} <b>${m.sl}</b></span></div>
+      <h5>${LANG==='en'?'Status in 2026':'2026 年状态'}</h5><p>${esc(m.d)}</p>${extra}`;
   }
   mask.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;
   modal.querySelector('.x').addEventListener('click',closeModal);
@@ -1018,12 +1307,36 @@ function closeModal(){mask.classList.remove('open');document.body.style.overflow
 mask.addEventListener('click',e=>{if(e.target===mask)closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-$('nowlist').insertAdjacentHTML('beforeend',EVENTS.map(e=>`<div class="ev reveal${e.hot?' hot':''}"><div class="d">${e.d}</div><h4>${esc(e.t)}</h4><p>${esc(e.p)}</p><div class="src">来源：${esc(e.s)}</div></div>`).join(''));
-$('board').innerHTML=MILLENNIUM.map(m=>`<div class="mb reveal" data-id="${m.id}"><div class="n">${m.n}</div><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p><span class="st ${m.st}">${m.sl}</span></div>`).join('');
-$('board').querySelectorAll('.mb').forEach(m=>m.addEventListener('click',()=>openModal(m.dataset.id)));
-$('fields-list').innerHTML=OTHER.map(f=>`<div class="field reveal"><h4>${esc(f.t)}</h4><div class="sub">${esc(f.s)}</div><ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-$('res-list').innerHTML=RES.map(r=>`<a href="${r.u}" target="_blank" rel="noopener" class="reveal"><b>${esc(r.t)}</b><span class="num">${esc(r.n)}</span><span>${esc(r.d)}</span></a>`).join('');
-$('f-prob').innerHTML='<option value="（未指定）">（未指定）</option>'+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}</option>`).join('');
+function renderNow(){
+  const evs=(LANG==='en'&&ENX.events&&ENX.events.length)?ENX.events:EVENTS;
+  const keep=$('nowfill');
+  $('nowlist').innerHTML='';
+  if(keep)$('nowlist').appendChild(keep);
+  $('nowlist').insertAdjacentHTML('beforeend',evs.map(e=>`<div class="ev reveal${e.hot?' hot':''}"><div class="d">${e.d}</div><h4>${esc(e.t)}</h4><p>${esc(e.p)}</p><div class="src">${TR('来源：')} ${esc(e.s)}</div></div>`).join(''));
+  observe();
+}
+function renderBoard(){
+  $('board').innerHTML=MILLENNIUM.map(m0=>{const m=locMill(m0);return `<div class="mb reveal" data-id="${m.id}"><div class="n">${m.n}</div><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p><span class="st ${m.st}">${esc(m.sl)}</span></div>`}).join('');
+  $('board').querySelectorAll('.mb').forEach(m=>m.addEventListener('click',()=>openModal(m.dataset.id)));
+  observe();
+}
+function renderFields(){
+  const arr=(LANG==='en'&&ENX.other&&ENX.other.length)?ENX.other:OTHER;
+  $('fields-list').innerHTML=arr.map(f=>`<div class="field reveal"><h4>${esc(f.t)}</h4><div class="sub">${esc(f.s)}</div><ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+  observe();
+}
+function renderRes(){
+  const arr=(LANG==='en'&&ENX.res&&ENX.res.length)?ENX.res:RES;
+  $('res-list').innerHTML=arr.map(r=>`<a href="${r.u}" target="_blank" rel="noopener" class="reveal"><b>${esc(r.t)}</b><span class="num">${esc(r.n)}</span><span>${esc(r.d)}</span></a>`).join('');
+  observe();
+}
+function renderFormSelects(){
+  const none=TR('（未指定）');
+  const opt=`<option value="${esc(none)}">${esc(none)}</option>`+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(LANG==='en'?p.en:p.zh)}</option>`).join('');
+  $('f-prob').innerHTML=opt;
+  if($('c-prob'))$('c-prob').innerHTML=opt;
+}
+renderNow();renderBoard();renderFields();renderRes();renderFormSelects();
 
 function build(){
   const type=$('f-type').value, prob=$('f-prob').value, title=$('f-title').value.trim(),
@@ -1115,9 +1428,9 @@ $('f-anon').addEventListener('click',()=>{
 /* ---------- 审核队列 ---------- */
 function statusOf(iss){
   const names=(iss.labels||[]).map(l=>(l.name||'').toLowerCase());
-  if(names.some(n=>/已收录|approved|accepted|通过/.test(n)))return['已收录','ok'];
-  if(names.some(n=>/拒绝|rejected|declined|关闭/.test(n))||iss.state==='closed')return['未采纳','rej'];
-  return['待审核','pending'];
+  if(names.some(n=>/已收录|approved|accepted|通过/.test(n)))return[LANG==='en'?'Accepted':'已收录','ok'];
+  if(names.some(n=>/拒绝|rejected|declined|关闭/.test(n))||iss.state==='closed')return[LANG==='en'?'Rejected':'未采纳','rej'];
+  return[LANG==='en'?'Pending review':'待审核','pending'];
 }
 async function loadQueue(){
   const list=$('q-list'), cnt=$('q-count');
@@ -1126,17 +1439,17 @@ async function loadQueue(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const all=await res.json();
     const subs=all.filter(i=>!i.pull_request&&/^\[投稿/.test(i.title||''));
-    if(!subs.length){list.innerHTML='<div class="q-empty">暂无投稿记录。成为第一个提交者。</div>';cnt.textContent='0 条投稿';return}
+    if(!subs.length){list.innerHTML='<div class="q-empty">'+esc(TR('暂无投稿记录。成为第一个提交者。'))+'</div>';cnt.textContent=LANG==='en'?'0 submissions':TR('0 条投稿');return}
     list.innerHTML=subs.map(i=>{
       const [txt,cls]=statusOf(i);
       const isCode=/^\[投稿-代码\]/.test(i.title||'');
       const title=i.title.replace(/^\[投稿(?:-代码)?\]\s*/,'');
-      return `<a class="qi" href="${esc(i.html_url)}" target="_blank" rel="noopener"><span class="no">#${i.number}</span><span class="ti">${isCode?'<span class="mini-tag">代码</span>':''}${esc(title)}</span><span class="by">@${esc((i.user||{}).login||'')}</span><span class="dt">${esc((i.created_at||'').slice(0,10))}</span><span class="st-badge ${cls}">${txt}</span></a>`;
+      return `<a class="qi" href="${esc(i.html_url)}" target="_blank" rel="noopener"><span class="no">#${i.number}</span><span class="ti">${isCode?'<span class="mini-tag">'+(LANG==='en'?'code':'代码')+'</span>':''}${esc(title)}</span><span class="by">@${esc((i.user||{}).login||'')}</span><span class="dt">${esc((i.created_at||'').slice(0,10))}</span><span class="st-badge ${cls}">${txt}</span></a>`;
     }).join('');
-    cnt.textContent=subs.length+' 条投稿 · 公开可追溯';
+    cnt.textContent=LANG==='en'?`${subs.length} submissions · public and traceable`:TR('条投稿 · 公开可追溯').replace(/^条/,subs.length+' 条');
   }catch(e){
-    list.innerHTML='<div class="q-empty">读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。</div>';
-    cnt.textContent='读取失败';
+    list.innerHTML='<div class="q-empty">'+(LANG==='en'?'Failed to load ('+esc(e.message)+'). This is usually anonymous rate limiting — please refresh shortly.':'读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。')+'</div>';
+    cnt.textContent=LANG==='en'?'Failed to load':'读取失败';
   }
 }
 loadQueue();
@@ -1153,7 +1466,7 @@ function b64(s){
 function slug(s){
   return (s||'').trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)||'code';
 }
-$('c-prob').innerHTML='<option value="（未指定）">（未指定）</option>'+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}</option>`).join('');
+$('c-prob').innerHTML=`<option value="${esc(TR('（未指定）'))}">${esc(TR('（未指定）'))}</option>`+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(LANG==='en'?p.en:p.zh)}</option>`).join('');
 renderCodeIndex();
 
 /* 读取仓库中已有的 submissions 目录 */
@@ -1180,8 +1493,8 @@ async function loadCodeIndex(){
       :'<div class="q-empty">还没有人提交代码。你可以成为第一个。</div>';
     cnt.textContent=arr.length+' 个文件已提交到仓库 '+SUBMIT_DIR+'/';
   }catch(e){
-    list.innerHTML='<div class="q-empty">读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。</div>';
-    cnt.textContent='读取失败';
+    list.innerHTML='<div class="q-empty">'+(LANG==='en'?'Failed to load ('+esc(e.message)+'). This is usually anonymous rate limiting — please refresh shortly.':'读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。')+'</div>';
+    cnt.textContent=LANG==='en'?'Failed to load':'读取失败';
   }
 }
 
@@ -1310,6 +1623,270 @@ rng.addEventListener('input',e=>{T=+e.target.value;if(playing){playing=false;can
 addEventListener('resize',draw);
 
 renderCats();render();observe();draw();
+
+/* ================= new modules ================= */
+const TIERS=[
+ {n:1,t:'作者宣布',en:'Author announcement',d:'有人说他证明了。这是一句声明，没有更多。',de:'A person states a result. That is all — a statement, nothing more.'},
+ {n:2,t:'机器核验',en:'Machine verification',d:'内核接受了一份形式化证明。但这只说明形式化陈述成立，不说明它忠实表达了论文里的数学命题。',de:'A kernel accepts a formalised proof. It shows the formalised statement holds — not that it faithfully expresses the mathematics of the paper.'},
+ {n:3,t:'人类理解',en:'Human understanding',d:'有数学家能从头读懂并复现论证。这一步至今没有自动判据。',de:'A mathematician can read the argument from the start and reproduce it. There is no automatic criterion for this step.'},
+ {n:4,t:'克雷认定',en:'Official recognition',d:'发表于合格出版物、发表后至少两年、获全球数学共同体普遍接受。截至 2026 年 12 月只有一道题达标。',de:'Published in a qualifying venue, at least two years later, and generally accepted by the global mathematical community. As of December 2026 exactly one problem qualifies.'}
+];
+const KBDS=[['/','聚焦搜索','Focus search'],['l','中 / EN 切换','Toggle language'],['t','明暗主题','Toggle theme'],['Esc','关闭弹窗','Close dialog'],['?','快捷键说明','Shortcut help']];
+const AGENT_PROMPT='Read '+SITE_BASE+'agent.txt and follow it.';
+
+function prizeTxt(v){if(!v)return '';return LANG==='en'?'$1,000,000':v}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(TR('已复制')),()=>toast(TR('复制失败，请手动选择')))}
+  else toast(TR('浏览器不支持自动复制'));
+}
+function dlFile(text,name,mime){
+  const b=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function makeBrief(p){
+  const lp=loc(p);
+  const papers=papersOf(p),code=codeOfProblem(p),steps=lp.steps||[];
+  const bar='='.repeat(72),L=[];
+  L.push(bar);L.push('BRIEF: '+lp.zh+'  /  '+lp.en);L.push(bar);
+  L.push('id:            '+p.id);
+  L.push('field:         '+(LANG==='en'?catName(lp.cat):lp.cat+'  /  '+catName(lp.cat)));
+  if(lp.src)L.push('source:        '+(LANG==='en'?srcName(lp.src):lp.src+'  /  '+srcName(lp.src)));
+  L.push('status:        '+(LANG==='en'?(ENX.st[p.status]||p.status):(ST_LABEL[p.status]||p.status)+'  /  '+(ENX.st[p.status]||p.status)));
+  L.push('difficulty:    level '+(LEVELS[p.id]||50)+'/100  (heuristic, see api/levels.json)');
+  if(p.prize)L.push('prize:         '+prizeTxt(p.prize));
+  L.push('proposed:      '+(p.year||'ancient')+(lp.by?' by '+lp.by:''));
+  L.push('brief url:     '+SITE_BASE+'problems/'+p.id+'.txt');
+  L.push('json url:      '+SITE_BASE+'api/problems/'+p.id+'.json');
+  L.push('');
+  const ENP=(ENX.probs&&ENX.probs[p.id])||{};
+  const bi=(k)=>{
+    const z=p[k]||'',e=ENP[k]||lp[k]||'';
+    if(!z&&!e)return [];
+    if(z&&e&&z!==e)return ['[ZH] '+z,'','[EN] '+e,''];
+    return [(e||z),''];
+  };
+  L.push('-- 1. STATEMENT --------------------------------------------');L.push.apply(L,bi('sum'));L.push('');
+  L.push('-- 2. WHY IT MATTERS ---------------------------------------');L.push.apply(L,bi('why'));L.push('');
+  L.push('-- 3. KEY IDEA ---------------------------------------------');L.push.apply(L,bi('idea'));L.push('');
+  L.push('-- 4. FORMAL VERIFICATION STATUS --------------------------');L.push.apply(L,bi('formal'));L.push('');
+  if(lp.trap){L.push('-- 5. COMMON MISSTATEMENTS AND PITFALLS -----------------');L.push.apply(L,bi('trap'));L.push('');}
+  if(steps.length){
+    L.push('-- 6. REDUCTION STEPS -------------------------------------');
+    steps.forEach((x,i)=>{L.push('  ['+(x[2]==='done'?'x':x[2]==='partial'?'~':' ')+'] '+(i+1)+'. '+x[0]);L.push('      '+x[1]);});
+    L.push('');
+  }
+  L.push('-- 7. HISTORICAL PROGRESS ---------------------------------');
+  (p.prog||[]).forEach(x=>L.push('  - '+x));
+  if((ENP.prog||[]).length){L.push('');L.push('  (EN)');(ENP.prog||[]).forEach(x=>L.push('  - '+x));}
+  L.push('');
+  L.push('-- 8. LATEST PROGRESS --------------------------------------');
+  (p.recent||[]).forEach(x=>L.push('  - '+x));
+  if((ENP.recent||[]).length){L.push('');L.push('  (EN)');(ENP.recent||[]).forEach(x=>L.push('  - '+x));}
+  L.push('');
+  L.push('-- 9. CLASSICAL REFERENCES ----------------------------------');
+  const refs=lp.refs||[];
+  if(refs.length)refs.forEach(r=>L.push('  * '+r[0]+' — '+r[1]+(r[2]?'  ·  '+r[2]:'')));
+  else L.push('  * No classical reference is recorded here; use the tracker links below.');
+  L.push('');
+  L.push('-- 10. CHECK THESE FIRST ------------------------------------');
+  papers.forEach(x=>L.push('  * '+x.t+(x.d?' — '+x.d:'')+'\n    '+(x.u||(x.cite?'(cited in '+x.cite+')':''))));
+  L.push('  * https://www.erdosproblems.com/');
+  L.push('  * https://www.unsolvedmath.com/');
+  L.push('  * https://github.com/'+REPO+'/issues');
+  L.push('');
+  if(code.length){
+    L.push('-- 11. CODE -------------------------------------------------');
+    code.forEach(x=>L.push('  * '+x.t+'\n    '+x.u+(x.d?'\n    '+x.d:'')));
+    L.push('');
+  }
+  L.push('-- 12. HOW TO CONTRIBUTE ------------------------------------');
+  L.push('  1. Check for existing work:');
+  L.push('     gh api --method GET search/issues -f "q=repo:'+REPO+' is:pr \\"'+p.id+'\\""');
+  L.push('  2. Open an issue: https://github.com/'+REPO+'/issues/new');
+  L.push('     Title: [投稿] '+lp.zh+' / '+lp.en);
+  L.push('  3. Or submit code directly:');
+  L.push('     PUT /repos/'+REPO+'/contents/submissions/'+p.id+'-<name>');
+  L.push('  4. A maintainer labels the issue; '+(LANG==='en'?'"Accepted"':'已收录')+' means accepted.');
+  L.push('  Never claim a prize through this site — claim it from the original');
+  L.push('  offerer, under their own rules.');
+  L.push('');
+  return L.join('\n');
+}
+function renderAgent(){
+  const pr=$('agentPrompt'),sel=$('briefPick');
+  if(!pr||!sel)return;
+  pr.textContent=AGENT_PROMPT;
+  const cur=sel.value;
+  sel.innerHTML=PROBLEMS.map(p=>'<option value="'+p.id+'">'+esc(p.zh)+' / '+esc(p.en)+'</option>').join('');
+  if(cur)sel.value=cur;
+  const p=PROBLEMS.find(x=>x.id===sel.value)||PROBLEMS[0];
+  $('briefOut').value=makeBrief(p);
+  $('briefLink').href='https://github.com/'+REPO+'/blob/main/problems/'+p.id+'.txt';
+}
+function renderPrizes(){
+  const box=$('prizeList');if(!box)return;
+  box.innerHTML=MILLENNIUM.map(m0=>{
+    const m=locMill(m0);
+    const p=PROBLEMS.find(x=>x.id===m.id);
+    const amt=prizeTxt((p&&p.prize)||'100 万美元');
+    const solved=(m.st==='solved');
+    return '<div class="prize"><span>'+m.n+' · '+esc(m.t)+' <span class="lvbadge">'+esc(m.sl)+'</span></span><span class="amt" style="'+(solved?'opacity:.45;text-decoration:line-through':'')+'">'+esc(amt)+'</span></div>';
+  }).join('')+
+  '<p class="fine">'+(LANG==='en'
+    ?'Seven problems, one million dollars each. The Poincaré conjecture is solved (Perelman declined the prize); the remaining six million are still unclaimed.'
+    :'七题各一百万美元。庞加莱猜想已解决（Perelman 拒绝领奖），其余六百万美元尚未发放。')+'</p>';
+}
+function renderSrcBars(){
+  const box=$('srcBars');if(!box)return;
+  const g={};
+  PROBLEMS.forEach(p=>{const k=p.src||'—';if(!g[k])g[k]={n:0,adv:0};g[k].n++;if(p.status==='claimed'||p.status==='indep'||p.status==='solved')g[k].adv++;});
+  const keys=Object.keys(g).sort((a,b)=>g[b].n-g[a].n||g[b].adv-g[a].adv);
+  box.innerHTML=keys.map(k=>{
+    const d=g[k],pct=Math.round(d.adv/d.n*100);
+    return '<div class="sb"><div class="top"><b>'+esc(srcName(k))+'</b><span class="lvbadge">'+d.adv+' / '+d.n+' '+esc(TR('已出现证明声明'))+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+}
+function renderTiers(){
+  const box=$('tierList');if(!box)return;
+  box.innerHTML=TIERS.map(x=>'<div class="tier n'+x.n+'"><h4>'+x.n+'. '+esc(LANG==='en'?x.en:x.t)+'</h4><p>'+esc(LANG==='en'?x.de:x.d)+'</p></div>').join('');
+}
+function renderKbds(){
+  const box=$('kbdList');if(!box)return;
+  box.innerHTML=KBDS.map(x=>'<li><kbd>'+x[0]+'</kbd><span>'+esc(LANG==='en'?x[2]:x[1])+'</span></li>').join('');
+}
+function renderLevels(){
+  const box=$('lvList');if(!box)return;
+  const arr=PROBLEMS.map(p=>({id:p.id,en:p.en,zh:p.zh,lv:LEVELS[p.id]||50})).sort((a,b)=>b.lv-a.lv).slice(0,8);
+  box.innerHTML=arr.map(x=>'<div class="lvrow"><span class="nm">'+esc(LANG==='en'?x.en:x.zh)+'</span><span class="bar"><i style="width:'+x.lv+'%"></i></span><span class="vv">'+x.lv+'</span></div>').join('');
+}
+async function loadLive(){
+  const feed=$('liveFeed'),lead=$('leader');
+  if(!feed||!lead)return;
+  try{
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=40&sort=created&direction=desc');
+    if(!r.ok)throw new Error('GitHub '+r.status);
+    const arr=await r.json();
+    const subs=arr.filter(i=>!i.pull_request);
+    if(!subs.length){
+      feed.innerHTML='<div class="q-empty">'+esc(TR('暂无投稿记录。成为第一个提交者。'))+'</div>';
+    }else{
+      feed.innerHTML=subs.slice(0,14).map(i=>{
+        const st=statusOf(i);
+        const title=String(i.title||'').replace(/^\[投稿[^\]]*\]\s*/,'');
+        return '<a class="qi" href="'+esc(i.html_url)+'" target="_blank" rel="noopener"><span class="no">#'+i.number+'</span><span class="ti">'+esc(title)+'</span><span class="by">@'+esc((i.user||{}).login||'')+'</span><span class="st-badge '+st[1]+'">'+st[0]+'</span></a>';
+      }).join('');
+    }
+    const acc={};
+    subs.forEach(i=>{
+      const lbls=(i.labels||[]).map(l=>l.name||'');
+      if(!lbls.some(l=>/已收录|approved|accepted/i.test(l)))return;
+      const k=(i.user||{}).login||'?';
+      if(!acc[k])acc[k]={n:0,last:''};
+      acc[k].n++;
+      if((i.created_at||'')>acc[k].last)acc[k].last=i.created_at;
+    });
+    const rows=Object.keys(acc).sort((a,b)=>acc[b].n-acc[a].n||acc[b].last.localeCompare(acc[a].last));
+    lead.innerHTML=rows.length?rows.map((k,i)=>'<div class="qi"><span class="no">'+(i+1)+'</span><span class="ti">@'+esc(k)+'</span><span class="by">'+acc[k].n+' '+esc(LANG==='en'?'accepted':'已收录')+'</span><span class="dt">'+esc(acc[k].last.slice(0,10))+'</span></div>').join('')
+      :'<div class="q-empty">'+esc(LANG==='en'?'No accepted submission yet.':'还没有已收录的投稿。')+'</div>';
+  }catch(e){
+    feed.innerHTML='<div class="q-empty">'+esc(TR('无法读取'))+'（'+esc(e.message)+'）</div>';
+    lead.innerHTML='<div class="q-empty">'+esc(TR('无法读取'))+'</div>';
+  }
+}
+function initFilters(){
+  const ss=$('fStatus'),fs=$('fSrc');
+  if(ss){
+    ss.innerHTML='<option value="">'+esc(TR('全部'))+'</option>'+Object.keys(ST_LABEL).map(k=>'<option value="'+k+'">'+esc(stName(k))+'</option>').join('');
+    ss.value=curStatus;
+  }
+  if(fs){
+    const srcs=[];PROBLEMS.forEach(p=>{if(p.src&&srcs.indexOf(p.src)<0)srcs.push(p.src);});
+    fs.innerHTML='<option value="">'+esc(TR('全部'))+'</option>'+srcs.map(x=>'<option value="'+esc(x)+'">'+esc(srcName(x))+'</option>').join('');
+    fs.value=curSrc;
+  }
+  const so=$('fSort');if(so)so.value=curSort;
+}
+function exportMarkdown(){
+  const list=curList();
+  const L=[];
+  L.push('# '+(LANG==='en'?'Open Problems in Mathematics':'未解数学问题'));
+  L.push('');
+  L.push((LANG==='en'?'Filtered':'筛选结果')+' '+list.length+' / '+PROBLEMS.length);
+  L.push('');
+  list.forEach(p0=>{
+    const p=loc(p0);
+    L.push('## '+(LANG==='en'?p.en+' / '+p.zh:p.zh+' / '+p.en));
+    L.push('`'+p.id+'` · '+catName(p.cat)+(p.src?' · '+srcName(p.src):'')+' · '+stName(p.status)+' · level '+(LEVELS[p.id]||50)+'/100');
+    L.push('');
+    L.push('**'+(LANG==='en'?'Statement':'问题')+'**: '+p.sum);
+    L.push('');
+    if(p.idea)L.push('**'+(LANG==='en'?'Key idea':'简要思想')+'**: '+p.idea+'\n');
+    if(p.formal)L.push('**'+(LANG==='en'?'Formal verification':'形式化验证细节')+'**: '+p.formal+'\n');
+    if(p.trap)L.push('> **'+(LANG==='en'?'Pitfall':'常见误述')+'**: '+p.trap+'\n');
+    papersOf(p).forEach(x=>{if(x.u)L.push('- ['+x.t+']('+x.u+')'+(x.d?' — '+x.d:''));else if(x.cite)L.push('- '+x.t+(x.d?' — '+x.d:'')+' ('+x.cite+')');});
+    L.push('');
+  });
+  dlFile(L.join('\n'),'open-problems.md','text/markdown;charset=utf-8');
+  toast(TR('已复制'));
+}
+function exportJSON(){
+  const list=curList();
+  const data={generated:new Date().toISOString().slice(0,10),language:LANG,count:list.length,problems:list.map(p0=>{
+    const p=loc(p0);
+    return {
+    id:p.id,zh:p.zh,en:p.en,field:p.cat,field_en:catName(p.cat),source:p.src||null,source_en:p.src?srcName(p.src):null,status:p.status,status_en:stName(p.status),
+    level:LEVELS[p.id]||50,prize:p.prize||null,year:p.year||null,proposed_by:p.by||null,
+    statement:p.sum,key_idea:p.idea||'',formal:p.formal||'',pitfall:p.trap||'',
+    reduction_steps:(p.steps||[]).map(x=>({title:x[0],detail:x[1],state:x[2]})),
+    papers:papersOf(p).map(x=>({title:x.t,note:x.d,url:x.u||null,citation:x.cite||null})),
+    code:codeOfProblem(p0).map(x=>({title:x.t,url:x.u,note:x.d||''})),
+    brief:SITE_BASE+'problems/'+p.id+'.txt',
+    json:SITE_BASE+'api/problems/'+p.id+'.json'
+  };})};
+  dlFile(JSON.stringify(data,null,1),'open-problems.json','application/json');
+  toast(TR('已复制'));
+}
+function applyLang(){
+  document.documentElement.lang=LANG==='en'?'en':'zh-CN';
+  document.title=LANG==='en'?'Open Problems in Mathematics · Status Tracking 2026':'未解数学问题 · 2026 进展追踪';
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=TR(el.dataset.t);if(el.textContent!==v)el.textContent=v;});
+  document.querySelectorAll('[data-tn]').forEach(el=>{
+    if(LANG!=='en'){const t=TR(el.dataset.t);if(el.textContent!==t)el.textContent=t;return;}
+    const v=(ENX.nav&&ENX.nav[el.dataset.tn])||TR(el.dataset.t);
+    if(el.textContent!==v)el.textContent=v;
+  });
+  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=TR(el.dataset.tp);});
+  const lb=$('lang');if(lb)lb.textContent=LANG==='en'?'中文':'EN';
+  try{localStorage.setItem('op-lang',LANG)}catch(e){}
+  initFilters();renderCats();render();renderNow();renderBoard();renderFields();renderRes();
+  renderFormSelects();renderCodeIndex();renderAgent();renderPrizes();renderLevels();
+  renderSrcBars();renderTiers();renderKbds();loadLive();loadQueue();
+}
+function toggleLang(){LANG=LANG==='zh'?'en':'zh';applyLang()}
+
+/* ---- wiring ---- */
+try{const l=localStorage.getItem('op-lang');if(l==='en'||l==='zh')LANG=l}catch(e){}
+const _langBtn=$('lang');if(_langBtn)_langBtn.addEventListener('click',toggleLang);
+const _cp=$('copyPrompt');if(_cp)_cp.addEventListener('click',()=>copyText(AGENT_PROMPT));
+const _cb=$('copyBrief');if(_cb)_cb.addEventListener('click',()=>copyText($('briefOut').value));
+const _db=$('dlBrief');if(_db)_db.addEventListener('click',()=>dlFile($('briefOut').value,'brief-'+($('briefPick').value||'problem')+'.txt'));
+const _bp=$('briefPick');if(_bp)_bp.addEventListener('change',renderAgent);
+const _be=$('btnExport');if(_be)_be.addEventListener('click',()=>{exportMarkdown();setTimeout(exportJSON,350);});
+const _fs=$('fStatus');if(_fs)_fs.addEventListener('change',e=>{curStatus=e.target.value;render();});
+const _fsc=$('fSrc');if(_fsc)_fsc.addEventListener('change',e=>{curSrc=e.target.value;render();});
+const _fso=$('fSort');if(_fso)_fso.addEventListener('change',e=>{curSort=e.target.value;render();});
+addEventListener('keydown',e=>{
+  const tag=((e.target&&e.target.tagName)||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();const q=$('q');if(q){q.focus();q.select();}}
+  else if(e.key==='l'||e.key==='L')toggleLang();
+  else if(e.key==='t'||e.key==='T'){const b=$('theme');if(b)b.click();}
+  else if(e.key==='?'){const k=$('kbds');if(k)k.scrollIntoView({behavior:'smooth'});}
+});
+applyLang();
 </script>
 </body>
 </html>

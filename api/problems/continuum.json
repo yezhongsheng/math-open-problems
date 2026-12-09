@@ -1,0 +1,100 @@
+{
+ "id": "continuum",
+ "zh": "连续统假设",
+ "en": "Continuum Hypothesis",
+ "field": "逻辑与基础",
+ "field_en": "Logic & Foundations",
+ "source": "希尔伯特 23 问题",
+ "source_en": "Hilbert's Problems",
+ "status": "indep",
+ "status_en": "Independently proved",
+ "level": 67,
+ "prize": null,
+ "year": 1900,
+ "proposed_by": "David Hilbert (Problem 1)",
+ "proposed_by_zh": "David Hilbert（第 1 问题）",
+ "statement": {
+  "zh": "是否存在一个集合，其基数严格介于「可数无穷」与「实数集的基数」之间？",
+  "en": "Does there exist a set whose cardinality is strictly between \"countably infinite\" and the cardinality of the reals?"
+ },
+ "why_it_matters": {
+  "zh": "它是最早被证明「既不能证明也不能否证」的数学命题之一，直接改变了人们对「数学真理」的认知方式。",
+  "en": "It is one of the earliest propositions proved to be neither provable nor refutable, and it changed how people think about mathematical truth."
+ },
+ "key_idea": {
+  "zh": "连续统假设（CH）断言 2^ℵ₀ = ℵ₁，即实数集的大小恰好处在可数无穷与幂集之间。ZFC 无法判定 CH 是真是假：若 CH 成立则 Gödel 的构造给出模型，若 CH 不成立则 Cohen 的强制法给出模型。连续统函数 2^ℵ₀ 可以取遍 ℵ₁ 到 2^ℵ₀ 之间多种值，取决于集合论公理的选择。这不是一个\"能证明的定理\"，而是一个\"取决于公理系统的选择\"的问题，也是数学中相对独立性的经典范例。",
+  "en": "The continuum hypothesis (CH) asserts 2^ℵ₀ = ℵ₁ — that the reals have exactly the size sitting between countable infinity and the power set. ZFC cannot decide CH: Gödel's construction gives a model if CH holds, Cohen's forcing gives a model if it fails. The continuum function 2^ℵ₀ can take many values between ℵ₁ and 2^ℵ₀ depending on which set-theoretic axioms one adopts. This is not a theorem waiting to be proved; it is a question whose answer depends on the axiom system — the classic example of relative independence in mathematics."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 中没有（也不可能有）CH 的形式化证明，因为 CH 独立于 ZFC。但 Lean 提供了形式化独立结果的标准工具：Mathlib 有集合论基础（ZFC 的 Lean 编码）与 Quotient 配对等构造，且社区有证明「Gödel 相对一致性」与「Cohen 相对一致性」的元理论工作。相关进展包括 2026 年 Con-Leche 形式化验证了与集合论相关的一致性声明（arXiv:2607.13662），这是理解形式化证明可靠性边界的关键一环。目前尚无完整形式化的「CH 与 ¬CH 的 ZFC 一致性」证明。",
+  "en": "There is no formalised proof of CH in Mathlib4, and there cannot be, because CH is independent of ZFC. Lean does provide the standard machinery for formalising independence results: Mathlib has a set-theoretic foundation (a Lean encoding of ZFC) together with Quotient pairings, and the community has meta-theoretic work on Gödel's and Cohen's relative consistency. A relevant 2026 development is Con-Leche's formalised verification of set-theory-related consistency claims (arXiv:2607.13662), a key piece of the reliability boundary for formalised proofs. No complete formalisation of \"ZFC proves neither CH nor ¬CH\" exists yet."
+ },
+ "pitfalls": {
+  "zh": "「独立于 ZFC」不等于「永远不可证」。更强的公理系统可以判定 CH；而且独立性永远是相对于某个基理论的，说的时候必须写清楚。",
+  "en": "\"Independent of ZFC\" does not mean \"unprovable forever\". Stronger axiom systems settle CH; and independence is relative to the base theory, always to be stated explicitly."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "1940 年 Gödel 证明：连续统假设与 ZFC 公理系统相容",
+   "1963 年 Paul Cohen 发明力迫法，证明其否定同样与 ZFC 相容",
+   "结论：在 ZFC 中它不可判定，属于「已证明独立」而非「待解决」"
+  ],
+  "en": [
+   "1940: Gödel proves the continuum hypothesis is consistent with ZFC",
+   "1963: Paul Cohen invents forcing and proves its negation is likewise consistent with ZFC",
+   "Conclusion: it is undecidable in ZFC — \"proved independent\" rather than \"still open\""
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026 年无新的本质变化",
+   "独立性结果已推广到大量集合论命题，并催生内模型理论与大基数研究"
+  ],
+  "en": [
+   "No essential change in 2026",
+   "Independence results have been extended to a large number of set-theoretic statements and have driven inner model theory and large cardinal research"
+  ]
+ },
+ "references": [
+  {
+   "author": "Gödel (1940)",
+   "title": "The Consistency of the Continuum Hypothesis",
+   "venue": "Princeton University Press"
+  },
+  {
+   "author": "Cohen (1963)",
+   "title": "The independence of the continuum hypothesis",
+   "venue": "PNAS 50"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Gödel (1940)",
+   "note": "The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory",
+   "url": "",
+   "citation": "Monatshefte für Math. 32"
+  },
+  {
+   "title": "Cohen (1963)",
+   "note": "The independence of the continuum hypothesis",
+   "url": "",
+   "citation": "PNAS 50"
+  },
+  {
+   "title": "Shoenfield (1978)",
+   "note": "Axiom of choice",
+   "url": "",
+   "citation": "§4A consistency argument"
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Set Theory",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "ZFC foundations and set-theoretic constructions"
+  }
+ ],
+ "brief_text": "problems/continuum.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-continuum"
+}

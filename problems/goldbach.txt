@@ -1,0 +1,121 @@
+==========================================================================
+BRIEF: 哥德巴赫猜想  /  Goldbach's Conjecture
+==========================================================================
+id:            goldbach
+field:         数论  /  Number Theory
+source:        经典教科书  /  Classical
+status:        未解决  /  Unsolved
+difficulty:    level 25/100  (heuristic, see api/levels.json)
+proposed:      1742 by Christian Goldbach
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/goldbach.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/goldbach.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 每一个大于 2 的偶数，都能写成两个素数之和；每一个大于 5 的奇数，都能写成三个素数之和。
+
+[EN] Is every even number greater than 2 a sum of two primes, and every odd number greater than 5 a sum of three primes?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它直指素数的加法结构，是筛法理论最重要的试金石。看似小学题目，实则耗尽了两百七十年的筛法工具箱。
+
+[EN] It probes the additive structure of the primes and is the classic proving ground for sieve theory. It looks like an elementary-school problem; it has instead exhausted two hundred and seventy years of sieve machinery.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 强哥德巴赫猜想问：每个大于 2 的偶数能否写成两个素数之和。筛法理论给出的标准思路是：用容斥原理数出所有不被表示为两素数之和的偶数个数，若能证明这个计数小于 1，就完成了证明。难点在于"奇素数"的分布无法直接控制，需要把区间内的素数按模小素数的剩余类分层计数，误差项随层数指数增长。Helfgott 的三元（弱）版本之所以能证明，正是因为三素数之和允许把主弧与劣弧分开处理，收入能压住开销。
+
+[EN] The strong Goldbach conjecture asks whether every even number above 2 is a sum of two primes. The standard sieve strategy counts, by inclusion–exclusion, the even numbers that fail to be represented; if that count can be pushed below 1, the conjecture is proved. The obstacle is that the distribution of odd primes cannot be controlled directly — one has to count primes in residue classes modulo small primes, and the error term grows exponentially with the number of layers. Helfgott could prove the three-prime (weak) version precisely because a sum of three primes lets the major arc be separated from the minor arcs, so the income can be made to cover the cost.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 弱哥德巴赫（三素数之和，Helfgott 2013）已有完整 Lean 4 形式化：独立开发者 Charlie Reams 与 Claude Code 合作，产出约 19.4 万行 Lean 代码，全库零 sorry。形式化过程中还发现 2013 年原版证明中存在 11 处问题并一并修补。另有 subfish-zhou 的 conditional-goldbach-lean 项目，把 Li–Liu 论文在 GRH 与谱条件 S/R 下的条件性结论形式化：主库 275 个 Lean 文件、30 739 行，覆盖 38 个命名结论共 102 条审阅声明，传递公理检查覆盖 1400 个公共定理，直接枚举证书用 decide + kernel 证明 30030 有 905 个无序素数对表示。强哥德巴赫（1+1）本身尚无形式化证明。
+
+[EN] The weak form (sum of three primes, Helfgott 2013) has a complete Lean 4 formalisation: independent developer Charlie Reams worked with Claude Code to produce roughly 194 000 lines of Lean with zero sorry anywhere in the codebase. The effort also uncovered and fixed eleven issues in the original 2013 proof. A separate project, subfish-zhou/conditional-goldbach-lean, formalises the conditional conclusions of the Li–Liu paper under GRH and the spectral conditions S/R: 275 Lean files and 30 739 lines covering 38 named results with 102 reviewed statements, with transitive axiom checks covering 1 400 public theorems and a directly enumerated certificate proving that 30 030 has 905 unordered prime-pair representations. The strong form (1+1) has no formalised proof.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 陈景润的「1+2」不是哥德巴赫：它允许末项是半素数，是另一个命题。而「已验证到 4×10^18」是计算，不是对全称命题的证明。
+
+[EN] Chen's "1+2" theorem is not Goldbach. It allows a semiprime summand and is a different statement; and a verified range, however large, is never a proof of the universal statement.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1973 年陈景润证明「1+2」：充分大的偶数 = 一个素数 + 至多两个素数之积
+  - 2013 年 Helfgott 完成弱哥德巴赫（三素数之和）的证明
+  - 已验证到 4×10^18 以内的偶数都满足，但有限验证不构成证明
+
+  (EN)
+  - 1973: Chen Jingrun proves the "1+2" theorem — every sufficiently large even number is a prime plus a product of at most two primes
+  - 2013: Helfgott completes the proof of weak Goldbach (every odd number above 5 is a sum of three primes)
+  - All even numbers up to 4×10^18 have been verified, but finite verification is not a proof
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 强形式（两素数之和）至今未被证明，也未被否定
+  - 2026 年多项 AI 辅助数论成果（有效 Mordell、有效 Roth 等）尚未直接触及该问题
+  - ABC 猜想若被证明，将为哥德巴赫型问题提供新的结构性工具
+
+  (EN)
+  - The strong form (a sum of two primes) has neither been proved nor disproved
+  - 2026 AI-assisted number-theory results (effective Mordell, effective Roth, and others) have not yet touched this problem directly
+  - A proof of the abc conjecture would supply new structural tools for Goldbach-type questions
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Goldbach (1742) — Letter to Euler  ·  Original correspondence
+  * Chen (1973) — On the representation of a larger even integer as the sum of a prime and the product of at most two primes  ·  Sci. Sinica 16
+  * Helfgott (2015) — The ternary Goldbach problem is solved  ·  arXiv
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Helfgott (2013) — The ternary Goldbach problem is solved
+      https://arxiv.org/abs/1501.05021
+    * Li & Liu — On the Goldbach Conjecture (conditional result 1+1.9)
+      https://arxiv.org/abs/2407.09454
+    * Chen Jingrun (1973) — On the representation of a large even integer as the sum of a prime and the product of at most two primes
+      (cited in Sci. Sinica 16)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * calr3/ternary-goldbach
+    https://github.com/calr3/ternary-goldbach
+    194 000 lines of Lean 4 on the cde-moebius branch, zero sorry
+  * conditional-goldbach-lean
+    https://github.com/subfish-zhou/conditional-goldbach-lean
+    275 Lean files / 30 739 lines, including an independent audit page
+  * Mathlib4 · Goldbach
+    https://github.com/leanprover-community/mathlib4
+    Foundational theorems on prime distribution and sieve methods
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"goldbach\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 哥德巴赫猜想 / Goldbach's Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/goldbach-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

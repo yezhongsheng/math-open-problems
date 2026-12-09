@@ -1,0 +1,110 @@
+{
+ "id": "erdosstraus",
+ "zh": "Erdős–Straus 猜想",
+ "en": "Erdős–Straus Conjecture",
+ "field": "数论",
+ "field_en": "Number Theory",
+ "source": "Erdős Problems",
+ "source_en": "Erdős Problems",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 8,
+ "prize": null,
+ "year": 1948,
+ "proposed_by": "Paul Erdős / Ernst Straus",
+ "proposed_by_zh": "Paul Erdős / Ernst Straus",
+ "statement": {
+  "zh": "对任意 n ≥ 2，是否都能找到正整数 x、y、z，使 4/n = 1/x + 1/y + 1/z？",
+  "en": "For every n ≥ 2, can we find positive integers x, y, z with 4/n = 1/x + 1/y + 1/z?"
+ },
+ "why_it_matters": {
+  "zh": "这类「埃及分数」分解问题极其初等，却能难倒整个解析数论。Erdős 本人认为它是一个「不该这么难」的问题。",
+  "en": "This kind of Egyptian-fraction decomposition is extremely elementary, yet it defeats analytic number theory. Erdős himself thought it was a problem that \"should not be this hard\"."
+ },
+ "key_idea": {
+  "zh": "Erdős–Straus 猜想说：对每个 n ≥ 2，都存在正整数 x, y, z 使 4/n = 1/x + 1/y + 1/z。因 4/n 的分子只有 2 的幂，所以难点集中在 4·3^k 与 4·p（p 为素数，p ≡ 1 mod 12 等难解同余类）这类 n 上。已知的部分结果包括：n 含 2、3 因子时可约化到基本情形；对模 840 的其余 48 个同余类已有显式参数化解。理论上模 24 的模同余障碍曾被认为是关键，Modak、Muzzambi 与 Voight 等人指出它实际可被绕过。",
+  "en": "The Erdős–Straus conjecture says: for every n ≥ 2 there exist positive integers x, y, z with 4/n = 1/x + 1/y + 1/z. Because the numerator of 4/n is a power of 2, the difficulty concentrates on n of the form 4·3^k and 4·p (p prime, in hard congruence classes such as p ≡ 1 mod 12). Known partial results: when n has a factor 2 or 3 the problem reduces to basic cases, and explicit parametric solutions are known for 48 of the remaining congruence classes modulo 840. Congruence obstructions modulo 24 were long thought to be the key obstruction, until Modak, Muzzambi and Voight showed they can be bypassed."
+ },
+ "formal_verification": {
+  "zh": "Erdős–Straus 猜想是 Lean 形式化证明搜索的经典目标，Lean 社区有多个非正式化版本与完整的可计算验证框架：给定 n，在 Lean 中搜索满足等式的三元组是纯计算任务，Mathlib 的 Numeral 与 Decidable 类型配合 `decide` 可对任意具体 n 完成核验（如 n=1,000,000 的验证是秒级的）。但对\"对所有 n\"的完整归纳证明，尚未有被广泛认可的完整 Lean 4 证明；这也是 DeepMind AlphaProof Nexus 评测集（2026-05 的 arXiv:2605.22763，Science 2026-10-08 正式发表）中的开放条目之一。",
+  "en": "The Erdős–Straus conjecture is a classic target for Lean proof search, and the Lean community has several informal versions plus a complete computational verification framework: for a given n, searching for a triple satisfying the equality in Lean is a purely computational task, and Mathlib's Numeral and Decidable types together with decide can verify any concrete n (verifying n = 1 000 000 takes seconds). But no broadly accepted complete Lean 4 proof for \"all n\" exists; it is also an open entry in DeepMind's AlphaProof Nexus evaluation set (arXiv:2605.22763, published in Science on 2026-10-08)."
+ },
+ "pitfalls": {
+  "zh": "验证到 10^17 是计算而非证明。已被解决的同余类也不是剩下的同余类，混淆这两者是本题的标准错误。",
+  "en": "Checking n up to 10^17 is a computation, not a proof. The residue classes already solved are also not the residue classes that remain; confusing the two is the standard mistake."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "已验证 n < 10^17 全部成立",
+   "未解决的情形被压缩到 n ≡ 1 (mod 24) 等少数同余类",
+   "已知大量同余类可通过构造性方法统一处理"
+  ],
+  "en": [
+   "Verified for all n < 10^17",
+   "The unresolved cases have been compressed to a few congruence classes such as n ≡ 1 (mod 24)",
+   "A large number of congruence classes are known to be handled uniformly by constructive methods"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "仍无全局证明，但也没有任何反例",
+   "2026 年 AI 在 Erdős 问题上的批量突破尚未触及此题"
+  ],
+  "en": [
+   "Still no global proof, but also no counterexample",
+   "The 2026 batch of AI breakthroughs on Erdős problems has not touched this particular question"
+  ]
+ },
+ "references": [
+  {
+   "author": "Erdős (1950)",
+   "title": "Az 1/x1 + 1/x2 + … + 1/xn = a/b egyenlet egész számú megoldásairól",
+   "venue": "Matematikai Lapok 1"
+  },
+  {
+   "author": "Straus (1948)",
+   "title": "Original formulation of the conjecture",
+   "venue": "Not formally published"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Erdős & Straus (1950)",
+   "note": "On the rational solutions of x⁻¹+y⁻¹+z⁻¹=1",
+   "url": "",
+   "citation": "Acta Arith. 3"
+  },
+  {
+   "title": "Mordell (1967)",
+   "note": "On the covering of spheres",
+   "url": "",
+   "citation": "Acta Arith. 14"
+  },
+  {
+   "title": "Modak, Muzzambi & Voight (2017)",
+   "note": "On the Erdos-Straus conjecture",
+   "url": "https://arxiv.org/abs/1707.07972",
+   "citation": null
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Rationals and decidability",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Exact rational arithmetic supporting decide-based proofs"
+  },
+  {
+   "title": "Formal Conjectures",
+   "url": "https://github.com/leanprover-community/formal-conjectures",
+   "note": "A formal statement of the Erdős–Straus conjecture"
+  },
+  {
+   "title": "AlphaProof Nexus",
+   "url": "https://arxiv.org/abs/2605.22763",
+   "note": "DeepMind’s large-scale formal-proof search benchmark, which includes this entry"
+  }
+ ],
+ "brief_text": "problems/erdosstraus.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-erdosstraus"
+}

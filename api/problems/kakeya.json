@@ -1,0 +1,120 @@
+{
+ "id": "kakeya",
+ "zh": "挂谷猜想",
+ "en": "Kakeya Conjecture",
+ "field": "分析",
+ "field_en": "Analysis",
+ "source": "Green 100 问题",
+ "source_en": "Green's 100",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 54,
+ "prize": null,
+ "year": 1917,
+ "proposed_by": "Soichiro Kakeya",
+ "proposed_by_zh": "挂谷宗一",
+ "statement": {
+  "zh": "在 n 维空间中，包含所有方向的「针」的集合（挂谷集），其豪斯多夫维数与闵可夫斯基维数是否都必须等于 n？",
+  "en": "In n dimensions, must a \"Kakeya set\" — a set containing a unit segment in every direction — have Hausdorff dimension and Minkowski dimension both equal to n?"
+ },
+ "why_it_matters": {
+  "zh": "它源于「武士在狭小空间里旋转长刀」的直观问题，却成为调和分析、偏微分方程与几何测度论交汇处的核心难题。",
+  "en": "It grew out of the picture of a warrior swinging a long sword in a narrow space, yet became the central difficulty where harmonic analysis, PDE and geometric measure theory meet."
+ },
+ "key_idea": {
+  "zh": "挂谷集是包含所有方向的单位线段的集合；挂谷猜想说在 n 维中这样的集合其豪斯多夫维数与闵可夫斯基维数都必须等于 n（三维情形已被证明）。经典思路把针看作\"极细的小管道\"，计算管道的重叠并试图证明重叠不能过多。Wang–Zahl 的突破在于多尺度分解：把管道在不同尺度上拆成\"grains\"（颗粒），再用不聚集（non-clustering）性质证明颗粒不能被过度压扁，然后用精细归纳逐层控制重叠。方法被概括为\"管道的 Kakeya 猜想 ⇔ 黏性情形\"，而黏性情形由 Wang–Zahl 用 Katz–Tao 建议的路线先行解决。",
+  "en": "A Kakeya set contains a unit line segment in every direction; the conjecture says that in n dimensions such a set must have Hausdorff and Minkowski dimension both equal to n (the three-dimensional case has now been proved). The classical strategy treats the needles as extremely thin \"tubes\" and computes how much they overlap, trying to show the overlap cannot be too large. Wang and Zahl's breakthrough is a multi-scale decomposition: the tubes are broken into \"grains\" at different scales, a non-clustering property shows the grains cannot be squashed too flat, and a refined induction then controls the overlap layer by layer. The method is summarised as \"the tube Kakeya conjecture ⟺ the sticky case\", the sticky case having been solved first by Wang and Zahl via a route Katz and Tao suggested."
+ },
+ "formal_verification": {
+  "zh": "挂谷猜想是调和分析中形式化最困难的问题之一，Lean 4 中没有完整的形式化证明。相关基础组件包括 Mathlib4 中的傅里叶分析、多尺度分析框架、球面与管道的测度论基础。Mathlib4 的完备性为未来形式化提供了基础设施，但 Wang–Zahl 127 页证明中的精细归纳与黏性论证远超当前自动形式化的能力范围。DeepMind 的 AlphaProof Nexus 评测集包含 Erdős 与挂谷相关的形式化猜想条目。",
+  "en": "The Kakeya conjecture is among the hardest problems to formalise in harmonic analysis, and there is no complete Lean 4 proof. Foundational components include Mathlib4's Fourier analysis, multi-scale frameworks and the measure theory of spheres and tubes. Mathlib4's completeness provides infrastructure for future formalisation, but the refined induction and sticky arguments in Wang and Zahl's 127-page proof are far beyond what current automatic formalisation can handle. DeepMind's AlphaProof Nexus evaluation set contains formalised conjecture entries relating to Erdős and Kakeya."
+ },
+ "pitfalls": {
+  "zh": "三维情形被证明不等于 n 维一般猜想被证明；而「黏性情形 ⇔ 管道情形」是方法，不是把困难消掉了的定理。",
+  "en": "Proving the three-dimensional case does not settle the general n-dimensional conjecture, and the \"sticky case ⟺ tube case\" reduction is a method, not a theorem that removes the difficulty."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "二维情形早在 1971 年就已证明",
+   "三维情形长期未能解决，是数学界最顶尖的难题之一",
+   "传统做法把重叠的针看作无限细的「小管道」并计算交织体积，复杂到令人绝望"
+  ],
+  "en": [
+   "The two-dimensional case was proved back in 1971",
+   "The three-dimensional case resisted for decades, ranking among the hardest problems in mathematics",
+   "The traditional approach treats overlapping needles as infinitely thin tubes and computes the intertwined volume — computationally brutal"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "王虹与 Joshua Zahl 运用精细的多尺度归纳方法证明三维挂谷猜想，把复杂交织的管道在不同尺度下拆解成「微小颗粒」，并证明任何一点都不可能被过度挤压重叠，从而锁死图形退化的上限",
+   "2026-07-23：王虹因调和分析与几何测度论方向的研究获菲尔兹奖，颁奖词特别提到「将多尺度、解耦方法应用于平面波动方程局部光滑猜想」以及在傅里叶限制问题、Falconer 距离集、平面 Furstenberg 集与三维挂谷问题上的关键进展",
+   "王虹与 Guth、Iosevich、欧雨濛合作在二维 Falconer 距离问题上取得重大突破，与任开元合作完全解决 Furstenberg 集合猜想",
+   "2026-10：OpenAI 手稿中包含「四维挂谷问题」相关成果"
+  ],
+  "en": [
+   "Hong Wang and Joshua Zahl proved the three-dimensional Kakeya conjecture using a refined multi-scale induction, decomposing the intertwined tubes into \"small grains\" at different scales and proving that no single point can be overly compressed, thereby locking down the bound on how degenerate the configuration can be",
+   "2026-07-23: Hong Wang receives the Fields Medal for work in harmonic analysis and geometric measure theory; the citation specifically mentions applying multi-scale and decoupling methods to the local smoothness conjecture for the wave equation in the plane, and key progress on Fourier restriction problems, the Falconer distance set problem, planar Furstenberg sets and the three-dimensional Kakeya problem",
+   "Hong Wang, with Guth, Iosevich and Ou Yumeng, achieved a major breakthrough on the two-dimensional Falconer distance problem, and with Ren Kaiyuan fully solved the Furstenberg set conjecture",
+   "2026-10: OpenAI manuscripts include results related to the four-dimensional Kakeya problem"
+  ]
+ },
+ "references": [
+  {
+   "author": "Kakeya (1917)",
+   "title": "Some problems on maximum and minimum regarding ovals",
+   "venue": "Tohoku Sci. Rep. 6"
+  },
+  {
+   "author": "Davies (1971)",
+   "title": "Some sets with unusual Hausdorff dimension",
+   "venue": "Math. Proc. Cambridge Phil. Soc. 70"
+  },
+  {
+   "author": "Wang & Zahl (2025)",
+   "title": "Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions",
+   "venue": "arXiv"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Wang & Zahl (2025)",
+   "note": "Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions",
+   "url": "https://arxiv.org/abs/2502.17655",
+   "citation": null
+  },
+  {
+   "title": "Guth (2025)",
+   "note": "Introduction to the proof of the Kakeya conjecture",
+   "url": "https://arxiv.org/abs/2505.07695",
+   "citation": null
+  },
+  {
+   "title": "Guth (2025)",
+   "note": "Outline of the Wang-Zahl proof of the Kakeya conjecture in ℝ³",
+   "url": "https://arxiv.org/abs/2508.05475",
+   "citation": null
+  },
+  {
+   "title": "Wang, Zahl & Guth (2026)",
+   "note": "A streamlined proof of the Kakeya set conjecture in ℝ³",
+   "url": "",
+   "citation": "arXiv:2601.14411"
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Fourier Analysis",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Infrastructure for Fourier analysis and multiscale analysis"
+  },
+  {
+   "title": "Formal Conjectures",
+   "url": "https://github.com/leanprover-community/formal-conjectures",
+   "note": "Formal statements related to Kakeya"
+  }
+ ],
+ "brief_text": "problems/kakeya.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-kakeya"
+}

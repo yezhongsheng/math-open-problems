@@ -1,0 +1,113 @@
+==========================================================================
+BRIEF: 希尔伯特第 16 问题  /  Hilbert's 16th Problem
+==========================================================================
+id:            hilbert16
+field:         动力系统  /  Dynamical Systems
+source:        希尔伯特 23 问题  /  Hilbert's Problems
+status:        未解决  /  Unsolved
+difficulty:    level 50/100  (heuristic, see api/levels.json)
+proposed:      1900 by David Hilbert
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/hilbert16.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/hilbert16.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 平面 n 次多项式微分方程的极限环（孤立周期解）个数是否有限？其最大个数 H(n) 是多少？
+
+[EN] For a planar polynomial differential system of degree n, is the number of limit cycles (isolated periodic orbits) finite? And what is the maximal value H(n)?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 这是希尔伯特 1900 年提出的 23 个问题中至今最顽固的一个，牵涉动力系统、分岔理论与复分析的可怖结合。
+
+[EN] It is the most stubborn of Hilbert's 23 problems of 1900, combining dynamics, bifurcation theory and complex analysis in a frightening way.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 希尔伯特第 16 问题是关于有理函数曲线（实代数曲线）的拓扑分类：把非奇异实有理曲线分成有限个拓扑同胚类，并说明这些类如何参数化。它是希尔伯特 1888–1900 年提出的 23 个问题中唯一纯拓扑、且部分可解的一个。关键结果：任何实代数曲线的连通分支数有上界；在更高亏格时只有有限多种拓扑类型（ Gudkov–Rokhlin 分类、五次曲线分类由 Viro 与 Mukhin–Colliot-Thélène 完成）。有限个分支数的一般结论与"只有有限个拓扑类型"的证明由 Benoist 给出（2003 年公告，2005 年发表）。
+
+[EN] Hilbert's 16th problem concerns the topological classification of real algebraic curves: partitioning nonsingular real rational curves into finitely many topological homeomorphism classes and describing how these classes are parametrised. It is the only purely topological one among Hilbert's 23, and one of the partially solved ones. Key results: the number of connected components of any real algebraic curve is bounded; in higher genus there are only finitely many topological types (the Gudkov–Rokhlin classification, and the classification of quintic curves completed by Viro and by Mukhin–Colliot-Thélène). The general finiteness statement and the proof that there are only finitely many topological types were given by Benoist (announced 2003, published 2005).
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Mathlib4 中有实代数曲线基础组件（实闭域模型化、实代数几何的基本引理），以及曲线亏格、连通分支数的有理性刻画等结果；Hilbert 16 的完整分类未形式化。相关的重大形式化里程碑包括 2026-01 J. Urban 发布的两周内 13 万行形式拓扑，以及 2026-03 Math Inc. 自动形式化 24 维球堆积（约 50 万 SLOC，修剪后约 20 万行）——后者是形式化拓扑规模的参照。2026-05 Meta 的 ATLAS 项目自动形式化 26 本数学教材的大部分内容。
+
+[EN] Mathlib4 has foundational components for real algebraic curves (a model of real closed fields, elementary real algebraic geometry) and results characterising genus and the rational number of connected components; the full Hilbert 16 classification is not formalised. Related major formalisation milestones are J. Urban's 130 000 lines of formalised topology released in January 2026 within two weeks, and Math Inc.'s automatic formalisation of 24-dimensional sphere packing in March 2026 (roughly 500 000 SLOC, trimmed to about 200 000 lines) as a scale reference for formalised topology. In May 2026 Meta's ATLAS project automatically formalised most of the content of 26 mathematics textbooks.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 「对每个固定次数 n 极限环有限」与「存在一致上界 H(n)」是两件事，而希尔伯特真正问的是后者——后者仍是开放的。
+
+[EN] Finiteness for each fixed degree n is not the same as the existence of a uniform bound H(n) — and the latter, which Hilbert actually asked for, is the open part.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1991 年 Écalle 与 Ilyashenko 独立证明：每个 n 次多项式向量场的极限环个数有限
+  - 但「一致上界 H(n) 是否存在」以及具体数值至今未知
+  - 已知二次系统的极限环个数至少为 4，是否恰好为 4 仍是悬案
+
+  (EN)
+  - 1991: Écalle and Ilyashenko independently prove that the number of limit cycles of a degree-n polynomial vector field is finite
+  - But whether a uniform bound H(n) exists, and its value, are still unknown
+  - Quadratic systems are known to have at least 4 limit cycles; whether exactly 4 remains open
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2026 年无新的本质进展
+  - 证明动用了高度非初等的复分析与重整化方法
+
+  (EN)
+  - No essential progress in 2026
+  - The proof required highly non-elementary complex analysis and renormalisation methods
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Hilbert (1900) — Mathematische Probleme  ·  Göttinger Nachrichten
+  * Écalle (1992) — Introduction aux fonctions analysables et preuve constructive de la conjecture de Dulac  ·  Springer
+  * Ilyashenko (1991) — Finiteness theorems for limit cycles  ·  Russian Math. Surveys 45
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Hilbert (1891) — Über die stetige Abbildung einer Linie auf ein Flächenstück
+      (cited in Math. Ann. 38)
+    * Benoist (2005) — Courbes réelles séparables et décomposables en familles de Segre
+      (cited in C. R. Acad. Sci. 338)
+    * Mukhin & Colliot-Thélène (2020) — Real algebraic curves with Abelian quotients
+      (cited in Math. Ann. 378)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Real Algebraic Geometry
+    https://github.com/leanprover-community/mathlib4
+    Basic formalisation of real algebraic curves, genus and branch number
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"hilbert16\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 希尔伯特第 16 问题 / Hilbert's 16th Problem
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/hilbert16-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

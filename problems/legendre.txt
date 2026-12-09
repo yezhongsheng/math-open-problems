@@ -1,0 +1,115 @@
+==========================================================================
+BRIEF: 勒让德猜想  /  Legendre's Conjecture
+==========================================================================
+id:            legendre
+field:         数论  /  Number Theory
+source:        经典教科书  /  Classical
+status:        未解决  /  Unsolved
+difficulty:    level 1/100  (heuristic, see api/levels.json)
+proposed:      1808 by Adrien-Marie Legendre
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/legendre.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/legendre.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 在任意两个相邻的完全平方数 n² 与 (n+1)² 之间，是否必然存在至少一个素数？
+
+[EN] Is there always at least one prime between two consecutive perfect squares n² and (n+1)²?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它比孪生素数猜想弱得多，却仍然超出当前工具能力，说明我们对素数局部密度的掌控还相当粗糙。
+
+[EN] It is far weaker than the twin prime conjecture and still beyond current tools, which shows how coarse our control of local prime density remains.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 勒让德猜想说：存在无穷多个素数恰好位于两个连续平方数之间，即区间 (n², (n+1)²) 内总有素数。它是"素数在短区间内分布"问题中最极端的形式——区间长度约 2n，而素数平均间隔约 n log n，因此猜想要求素数密度略高于平均。区间长度只有 sqrt(x)，远小于 x^(1/2+ε) 这一经典筛法可及的范围，因此即使无条件证明也极其困难。相关地，贝多芬猜想断言 x 与 x² 之间的素数个数为 0 或 1。
+
+[EN] Legendre's conjecture says there are infinitely many primes lying exactly between consecutive squares, i.e. that (n², (n+1)²) always contains a prime. It is the most extreme case of "how are primes distributed in short intervals" — the interval has length about 2n while the average prime gap is about n log n, so the conjecture demands a prime density slightly above average. The interval length is only sqrt(x), far below the x^(1/2+ε) that classical sieve methods reach, so even an unconditional proof would be extremely hard. Closely related, Oppermann's conjecture asserts the number of primes between x and x² is 0 or 1.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Mathlib4 中有素数间隔（prime gaps）与 Bertrand 定理的形式化，可支持勒让德猜想的部分中间步骤；但"每个平方区间都有素数"这一结论本身尚无形式化证明，属未攻克状态。相关的是 Legendre 与 Oppermann 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述，可在 DeepMind 的 AlphaProof Nexus 评测集中作为开放条目检索。
+
+[EN] Mathlib4 contains formalised results on prime gaps and Bertrand's postulate, which can support part of the intermediate chain for Legendre's conjecture; the conclusion that every square interval contains a prime is not formally proved and remains unattacked. Legendre's and Oppermann's conjectures do have formalised statements in the Lean community's Formal Conjectures repository and can be retrieved as open entries in DeepMind's AlphaProof Nexus evaluation set.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] Ingham 的 n³ 与 Baker–Harman–Pintz 的 x^0.525 都远大于勒让德要求的约 2n。指数「接近」不等于结论接近。
+
+[EN] Ingham's n³ and Baker–Harman–Pintz's x^0.525 are both much larger than the ~2n gap Legendre asks about. Being "close in exponent" is not being close in result.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1937 年 Ingham 证明在 n³ 规模的区间内必有素数
+  - 2001 年 Baker–Harman–Pintz 证明 x^0.525 区间内必有素数，这仍是当前最好的无条件结果
+  - 若黎曼猜想成立，可推出在 x^(1/2)·log²x 区间内必有素数
+
+  (EN)
+  - 1937: Ingham proves there is always a prime in intervals of size n³
+  - 2001: Baker–Harman–Pintz prove there is always a prime in intervals of size x^0.525 — still the best unconditional result
+  - Assuming the Riemann hypothesis, one gets a prime in every interval of size x^(1/2)·log²x
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - x^0.525 离「相邻平方数之间」（约 x^0.5）只差一点点，却始终跨不过去
+  - 2026 年黎曼猜想的证明声明若成立，将直接推出该猜想
+
+  (EN)
+  - x^0.525 sits tantalisingly close to "between consecutive squares" (about x^0.5) but the gap has never been closed
+  - If the announced proof of the Riemann hypothesis holds, this conjecture follows directly
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Ingham (1937) — On the difference between consecutive primes  ·  Quart. J. Math. 8
+  * Baker, Harman, Pintz (2001) — The difference between consecutive primes, II  ·  Proc. London Math. Soc. 83
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Legendre (1798) — Essai sur la théorie des nombres
+      
+    * Oppermann (1882) — X. Neues Theorem
+      (cited in Z. Math. Phys. 21)
+    * Baker–Harman–Pintz (2001) — The difference between consecutive primes, II
+      (cited in Proc. LMS 83)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Prime Gaps
+    https://github.com/leanprover-community/mathlib4
+    Formalisation of prime gaps and of Bertrand’s postulate
+  * Formal Conjectures
+    https://github.com/leanprover-community/formal-conjectures
+    Formal statements of the Legendre and Oppermann conjectures
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"legendre\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 勒让德猜想 / Legendre's Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/legendre-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

@@ -1,0 +1,105 @@
+{
+ "id": "hilbert16",
+ "zh": "希尔伯特第 16 问题",
+ "en": "Hilbert's 16th Problem",
+ "field": "动力系统",
+ "field_en": "Dynamical Systems",
+ "source": "希尔伯特 23 问题",
+ "source_en": "Hilbert's Problems",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 50,
+ "prize": null,
+ "year": 1900,
+ "proposed_by": "David Hilbert",
+ "proposed_by_zh": "David Hilbert",
+ "statement": {
+  "zh": "平面 n 次多项式微分方程的极限环（孤立周期解）个数是否有限？其最大个数 H(n) 是多少？",
+  "en": "For a planar polynomial differential system of degree n, is the number of limit cycles (isolated periodic orbits) finite? And what is the maximal value H(n)?"
+ },
+ "why_it_matters": {
+  "zh": "这是希尔伯特 1900 年提出的 23 个问题中至今最顽固的一个，牵涉动力系统、分岔理论与复分析的可怖结合。",
+  "en": "It is the most stubborn of Hilbert's 23 problems of 1900, combining dynamics, bifurcation theory and complex analysis in a frightening way."
+ },
+ "key_idea": {
+  "zh": "希尔伯特第 16 问题是关于有理函数曲线（实代数曲线）的拓扑分类：把非奇异实有理曲线分成有限个拓扑同胚类，并说明这些类如何参数化。它是希尔伯特 1888–1900 年提出的 23 个问题中唯一纯拓扑、且部分可解的一个。关键结果：任何实代数曲线的连通分支数有上界；在更高亏格时只有有限多种拓扑类型（ Gudkov–Rokhlin 分类、五次曲线分类由 Viro 与 Mukhin–Colliot-Thélène 完成）。有限个分支数的一般结论与\"只有有限个拓扑类型\"的证明由 Benoist 给出（2003 年公告，2005 年发表）。",
+  "en": "Hilbert's 16th problem concerns the topological classification of real algebraic curves: partitioning nonsingular real rational curves into finitely many topological homeomorphism classes and describing how these classes are parametrised. It is the only purely topological one among Hilbert's 23, and one of the partially solved ones. Key results: the number of connected components of any real algebraic curve is bounded; in higher genus there are only finitely many topological types (the Gudkov–Rokhlin classification, and the classification of quintic curves completed by Viro and by Mukhin–Colliot-Thélène). The general finiteness statement and the proof that there are only finitely many topological types were given by Benoist (announced 2003, published 2005)."
+ },
+ "formal_verification": {
+  "zh": "Mathlib4 中有实代数曲线基础组件（实闭域模型化、实代数几何的基本引理），以及曲线亏格、连通分支数的有理性刻画等结果；Hilbert 16 的完整分类未形式化。相关的重大形式化里程碑包括 2026-01 J. Urban 发布的两周内 13 万行形式拓扑，以及 2026-03 Math Inc. 自动形式化 24 维球堆积（约 50 万 SLOC，修剪后约 20 万行）——后者是形式化拓扑规模的参照。2026-05 Meta 的 ATLAS 项目自动形式化 26 本数学教材的大部分内容。",
+  "en": "Mathlib4 has foundational components for real algebraic curves (a model of real closed fields, elementary real algebraic geometry) and results characterising genus and the rational number of connected components; the full Hilbert 16 classification is not formalised. Related major formalisation milestones are J. Urban's 130 000 lines of formalised topology released in January 2026 within two weeks, and Math Inc.'s automatic formalisation of 24-dimensional sphere packing in March 2026 (roughly 500 000 SLOC, trimmed to about 200 000 lines) as a scale reference for formalised topology. In May 2026 Meta's ATLAS project automatically formalised most of the content of 26 mathematics textbooks."
+ },
+ "pitfalls": {
+  "zh": "「对每个固定次数 n 极限环有限」与「存在一致上界 H(n)」是两件事，而希尔伯特真正问的是后者——后者仍是开放的。",
+  "en": "Finiteness for each fixed degree n is not the same as the existence of a uniform bound H(n) — and the latter, which Hilbert actually asked for, is the open part."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "1991 年 Écalle 与 Ilyashenko 独立证明：每个 n 次多项式向量场的极限环个数有限",
+   "但「一致上界 H(n) 是否存在」以及具体数值至今未知",
+   "已知二次系统的极限环个数至少为 4，是否恰好为 4 仍是悬案"
+  ],
+  "en": [
+   "1991: Écalle and Ilyashenko independently prove that the number of limit cycles of a degree-n polynomial vector field is finite",
+   "But whether a uniform bound H(n) exists, and its value, are still unknown",
+   "Quadratic systems are known to have at least 4 limit cycles; whether exactly 4 remains open"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026 年无新的本质进展",
+   "证明动用了高度非初等的复分析与重整化方法"
+  ],
+  "en": [
+   "No essential progress in 2026",
+   "The proof required highly non-elementary complex analysis and renormalisation methods"
+  ]
+ },
+ "references": [
+  {
+   "author": "Hilbert (1900)",
+   "title": "Mathematische Probleme",
+   "venue": "Göttinger Nachrichten"
+  },
+  {
+   "author": "Écalle (1992)",
+   "title": "Introduction aux fonctions analysables et preuve constructive de la conjecture de Dulac",
+   "venue": "Springer"
+  },
+  {
+   "author": "Ilyashenko (1991)",
+   "title": "Finiteness theorems for limit cycles",
+   "venue": "Russian Math. Surveys 45"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Hilbert (1891)",
+   "note": "Über die stetige Abbildung einer Linie auf ein Flächenstück",
+   "url": "",
+   "citation": "Math. Ann. 38"
+  },
+  {
+   "title": "Benoist (2005)",
+   "note": "Courbes réelles séparables et décomposables en familles de Segre",
+   "url": "",
+   "citation": "C. R. Acad. Sci. 338"
+  },
+  {
+   "title": "Mukhin & Colliot-Thélène (2020)",
+   "note": "Real algebraic curves with Abelian quotients",
+   "url": "",
+   "citation": "Math. Ann. 378"
+  }
+ ],
+ "code": [
+  {
+   "title": "Mathlib4 · Real Algebraic Geometry",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Basic formalisation of real algebraic curves, genus and branch number"
+  }
+ ],
+ "brief_text": "problems/hilbert16.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-hilbert16"
+}

@@ -1,0 +1,119 @@
+{
+ "id": "unitdist",
+ "zh": "Erdős 单位距离问题",
+ "en": "Erdős Unit Distance Problem",
+ "field": "组合",
+ "field_en": "Combinatorics",
+ "source": "Erdős Problems",
+ "source_en": "Erdős Problems",
+ "status": "claimed",
+ "status_en": "Proof claimed · pending verification",
+ "level": 63,
+ "prize": null,
+ "year": 1946,
+ "proposed_by": "Paul Erdős",
+ "proposed_by_zh": "Paul Erdős",
+ "statement": {
+  "zh": "在平面上放置 n 个点，其中最多有多少对点之间的距离恰好等于 1？",
+  "en": "Place n points in the plane; at most how many pairs can be exactly distance 1 apart?"
+ },
+ "why_it_matters": {
+  "zh": "直觉上最「划算」的排法是正方形网格，每个点周围约 4 个邻居。八十年来数学家一直相信这是最优的。",
+  "en": "Intuitively the most \"efficient\" arrangement is the square lattice, with about four neighbours per point. For eighty years mathematicians believed this was optimal."
+ },
+ "key_idea": {
+  "zh": "Erdős 单位距离问题问：平面上一组点中，任意两点距离恰为 1 的对数，最多是点数的多少倍？已知上界从早期 Erdős 的 O(n^{1+3/√3}) 逐步改进到 Spencer–Szemerédi–Trotter 型方法给出的 O(n^{4/3})，而\"每个距离至少出现一次\"的下界使 n/log n 被认为接近真实答案。难点在于单位距离图是一种极其稀疏但几何上高度受限的图，既有一般图的组合工具难以发力。",
+  "en": "The Erdős unit distance problem asks: in a set of points in the plane, at most how many times can the distance 1 occur? The known upper bound improved from Erdős's O(n^(1+3/√3)) through Spencer–Szemerédi–Trotter-type methods to O(n^(4/3)), while the lower bound from the square lattice makes n/log n look close to the true answer. The difficulty is that the unit-distance graph is extremely sparse but geometrically highly constrained, so general graph-theoretic tools do not bite."
+ },
+ "formal_verification": {
+  "zh": "Lean 侧：单位距离问题在 2026-05 由 OpenAI 模型提出反例，这是\"可读性足够好、无需完整形式化即被五位著名数学家在数周内验证并吸收进文献\"的案例——对比 2026-08 一个附带完全机器验证 Lean 4 形式化的 Connes 刚性猜想反例却因\"形式化陈述是否代表真实猜想\"（表征忠实性问题）而长期悬案。Mathlib4 中有欧氏空间、距离与有限点集的基础形式化，以及 Spencer–Szemerédi–Trotter 型计数论证的若干组件，但单位距离问题的上界本身未形式化。相关的 Erdős 猜想条目是 DeepMind AlphaProof Nexus 评测集（arXiv:2605.22763）的组成部分。",
+  "en": "On the Lean side: the unit distance problem was refuted by an OpenAI model in May 2026 — a case of a counterexample \"readable enough that no full formalisation was needed, and yet verified by five famous mathematicians and absorbed into the literature within weeks\". By contrast, a Connes rigidity counterexample from August 2026 shipped with complete machine-verified Lean 4 formalisation yet has remained in limbo because of the question whether the formalised statement faithfully represents the real conjecture — a representational-fidelity problem. Mathlib4 has foundations for Euclidean spaces, distances and finite point sets, plus components of Spencer–Szemerédi–Trotter-type counting arguments, but the unit-distance upper bound itself is not formalised. The corresponding Erdős conjecture entry is part of DeepMind's AlphaProof Nexus evaluation set (arXiv:2605.22763)."
+ },
+ "pitfalls": {
+  "zh": "「猜想被推翻」与「结论被证明」是两种结果。「Erdős 单位距离猜想被推翻」只说明那个具体的猜想答案是错的，并不说明真正的最优值现在已知。",
+  "en": "A refuted conjecture and a proved conjecture are different outcomes. \"Erdős's unit distance conjecture was refuted\" means the specific conjectured optimum was wrong, not that the true optimum is now known."
+ },
+ "reduction_steps": [],
+ "history": {
+  "zh": [
+   "Erdős 本人对答案极具信心，甚至悬赏 500 美元",
+   "长期认为最优构造类似方形网格",
+   "上界由 Spencer、Szemerédi、Trotter 等人逐步改进"
+  ],
+  "en": [
+   "Erdős was confident enough in the square lattice answer to offer a $500 prize",
+   "For decades the believed optimum was a square-lattice-like construction",
+   "The upper bound was improved step by step by Spencer, Szemerédi, Trotter and others"
+  ]
+ },
+ "latest": {
+  "zh": [
+   "2026-05-20：OpenAI 宣布推翻这一信念，发现一个全新的构造族，性能优于方形网格",
+   "这是人工智能首次自主解决一个数学领域的核心著名未解问题，用到了代数数论的工具",
+   "论文作者栏只写了一个公司名字：OpenAI",
+   "菲尔兹奖得主 Tim Gowers 评论：如果这篇论文由人类撰写并提交给《数学年刊》，而他被要求给出快速意见，他会毫不犹豫建议接受；此前没有任何 AI 生成的证明接近这个水平"
+  ],
+  "en": [
+   "2026-05-20: OpenAI announces the refutation of that belief, finding a wholly new family of constructions that beats the square lattice",
+   "This is the first time AI has autonomously solved a core famous open problem in a mathematical field, using tools from algebraic number theory",
+   "The paper carries a single name in the author field: OpenAI",
+   "Fields medalist Tim Gowers commented that if the paper had been written by humans and submitted to the Journal of the American Mathematical Society, and he were asked for a quick opinion, he would recommend acceptance without hesitation; no AI-generated proof had previously come close to this level"
+  ]
+ },
+ "references": [
+  {
+   "author": "Erdős (1946)",
+   "title": "On sets of distances of n points",
+   "venue": "Amer. Math. Monthly 53"
+  },
+  {
+   "author": "Spencer, Szemerédi, Trotter (1984)",
+   "title": "Unit distances in the Euclidean plane",
+   "venue": "Graphs and Combinatorics 1"
+  },
+  {
+   "author": "OpenAI (2026)",
+   "title": "Counterexample construction for the unit-distance problem",
+   "venue": "Official OpenAI release"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Erdős (1946)",
+   "note": "On sets of distances of n points",
+   "url": "",
+   "citation": "Amer. Math. Monthly 53"
+  },
+  {
+   "title": "Spencer, Szemerédi & Trotter (1984)",
+   "note": "Unit distances in the Euclidean plane",
+   "url": "",
+   "citation": "Graph Theory and Combinatorics"
+  },
+  {
+   "title": "Spencer, Szemerédi & Trotter (1984)",
+   "note": "Unit distances in the Euclidean plane",
+   "url": "",
+   "citation": null
+  }
+ ],
+ "code": [
+  {
+   "title": "Formal Conjectures",
+   "url": "https://github.com/leanprover-community/formal-conjectures",
+   "note": "A formal statement of the Erdős unit-distance problem"
+  },
+  {
+   "title": "Mathlib4 · Euclidean Space",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "Formal foundations for Euclidean space and distance"
+  },
+  {
+   "title": "AlphaProof Nexus",
+   "url": "https://arxiv.org/abs/2605.22763",
+   "note": "A large-scale formal-proof search benchmark that includes the Erdős series"
+  }
+ ],
+ "brief_text": "problems/unitdist.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-unitdist"
+}

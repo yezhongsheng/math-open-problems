@@ -1,0 +1,113 @@
+==========================================================================
+BRIEF: 孪生素数猜想  /  Twin Prime Conjecture
+==========================================================================
+id:            twin
+field:         数论  /  Number Theory
+source:        Erdős Problems  /  Erdős Problems
+status:        未解决  /  Unsolved
+difficulty:    level 33/100  (heuristic, see api/levels.json)
+proposed:      1846 by Alphonse de Polignac
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/twin.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/twin.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 是否存在无穷多对相差恰好为 2 的素数，例如 11 与 13、17 与 19？
+
+[EN] Are there infinitely many pairs of primes differing by exactly 2 — 11 and 13, 17 and 19?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 它问的是素数之间的最小间隔会不会反复出现。答案几乎可以肯定是「会」，但证明它需要全新的工具。
+
+[EN] It asks whether the smallest gap between primes recurs without bound. The answer is almost certainly "yes", but proving it needs entirely new tools.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 孪生素数猜想问：是否存在无穷多对相差恰好 2 的素数。 Maynard–Tao 方法的突破在于放弃"直接构造"，改用受限两变量素数分布的 Bombieri–Vinogradov 级别估计：在大量短区间里筛出的候选素数中，限制每个素数最多取两个"坏"因子，再用平均分布控制坏素数的总贡献。当区间长度足够大、同时取用的素数个数足够多时，鸽笼原理保证存在某一对候选素数之差落在允许范围内。张益唐 2013 年首次把界压到 7000 万，Polymath8 协作项目用同样框架推到 246。
+
+[EN] The twin prime conjecture asks whether infinitely many prime pairs differ by exactly 2. The breakthrough of the Maynard–Tao method was to abandon direct construction in favour of Bombieri–Vinogradov-level estimates for the distribution of primes in a restricted two-variable setting: among the candidates surviving a sieve over many short intervals, each prime may take at most two "bad" factors, and average distribution controls the total contribution of the bad primes. Once the intervals are long enough and enough primes are used at once, the pigeonhole principle guarantees a candidate pair whose difference falls in the allowed range. Zhang Yitang first pushed the bound to 70 million in 2013; the Polymath8 collaboration took the same framework to 246.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] Mathlib4 中已有素数间隔（prime gaps）的形式化结果，包括 Baker–Hales 定理与 Ford–Green–Konyagin–Maynard–Tao 的存在性结果，可用于支持 Maynard–Tao 框架的中间步骤；但"间隔恰好为 2"这一最强结论尚无完整的 Lean 4 证明。差距为 246 的 Polymath8b 成果在 Mathlib 与 Lean 社区有对应的形式化讨论与部分实现。
+
+[EN] Mathlib4 already contains formalised results on prime gaps, including the Baker–Hales theorem and the existence results of Ford–Green–Konyagin–Maynard–Tao, which can support intermediate steps of the Maynard–Tao framework. But the strongest conclusion, "the gap is exactly 2", has no complete Lean 4 proof. The Polymath8b gap-246 result has corresponding formalisation discussion and partial implementations in Mathlib and the Lean community.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] Elliott–Halberstam 是假设不是定理。把条件性界（12 或 6）当成无条件结果是本题最常见的错误。
+
+[EN] Elliott–Halberstam is an assumption, not a theorem. Quoting a conditional bound of 6 or 12 as if it were unconditional is the single most common error in this topic.
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 2013 年张益唐证明：存在无穷多对间隔小于 7 000 万的素数，轰动数学界
+  - Polymath8 协作项目在数月内把界压到 246，这是目前无条件的最佳结果
+  - 若假设 Elliott–Halberstam 猜想，界可降到 12；假设广义版可降到 6
+
+  (EN)
+  - 2013: Zhang Yitang proves there are infinitely many prime pairs with gap below 70 million — a sensation in the field
+  - The Polymath8 collaboration pushes the bound down to 246 within months; this remains the best unconditional result
+  - Assuming the Elliott–Halberstam conjecture the bound drops to 12; assuming the generalised version, to 6
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 仍然没有任何办法把界压到 2，也就是猜想本身
+  - 2026 年 AI 辅助的解析数论进展尚未给出新的无条件界
+
+  (EN)
+  - There is still no way to push the bound to 2 — which is the conjecture itself
+  - AI-assisted analytic number theory in 2026 has not yet produced a new unconditional bound
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Zhang (2014) — Bounded gaps between primes  ·  Annals of Mathematics 179
+  * Maynard (2015) — Small gaps between primes  ·  Annals of Mathematics 181
+  * Polymath (2014) — Variants of the Selberg sieve, and bounded intervals containing many primes  ·  arXiv
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Zhang (2014) — Bounded gaps between primes
+      https://arxiv.org/abs/1312.7742
+    * Maynard (2015) — Small gaps between primes
+      https://arxiv.org/abs/1408.5110
+    * Polymath (2014) — Variants of the Selberg sieve, and bounded intervals containing many primes
+      https://arxiv.org/abs/1407.4897
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * Mathlib4 · Prime Gaps
+    https://github.com/leanprover-community/mathlib4
+    Formalisation of Baker–Hales and of the existence of prime gaps
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"twin\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 孪生素数猜想 / Twin Prime Conjecture
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/twin-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/
