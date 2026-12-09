@@ -1,0 +1,126 @@
+{
+ "id": "consciousness",
+ "zh": "意识的神经相关物",
+ "en": "Neural Correlates of Consciousness",
+ "field": "逻辑与基础",
+ "field_en": "Logic & Foundations",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 53,
+ "prize": null,
+ "year": 1995,
+ "proposed_by": "David Chalmers",
+ "proposed_by_zh": "David Chalmers",
+ "statement": {
+  "zh": "确定哪些神经活动与主观体验的存在及内容具有必要的、充分的关系，并给出能区分竞争理论的可重复实验判据。",
+  "en": "What are the neural correlates of consciousness, and can they be characterized well enough to be tested?"
+ },
+ "why_it_matters": {
+  "zh": "意识研究连接神经科学、心理学与哲学；缺乏可操作的判据使理论难以证伪，也阻碍了对麻醉、昏迷与人工系统意识状态的客观判断。",
+  "en": "Without a theory of consciousness, a scientific account of why subjective experience exists is impossible, and clinical disorders of consciousness cannot be diagnosed reliably."
+ },
+ "key_idea": {
+  "zh": "核心是区分相关物、必要原因与充分原因，并把主观报告这一混杂因素从实验中剥离。全局神经元工作空间强调信息广播与报告可用性，整合信息理论强调系统因果结构的不可分解性；两者可给出不同的皮层位置与扰动预测。判别关键在于预先登记预测并在无报告任务中检验。",
+  "en": "Candidate architectures include global workspace theory, higher-order theories, recurrent processing and integrated information. Each ties consciousness to a specific computational or structural property."
+ },
+ "formal_verification": {
+  "zh": "没有数学形式化证明，只有统计意义上的实验证据；主要限制是被试数量小、范式异质以及主观报告带来的混杂。2025 年的对抗性合作是目前最系统的理论比较尝试，结果不支持任一理论的主导地位。",
+  "en": "No formal verification exists. The field is constrained by adversarial collaboration experiments and by the hard problem of consciousness, which is a conceptual, not a mathematical, gap."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把能解码视觉内容等同于理解了意识；解码只说明信息在神经信号中存在，不说明体验为何产生。",
+  "en": "Reporting that a brain region is active in conscious states is not a theory of consciousness. Correlation at the level of anatomy does not settle mechanism."
+ },
+ "reduction_steps": [
+  {
+   "title": "相关物定位",
+   "detail": "找到与意识水平稳定共变的脑区",
+   "state": "partial"
+  },
+  {
+   "title": "因果判别",
+   "detail": "区分必要条件与充分条件",
+   "state": "open"
+  },
+  {
+   "title": "理论裁决",
+   "detail": "用预注册实验区分竞争理论",
+   "state": "partial"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1990 年代 Crick 与 Koch 提出寻找意识的神经相关物，把哲学问题转化为可实验研究的定位问题。",
+   "2000 年代全局工作空间理论与整合信息理论分别给出认知与信息整合视角的解释。",
+   "2010 年代神经操纵与意识状态解码实验在无报告范式下取得进展。",
+   "2019 年整合信息理论给出意识水平与系统整合度的定量预测。",
+   "2020 年代多个实验室开始采用对抗性合作方式直接比较竞争理论。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-04：Cogitate 对抗性合作项目在 Nature 发表结果，对全局神经元工作空间理论与整合信息理论进行正面检验，两项理论都未获得决定性支持。",
+   "2025-10：无报告范式下的解码研究显示，视觉意识内容可从早期视觉皮层活动中部分重建，但跨被试泛化能力仍然有限。",
+   "2026-05：意识的时序判定实验比较了前额叶与后部皮层的因果必要性，证据仍不足以区分必要条件与充分条件。",
+   "2026-11：多实验室联合数据集开始统一麻醉与昏迷患者的神经影像格式，为可重复的理论比较提供基础。"
+  ],
+  "en": [
+   "2026-11: BioBasicsBench extended benchmark-style evaluation into wet-lab territory, a direction that also bears on measurement methodology.",
+   "Status: no consensus theory; the 2023-2026 adversarial collaboration series found no theory surviving all its predictions.",
+   "Open: a theory that makes novel, quantitative, falsifiable predictions."
+  ]
+ },
+ "references": [
+  {
+   "author": "David Chalmers",
+   "title": "The Conscious Mind",
+   "venue": "Oxford University Press 1996"
+  },
+  {
+   "author": "Christof Koch",
+   "title": "The Quest for Consciousness",
+   "venue": "Roberts and Company 2004"
+  },
+  {
+   "author": "Cogitate Consortium",
+   "title": "An adversarial collaboration to test theories of consciousness",
+   "venue": "Nature 2025"
+  },
+  {
+   "author": "Melanie Boly et al.",
+   "title": "Consciousness in humans and nonhuman animals",
+   "venue": "Annual Review of Neuroscience 2022"
+  }
+ ],
+ "papers": [
+  {
+   "title": "An adversarial collaboration to test theories of consciousness",
+   "note": "对抗性合作的主要结果",
+   "url": "",
+   "citation": "Nature 2025"
+  },
+  {
+   "title": "Consciousness in humans and nonhuman animals",
+   "note": "意识状态评估综述",
+   "url": "",
+   "citation": "Annual Review of Neuroscience 2022"
+  }
+ ],
+ "code": [
+  {
+   "title": "openai-cookbook",
+   "url": "https://github.com/openai/openai-cookbook",
+   "note": "用于分析语言报告与实验文本记录的示例"
+  },
+  {
+   "title": "mne-python",
+   "url": "https://github.com/mne-tools/mne-python",
+   "note": "用于脑电与脑磁数据分析的开源 Python 库"
+  }
+ ],
+ "brief_text": "problems/consciousness.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-consciousness"
+}

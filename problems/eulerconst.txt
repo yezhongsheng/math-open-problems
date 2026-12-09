@@ -5,7 +5,7 @@ id:            eulerconst
 field:         分析  /  Analysis
 source:        经典教科书  /  Classical
 status:        未解决  /  Unsolved
-difficulty:    level 38/100  (heuristic, see api/levels.json)
+difficulty:    level 50/100  (heuristic, see api/levels.json)
 proposed:      1735 by Leonhard Euler
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/eulerconst.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/eulerconst.json

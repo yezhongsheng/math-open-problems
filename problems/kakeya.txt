@@ -5,7 +5,7 @@ id:            kakeya
 field:         分析  /  Analysis
 source:        Green 100 问题  /  Green's 100
 status:        部分解决  /  Partially solved
-difficulty:    level 54/100  (heuristic, see api/levels.json)
+difficulty:    level 64/100  (heuristic, see api/levels.json)
 proposed:      1917 by 挂谷宗一
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/kakeya.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/kakeya.json

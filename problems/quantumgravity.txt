@@ -1,0 +1,127 @@
+==========================================================================
+BRIEF: 量子引力统一理论  /  Quantum Gravity and the Unification of General Relativity with Quantum Mechanics
+==========================================================================
+id:            quantumgravity
+field:         数学物理  /  Mathematical Physics
+source:        社区提出  /  Community
+status:        未解决  /  Unsolved
+difficulty:    level 67/100  (heuristic, see api/levels.json)
+prize:         菲尔兹奖级别
+proposed:      1915
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/quantumgravity.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/quantumgravity.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 构造一个同时包含广义相对论与量子力学、在普朗克尺度下自洽且在低能极限还原已知物理的理论，并给出可实验检验的预言。
+
+[EN] Can general relativity and quantum field theory be placed in a single self-consistent framework, with a testable low-energy limit?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 这是基础物理最大的结构性缺口；黑洞信息悖论与时空中奇点的存在说明现有两套理论在极端条件下彼此矛盾。
+
+[EN] It would unify the two most successful physical theories we have and settle what spacetime is fundamentally made of.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 核心是同时满足背景无关性、幺正性与低能可重整化。弦论路线用扩展物体取代点粒子以软化紫外发散，圈量子引力路线则量子化几何本身并保持背景无关。AdS/CFT 把引力问题映射为边界共形场论，是目前最具体的非微扰定义，但宇宙学常数正的 de Sitter 空间仍缺少同等严格的对偶描述。
+
+[EN] The open approaches include string theory, loop quantum gravity, asymptotic safety, and causal set theory. Each tries to make the Planck-scale region geometric rather than a small quantum field. No candidate yet makes a distinctive, verified prediction.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 目前没有对任一候选理论符合数学物理严格标准的完整构造。已有严格结果集中在低维模型、AdS 边界对偶与局部量子场论的公理化片段；实验方面只有间接约束，尚未观测到可归因于量子引力的确定性信号。
+
+[EN] There is no formal verification of a unified theory. What exists is a rigorous construction of quantum gravity on low-curvature spacetime under specific assumptions, and a well-defined set of consistency conditions that any candidate must satisfy.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是认为弦论或圈量子引力已经解决了问题；两者都给出自洽框架，但没有一个得到实验确认或完成对真实宇宙的完整推导。
+
+[EN] The most common misstatement is treating string theory as a proven theory of quantum gravity. It remains a very strong candidate program, not a settled result.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [ ] 1. 统一框架
+      在低能极限同时恢复广义相对论与标准模型
+  [~] 2. 黑洞信息
+      给出幺正的霍金辐射谱与 Page 曲线的微观解释
+  [ ] 3. 可检验预言
+      提出可在现有或近未来实验设备上判别的效应
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1915 年爱因斯坦建立广义相对论，引力被解释为时空几何。
+  - 1930 年代惠勒等人指出广义相对论的量子化会遇到不可重整化困难。
+  - 1970 年代霍金与贝肯斯坦建立黑洞热力学，潘罗斯与霍金证明奇点定理。
+  - 1990 年代弦论与圈量子引力分别给出候选框架，AdS/CFT 对偶提供了非微扰定义的具体案例。
+  - 2015 年 LIGO 首次直接探测引力波，为检验强场引力与量子修正提供了新窗口。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-02：LIGO、Virgo 与 KAGRA 联合发布 O4 运行首批双黑洞并合目录，事件数超过 200 例，用于约束引力子质量与色散关系。
+  - 2025-06：事件视界望远镜发布 M87 黑洞在 2017 与 2021 两年的偏振影像对比，磁场结构随吸积状态变化，为检验黑洞视界附近量子修正提供数据。
+  - 2026-03：量子引力唯象学综述汇总了时空泡沫导致的光子偏振退相干约束，来自伽马射线暴的限制已把线性色散破缺压到普朗克尺度附近。
+  - 2026-10：有团队宣布四维相互作用量子场论的严格存在性证明，覆盖量子色动力学与统一标准模型；相关物理结果未立即公开出版，结论仍待独立核验。
+
+  (EN)
+  - 2026-11: OpenAI announced a strict existence proof for four-dimensional interacting quantum field theory covering QCD and a unified Standard Model; reviewed by a David Gross-led external panel, and explicitly not a claim about quantum gravity.
+  - 2026-10: The same program reported a new auxiliary PDE proving local smoothness in all dimensions, which yields the Kakeya conjecture in all dimensions and the Stein restriction conjecture.
+  - 2026-12-04: Six further manuscripts were released, including a claimed counterexample to the four-dimensional smooth Poincare conjecture with an independent Lean proof route.
+  - Status: no accepted unification; the bottleneck is experimental access to the Planck scale.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Carlo Rovelli — Quantum Gravity  ·  Cambridge University Press 2004
+  * Edward Witten — Quantum Field Theory and the Jones Polynomial  ·  Communications in Mathematical Physics 121 (1989)
+  * Stephen Hawking — The Quantum State of the Universe  ·  Nuclear Physics B 239 (1984)
+  * Jafferis et al. — The Gravity Dual of the SYK Model  ·  arXiv:1605.04032
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Quantum Gravity and the Black Hole Information Paradox — 综述与开放问题清单
+      (cited in Nature Reviews Physics 2025)
+    * Swampland Conjectures and de Sitter Space — 弦论低能约束综述
+      (cited in arXiv:2205.04801)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * mathlib4
+    https://github.com/leanprover-community/mathlib4
+    用于形式化微分几何与量子场论片段的 Lean 数学库
+  * sage
+    https://github.com/sagemath/sage
+    用于张量对称性与引力振幅符号计算的开源系统
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"quantumgravity\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 量子引力统一理论 / Quantum Gravity and the Unification of General Relativity with Quantum Mechanics
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/quantumgravity-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

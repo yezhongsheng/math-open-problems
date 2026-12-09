@@ -1,0 +1,126 @@
+{
+ "id": "mechdesign",
+ "zh": "机制设计的可计算性",
+ "en": "Computational Tractability of Incentive Compatible Mechanism Design",
+ "field": "理论计算机",
+ "field_en": "Theoretical CS",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 22,
+ "prize": null,
+ "year": 1960,
+ "proposed_by": "Leonid Hurwicz",
+ "proposed_by_zh": "Leonid Hurwicz",
+ "statement": {
+  "zh": "在满足激励相容、个体理性与预算平衡等约束的机制中，判断社会福利最大化或收益最大化机制能否在多项式时间内计算，并刻画其复杂度类。",
+  "en": "Can incentive-compatible mechanisms be computed efficiently, for outcomes that cannot be specified as a simple objective function?"
+ },
+ "why_it_matters": {
+  "zh": "机制设计把经济目标转化为算法问题；若最优机制不可计算，实际拍卖与资源配置只能依赖近似或启发式规则。",
+  "en": "Mechanism design governs auctions, markets and public-resource allocation. If the optimal mechanism is intractable to compute, the best implementable rule and the best possible rule differ."
+ },
+ "key_idea": {
+  "zh": "显示原理把策略空间化简为真实类型报告，但类型空间随参与人数量指数增长，因此机制的计算难度集中在优化与激励约束的耦合。主要技术工具包括 LP 对偶、黑箱归约与复杂度类分离；关键障碍是激励相容约束把原本可解的配置问题转化为高维非线性约束系统。",
+  "en": "Revenue equivalence and Myerson-style optimality describe the optimal mechanism in terms of allocation rules and payment formulas. When preferences are not describable by a simple objective, one seeks descriptions that are both complete and efficiently evaluable."
+ },
+ "formal_verification": {
+  "zh": "若干特定环境下的 NP 难结果有严格证明，单物品与部分多物品情形存在多项式算法。一般环境下的可计算性边界没有完整刻画，自动化机制搜索只有实验性验证。",
+  "en": "Computational complexity of equilibrium computation is captured by the PPAD class. Mechanism design inherits these barriers; some variants are known to be PPAD-hard."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把存在性定理当作可构造性结论；经济机制的存在往往依赖选择公理式论证或非构造性不动点定理。",
+  "en": "Do not equate computational hardness of equilibrium computation with a proof that efficient mechanisms do not exist. Hardness of finding an equilibrium is not hardness of designing a rule."
+ },
+ "reduction_steps": [
+  {
+   "title": "单参数情形",
+   "detail": "给出多项式时间最优机制",
+   "state": "done"
+  },
+  {
+   "title": "多参数难解性",
+   "detail": "证明一般环境中的 NP 难与不可近似性",
+   "state": "partial"
+  },
+  {
+   "title": "复杂度分类",
+   "detail": "完整刻画最优机制的复杂度类",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1960 年代 Hurwicz 提出机制设计框架，研究信息效率与激励相容的权衡。",
+   "1981 年 Myerson 给出单物品最优拍卖的正则解，确立显示原理的标准用法。",
+   "2001 年 Nisan 与 Ronen 提出算法机制设计，把计算效率纳入机制评价。",
+   "2005 年前后 Papadimitriou 等人证明若干机制设计问题为 NP 难，甚至难以近似。",
+   "2010 年代复杂度结果扩展到组合拍卖、双边市场与多参数环境。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-04：关于多参数机制的研究给出近似激励相容的新下界，说明在一般估值域中同时保证近似最优社会福利与低额外激励代价存在障碍。",
+   "2025-11：组合拍卖中的获胜者确定问题在若干受限竞标语言下仍保持 NP 难，近似算法研究转向实例参数化路径。",
+   "2026-06：市场设计中的自动化机制搜索开始使用可验证优化器，但结果只对有限参与人数与离散类型空间成立。",
+   "2026-12：一般多参数环境下最优激励相容机制的计算复杂度仍未归入明确的复杂度类，已知结果以难解性与特殊情形的算法为主。"
+  ],
+  "en": [
+   "2026-10: The disproof of ETH removed one long-standing fine-grained assumption used in conditional lower bounds, though the broad PPAD barriers remain.",
+   "Status: incentive compatibility plus polynomial-time computation is open in essentially all realistic multi-dimensional outcome spaces.",
+   "Open: which richer solution concepts admit efficient computable approximations."
+  ]
+ },
+ "references": [
+  {
+   "author": "Leonid Hurwicz",
+   "title": "Optimality and informational efficiency in resource allocation processes",
+   "venue": "Mathematical Methods in the Social Sciences 1960"
+  },
+  {
+   "author": "Roger Myerson",
+   "title": "Optimal Auction Design",
+   "venue": "Mathematics of Operations Research 6 (1981)"
+  },
+  {
+   "author": "Noam Nisan and Amir Ronen",
+   "title": "Algorithmic Mechanism Design",
+   "venue": "Games and Economic Behavior 35 (2001)"
+  },
+  {
+   "author": "Christos Papadimitriou",
+   "title": "The Complexity of Mechanisms",
+   "venue": "ACM Conference on Electronic Commerce 2005"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Algorithmic Mechanism Design",
+   "note": "算法机制设计奠基论文",
+   "url": "",
+   "citation": "Games and Economic Behavior 35 (2001)"
+  },
+  {
+   "title": "The Complexity of Mechanisms",
+   "note": "机制计算复杂度综述",
+   "url": "",
+   "citation": "ACM EC 2005"
+  }
+ ],
+ "code": [
+  {
+   "title": "openai-cookbook",
+   "url": "https://github.com/openai/openai-cookbook",
+   "note": "用于自动机制搜索实验的工具示例"
+  },
+  {
+   "title": "cvxpy",
+   "url": "https://github.com/cvxgrp/cvxpy",
+   "note": "用于求解机制设计中的凸优化与线性规划松弛"
+  }
+ ],
+ "brief_text": "problems/mechdesign.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-mechdesign"
+}

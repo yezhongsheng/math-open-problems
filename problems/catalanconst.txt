@@ -5,7 +5,7 @@ id:            catalanconst
 field:         分析  /  Analysis
 source:        OEIS 数列  /  OEIS
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 42/100  (heuristic, see api/levels.json)
+difficulty:    level 56/100  (heuristic, see api/levels.json)
 proposed:      1865 by Eugène Charles Catalan
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/catalanconst.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/catalanconst.json

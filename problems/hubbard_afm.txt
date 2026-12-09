@@ -1,0 +1,124 @@
+==========================================================================
+BRIEF: 三维 Hubbard 模型反铁磁序  /  Antiferromagnetic Order in the Three-Dimensional Hubbard Model
+==========================================================================
+id:            hubbard_afm
+field:         数学物理  /  Mathematical Physics
+source:        经典教科书  /  Classical
+status:        部分解决  /  Partially solved
+difficulty:    level 33/100  (heuristic, see api/levels.json)
+proposed:      1963 by John Hubbard
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/hubbard_afm.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/hubbard_afm.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 确定三维 Hubbard 模型在半填充与有限温度下的奈尔转变温度及其临界指数，并说明掺杂后反铁磁序如何与条纹相、超导相竞争。
+
+[EN] Does the three-dimensional Hubbard model at half-filling exhibit long-range antiferromagnetic order?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] Hubbard 模型是强关联电子体系的最小模型；三维情形的严格结论可以为高温超导与磁性材料提供可检验的理论基准。
+
+[EN] It is the canonical model of a correlated electron system and the setting in which the mechanism of high-temperature superconductivity is usually discussed.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 核心是把二分格上的粒子空穴对称性转化为自旋算符的相关不等式，从而证明基态长程有序。有限温情形需要控制热涨落并给出临界指数的严格标度律，掺杂后符号问题使量子蒙特卡洛难以直接访问低温区。
+
+[EN] The model is defined by hopping, an on-site repulsion and a lattice; the unsolved step is proving that the ground state carries staggered long-range magnetic order at zero temperature.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 半填充基态的长程反铁磁序有严格的数学证明。有限温转变温度与掺杂相图只有数值证据，低温区域的符号问题使模拟结果无法通过独立方法完全交叉验证。
+
+[EN] Rigorous results exist for the two-dimensional model and for related bounds, but the three-dimensional case at half-filling remains open.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把二维与三维情形混为一谈：三维基态有序已有定理保证，二维有限温情形则受 Mermin-Wagner 类限制。
+
+[EN] Numerical evidence for antiferromagnetism in three dimensions is strong but is not a proof. Reporting "confirmed" overstates the status.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. 基态有序
+      证明半填充二分格上的长程反铁磁序
+  [~] 2. 有限温转变
+      确定奈尔温度与临界指数
+  [ ] 3. 掺杂相图
+      解析条纹相与超导相的竞争关系
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1963 年 Hubbard 提出窄能带电子关联模型。
+  - 1989 年 Lieb 证明半填充二分格上 Hubbard 模型基态具有长程反铁磁序。
+  - 1990 年代 Tasaki 等人推广了长程有序的证明到更一般的格点结构。
+  - 2000 年代量子蒙特卡洛给出三维半填充情形的有限温转变温度估计。
+  - 2010 年代掺杂相图的数值研究揭示条纹与反铁磁态的竞争。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-02：改进的辅助场量子蒙特卡洛给出三维半填充 Hubbard 模型奈尔温度的更窄估计区间，并量化了有限尺寸标度误差。
+  - 2025-08：张量网络与量子蒙特卡洛的交叉验证显示，低温临界指数的估计对不同数值方法仍存在系统偏差。
+  - 2026-05：冷原子晶格实验在三维体系中观测到随相互作用强度变化的磁关联长度，为模型参数提供了独立校准。
+  - 2026-12：基态反铁磁有序已有严格证明，但有限温转变温度与掺杂后相图的完整解析仍然缺失。
+
+  (EN)
+  - 2026-10: OpenAI announced a strict existence proof for four-dimensional interacting quantum field theory, reviewed by a David Gross-led panel; it does not settle the Hubbard model.
+  - Status: the three-dimensional half-filled Hubbard model remains unsolved; the gap between two-dimensional results and three-dimensional ones is unbridged.
+  - Open: rigorous proof of long-range order at arbitrary interaction strength in three dimensions.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * John Hubbard — Electron correlations in narrow energy bands  ·  Proceedings of the Royal Society A 276 (1963)
+  * Elliott Lieb — Two theorems on the Hubbard model  ·  Physical Review Letters 62 (1989)
+  * Hal Tasaki — Long-range order in the Hubbard model  ·  Journal of Statistical Physics 63 (1991)
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Two theorems on the Hubbard model — 基态反铁磁有序的严格证明
+      (cited in Physical Review Letters 62 (1989))
+    * Long-range order in the Hubbard model — 长程有序的推广
+      (cited in Journal of Statistical Physics 63 (1991))
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * ALPS
+    https://github.com/ALPSCore/ALPS
+    用于强关联模型量子蒙特卡洛模拟的开源包
+  * TeNeS
+    https://github.com/open-te/tenes
+    用于二维张量网络计算的开源程序
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"hubbard_afm\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 三维 Hubbard 模型反铁磁序 / Antiferromagnetic Order in the Three-Dimensional Hubbard Model
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/hubbard_afm-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

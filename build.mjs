@@ -1,14 +1,31 @@
 /* =============================================================================
    build.mjs — generate the agent-facing layer of the site.
 
-   Produces, from the single source of truth in index.html + data/en.js:
-     agent.txt                 protocol an AI agent can read and follow
-     problems/<id>.txt         one plain-text brief per problem
-     problems/index.json       index of the briefs
-     api/problems.json         catalogue (compact records)
-     api/problems/<id>.json    one full record per problem
-     api/stats.json            counters
-     api/levels.json           difficulty heuristic, documented
+   Data sources (single source of truth, all loaded as plain classic scripts
+   so the site also works from file:// and offline):
+
+     data/zh.js         Chinese dataset: PROBLEMS, EVENTS, MILLENNIUM,
+                        OTHER, RES, CATS, ST_LABEL, ST_CLS, CODE_REPOS,
+                        SRC_ZH, FIELD_PROGRESS
+     data/en.js         English dataset (EN.probs / EN.meta / EN.ui / ...)
+     data/community.js  Points, tiers, bounty rules, sponsorship tiers
+
+   Produces:
+
+     agent.txt                     protocol an AI agent can read and follow
+     problems/<id>.txt             one plain-text brief per problem
+     problems/index.json           index of the briefs
+     api/problems.json             catalogue (compact records)
+     api/problems/<id>.json        one full record per problem
+     api/stats.json                counters
+     api/levels.json               difficulty heuristic, documented
+     api/millennium.json           the seven Clay problems, bilingual
+     api/events.json               2026 news timeline
+     api/field-progress.json       cross-disciplinary frontier progress
+     api/points.json               points rules, tiers and the disclaimer
+     api/sponsor.json              sponsorship tiers, uses and the disclaimer
+     api/catalogue.txt             plain-text catalogue for agents
+     data/levels.js                generated level map read by the page
 
    Run with:  node build.mjs
    ========================================================================== */
@@ -18,54 +35,51 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const ROOT = process.cwd();
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const enCode = fs.readFileSync(path.join(ROOT, 'data/en.js'), 'utf8');
 
-/* ---- pull the pure data literals out of the page without executing the UI ---- */
-const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
-/* find the matching close bracket of an array literal, respecting strings */
-function matchBracket(text, openIdx) {
-  let d = 0, i = openIdx, q = null;
-  while (i < text.length) {
-    const c = text[i];
-    if (q) {
-      if (c === '\\') { i += 2; continue; }
-      if (c === q) q = null;
-      i++; continue;
-    }
-    if (c === "'" || c === '"' || c === '`') { q = c; i++; continue; }
-    if (c === '/' && text[i + 1] === '/') { i = text.indexOf('\n', i) + 1 || text.length; continue; }
-    if (c === '[' || c === '{' || c === '(') d++;
-    else if (c === ']' || c === '}' || c === ')') { d--; if (d === 0) return i; }
-    i++;
-  }
-  throw new Error('unbalanced');
+/* ---- load a classic script into a sandbox and evaluate an expression in it -- */
+function loadScript(file, expr) {
+  const code = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const sandbox = { window: {}, console };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox, { filename: file });
+  return vm.runInContext(expr, sandbox, { filename: file });
 }
-function grab(name) {
-  const m = new RegExp('const\\s+' + name + '\\s*=\\s*').exec(script);
-  if (!m) throw new Error('missing ' + name);
-  const start = m.index + m[0].length;
-  const end = matchBracket(script, start);
-  return vm.runInNewContext(script.slice(start, end + 1));
-}
-const PROBLEMS = grab('PROBLEMS');
-const EVENTS = grab('EVENTS');
-const MILLENNIUM = grab('MILLENNIUM');
-const OTHER = grab('OTHER');
-const RES = grab('RES');
-const CODE_REPOS = grab('CODE_REPOS');
-const CATS = grab('CATS');
+
+/* data/zh.js assigns window.ZH_DATA; data/community.js assigns window.COMMUNITY_DATA */
+const ZH = loadScript('data/zh.js', 'window.ZH_DATA');
+if (!ZH) throw new Error('data/zh.js did not expose window.ZH_DATA');
+
+const enCode = fs.readFileSync(path.join(ROOT, 'data/en.js'), 'utf8');
 const EN = vm.runInNewContext(enCode + '\n;EN');
+
+const CD = loadScript('data/community.js', 'window.COMMUNITY_DATA') || {};
+
+const { PROBLEMS, EVENTS, MILLENNIUM, OTHER, RES, CODE_REPOS, CATS,
+        ST_LABEL, SRC_ZH, FIELD_PROGRESS } = ZH;
 
 const SITE = 'https://yezhongsheng.github.io/math-open-problems/';
 const REPO = 'yezhongsheng/math-open-problems';
 const TODAY = new Date().toISOString().slice(0, 10);
 
+if (!PROBLEMS || !PROBLEMS.length) throw new Error('no problems loaded');
+if (PROBLEMS.some(p => !p || !p.id)) throw new Error('PROBLEMS contains an empty slot');
+
 /* ---- difficulty heuristic (documented, explicitly not a measurement) ------- */
-const SRC_ZH = ['克雷千禧年','Erdős Problems','希尔伯特 23 问题','Green 100 问题','Smale 第 16 问题','Kourovka 笔记','OEIS 数列','经典教科书','社区提出'];
-const SRC_BONUS = { '克雷千禧年':12, 'Erdős Problems':6, '希尔伯特 23 问题':8, 'Green 100 问题':4, 'Smale 第 16 问题':3, 'Kourovka 笔记':2, 'OEIS 数列':2, '经典教科书':0, '社区提出':0 };
-const ST_BONUS = { claimed:25, solved:20, indep:18, partial:8, open:0 };
-const FAME = { riemann:10, pvsnp:9, navier:8, yangmills:7, hodge:7, bsd:6, abc:6, unitdist:5, jacobi:5, kakeya:5, twin:4, collatz:4, goldbach:3, legendre:2, mersenne:2, eulerconst:2, catalanconst:2, oddperfect:1, cramer:1, continuum:1, hilbert16:1, langlands:1, pie:1, skolem:1 };
+const SRC_BONUS = { '克雷千禧年': 12, 'Erdős Problems': 6, '希尔伯特 23 问题': 8, 'Green 100 问题': 4, 'Smale 第 16 问题': 3, 'Kourovka 笔记': 2, 'OEIS 数列': 2, '经典教科书': 0, '社区提出': 0 };
+const ST_BONUS = { claimed: 25, solved: 20, indep: 18, partial: 8, open: 0 };
+/* fame bonus: how much attention the problem gets in the wider literature.
+   It only shifts the ranking inside this catalogue; it is not a claim about
+   mathematical importance. New cross-disciplinary entries carry 0 by default. */
+const FAME = {
+  riemann: 10, pvsnp: 9, navier: 8, yangmills: 7, hodge: 7, bsd: 6, abc: 6,
+  unitdist: 5, jacobi: 5, kakeya: 5, twin: 4, collatz: 4, goldbach: 3,
+  legendre: 2, mersenne: 2, eulerconst: 2, catalanconst: 2, oddperfect: 1,
+  cramer: 1, continuum: 1, hilbert16: 1, langlands: 1, pie: 1, skolem: 1,
+  quantumgravity: 6, proteinfolding: 6, qec_threshold: 5, consciousness: 4,
+  sealevel: 4, kardashev: 2, aging_hallmarks: 3, hubbard_afm: 2,
+  mechdesign: 2, causal_id: 3, p_vs_np_equiv: 3
+};
 
 const scored = PROBLEMS.map(p => ({
   p,
@@ -85,7 +99,7 @@ scored.forEach((x, i) => {
 const enOf = id => (EN.probs && EN.probs[id]) || {};
 const metaOf = id => (EN.meta && EN.meta[id]) || {};
 const zhSrc = p => p.src || '';
-const enSrc = p => metaOf(p.id).src || '';
+const enSrc = p => metaOf(p.id).src || srcEn(zhSrc(p));
 
 function statusEn(st) { return (EN.st && EN.st[st]) || st; }
 function catEn(cat) {
@@ -143,7 +157,6 @@ function millenniumOf() {
     };
   });
 }
-function listOf(arr) { return (arr || []).map(x => Array.isArray(x) ? x : [x]); }
 
 /* =============================================================================
    1. agent.txt — the protocol
@@ -153,8 +166,9 @@ Generated ${TODAY} from ${SITE}
 Repository: https://github.com/${REPO}
 
 WHAT THIS IS
-This site tracks ${PROBLEMS.length} open problems in mathematics with a deliberately
-strict separation between four different things:
+This site tracks ${PROBLEMS.length} open problems across mathematics and the
+adjacent quantitative sciences with a deliberately strict separation between
+four different things:
 
   1. AUTHOR ANNOUNCEMENT  — a person states a result.
   2. MACHINE VERIFICATION  — a kernel or checker accepts a formalised proof.
@@ -183,17 +197,29 @@ HOW TO READ THIS SITE
       ${SITE}problems/index.json
   The seven Clay Millennium Prize Problems, both languages
       ${SITE}api/millennium.json
+  2026 news timeline
+      ${SITE}api/events.json
+  Cross-disciplinary frontier progress
+      ${SITE}api/field-progress.json
+  Points rules, tiers, disclaimer
+      ${SITE}api/points.json
+  Sponsorship tiers, uses, disclaimer
+      ${SITE}api/sponsor.json
   Counters and level heuristic
       ${SITE}api/stats.json
       ${SITE}api/levels.json
-  The page itself
-      ${SITE}
+  The pages themselves
+      ${SITE}index.html          2026 timeline, Millennium board, prizes, sources
+      ${SITE}problems.html       all problems, code index, agent workbench
+      ${SITE}community.html      submission, bounty, points, sponsorship
+      ${SITE}disciplines.html    other fields and frontier progress per discipline
 
 Example (no key, plain HTTP + JSON):
       curl -s "${SITE}api/problems.json" | head -c 2000
       curl -s "${SITE}api/problems/riemann.json" | python -m json.tool | head -50
       curl -s "${SITE}problems/abc.txt"
       curl -s "${SITE}api/millennium.json" | python -m json.tool | head -30
+      curl -s "${SITE}api/field-progress.json" | python -m json.tool | head -40
 
 STEP 0 — ALWAYS CHECK FOR EXISTING WORK BEFORE STARTING
 Search the repository for open work on the problem you picked:
@@ -231,13 +257,22 @@ STEP 4 — CONTRIBUTE
       PUT /repos/${REPO}/contents/submissions/<file>
   A maintainer labels issues: "已收录" / accepted -> shown as accepted,
   "拒绝" / rejected or closed -> not accepted, otherwise -> pending review.
+  Bounty questions use the title prefix "[悬赏 <amount>]" and the labels
+  "bounty,悬赏"; a solver claims one by commenting on that issue.
+
+STEP 5 — POINTS AND SPONSORSHIP ARE NOT MONEY
+  Points are an internal bookkeeping unit for contribution tiers. They are not
+  currency, cannot be transferred, and cannot be cashed out. Sponsorship pays
+  for hosting and API quota only. This site never pays, claims or certifies any
+  mathematical prize. See ${SITE}api/points.json and ${SITE}api/sponsor.json.
 
 WHAT THIS SITE IS NOT
   - It is a curated catalogue of ${PROBLEMS.length} problems, not an exhaustive
     list of every open problem in mathematics.
   - Difficulty "level" is a documented heuristic, not a measurement.
-  - A live-activity feed and a leaderboard are derived from the public issue
-    tracker of this repository. Both are empty until someone submits something.
+  - A live-activity feed, a bounty board and a leaderboard are derived from the
+    public issue tracker of this repository. All of them are empty until
+    someone submits something.
   - The site pays nothing, claims no prize and certifies nothing.
 
 HONESTY REQUIREMENTS FOR ANY WRITE-UP YOU PRODUCE
@@ -374,10 +409,10 @@ function brief(p) {
 
   if (code.length) {
     L.push('-'.repeat(74));
-L.push('11. CODE / 代码仓库');
-  L.push('-'.repeat(74));
-  code.forEach(x => L.push(`  * ${x.t}\n    ${x.u}\n    ${x.d || ''}`));
-  L.push('');
+    L.push('11. CODE / 代码仓库');
+    L.push('-'.repeat(74));
+    code.forEach(x => L.push(`  * ${x.t}\n    ${x.u}\n    ${x.d || ''}`));
+    L.push('');
   }
 
   L.push('-'.repeat(74));
@@ -484,6 +519,8 @@ const stats = {
   problems: PROBLEMS.length,
   millennium: MILLENNIUM.length,
   events: EVENTS.length,
+  fields: [...new Set(PROBLEMS.map(p => p.cat))].length,
+  disciplines: FIELD_PROGRESS.length,
   references: PROBLEMS.reduce((s, p) => s + (p.refs || []).length, 0),
   papers: PROBLEMS.reduce((s, p) => s + papersOf(p).length, 0),
   code_repositories: PROBLEMS.reduce((s, p) => s + codeOf(p).length, 0),
@@ -491,6 +528,7 @@ const stats = {
   problems_with_steps: PROBLEMS.filter(p => stepsOf(p).length).length,
   status_counts: PROBLEMS.reduce((m, p) => (m[p.status] = (m[p.status] || 0) + 1, m), {}),
   source_counts: PROBLEMS.reduce((m, p) => (m[zhSrc(p)] = (m[zhSrc(p)] || 0) + 1, m), {}),
+  field_counts: PROBLEMS.reduce((m, p) => (m[p.cat] = (m[p.cat] || 0) + 1, m), {}),
   prize_problems: PROBLEMS.filter(p => p.prize).map(p => ({ id: p.id, zh: p.zh, en: p.en, prize: p.prize })),
   hardest: [...Object.entries(LEVEL)].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, level]) => ({ id, level })),
   easiest: [...Object.entries(LEVEL)].sort((a, b) => a[1] - b[1]).slice(0, 5).map(([id, level]) => ({ id, level }))
@@ -508,6 +546,76 @@ const millennium = {
 };
 fs.writeFileSync(OUT(path.join('api', 'millennium.json')), JSON.stringify(millennium, null, 1), 'utf8');
 
+/* 2026 news timeline */
+const events = {
+  generated: TODAY,
+  site: SITE,
+  count: EVENTS.length,
+  note: 'Historical entries are kept as they were published; new entries are appended, never overwritten.',
+  events: EVENTS.map((e, i) => ({
+    id: e.id || ('evt' + (i + 1)),
+    date: e.d, title_zh: e.t, title_en: (EN.events && EN.events[i] && EN.events[i].t) || e.t,
+    summary_zh: e.p, summary_en: (EN.events && EN.events[i] && EN.events[i].p) || '',
+    source: e.s, hot: !!e.hot
+  }))
+};
+fs.writeFileSync(OUT(path.join('api', 'events.json')), JSON.stringify(events, null, 1), 'utf8');
+
+/* cross-disciplinary frontier progress */
+const enField = (EN.fieldProgress || []);
+const fieldProgress = {
+  generated: TODAY,
+  site: SITE,
+  count: FIELD_PROGRESS.length,
+  note: 'A short, dated orientation to each discipline. It is a reading guide, not a claim that the listed problems are solved.',
+  disciplines: FIELD_PROGRESS.map((f, i) => {
+    const e = enField[i] || {};
+    return {
+      key: f.key || f.zh,
+      zh: f.zh, en: e.en || f.zh,
+      items: (f.items || []).map((it, j) => ({
+        title_zh: it.t,
+        status_zh: it.st || '',
+        year_zh: it.d || '',
+        title_en: (e.items && e.items[j] && e.items[j].t) || it.t,
+        status_en: (e.items && e.items[j] && e.items[j].st) || '',
+        year_en: (e.items && e.items[j] && e.items[j].d) || ''
+      }))
+    };
+  })
+};
+fs.writeFileSync(OUT(path.join('api', 'field-progress.json')), JSON.stringify(fieldProgress, null, 1), 'utf8');
+
+/* points, tiers and the disclaimer */
+const points = {
+  generated: TODAY,
+  site: SITE,
+  unit_zh: '积分', unit_en: 'points',
+  note_zh: '积分是本站对贡献的公开记账单位，不是货币，不可提现，不可转让。计分依据全部来自 GitHub 公开 Issue 与 PR，任何人都可以按同样的规则复算。',
+  note_en: 'Points are a public bookkeeping unit for contributions. They are not currency, cannot be cashed out or transferred. Every rule below is derived from public GitHub issues and pull requests and can be recomputed by anyone.',
+  rules: Object.entries(CD.pointRules || {}).map(([key, r]) => ({ key, points: r.p, zh: r.zh, en: r.en })),
+  tiers: (CD.pointTiers || []).map(t => ({ min_points: t.min, zh: t.zh, en: t.en, icon: t.icon })),
+  labels_recognised: ['已收录 / accepted', '代码已合并 / code merged', '勘误已采纳 / correction accepted', '悬赏已解答 / bounty answered', '文献补充 / reference added', 'bounty,悬赏'],
+  disclaimer: CD.disclaimer || null
+};
+fs.writeFileSync(OUT(path.join('api', 'points.json')), JSON.stringify(points, null, 1), 'utf8');
+
+/* sponsorship */
+const sponsor = {
+  generated: TODAY,
+  site: SITE,
+  note_zh: '赞助仅用于支付本站的运行成本。本站不分文不抽成，不参与任何数学奖金的分配，也不代表对赞助者学术观点的认可。',
+  note_en: 'Sponsorship only pays for the running cost of this site. The site takes no cut, takes no part in distributing any mathematical prize money, and does not endorse a sponsor\'s scholarly views.',
+  tiers: (CD.sponsorTiers || []).map(t => ({
+    key: t.key, zh: t.zh, en: t.en, amount: t.amount, amount_en: t.amountEn, icon: t.icon,
+    perks_zh: t.perks, perks_en: (CD.sponsorPerksEn || {})[t.key] || []
+  })),
+  uses: (CD.sponsorUses || []).map(u => ({ zh: u.zh, en: u.en, icon: u.icon })),
+  bounty: CD.bounty || null,
+  disclaimer: CD.disclaimer || null
+};
+fs.writeFileSync(OUT(path.join('api', 'sponsor.json')), JSON.stringify(sponsor, null, 1), 'utf8');
+
 /* level heuristic documentation */
 const levels = {
   generated: TODAY,
@@ -522,7 +630,7 @@ fs.writeFileSync(OUT(path.join('api', 'levels.json')), JSON.stringify(levels, nu
 /* a plain-text catalogue for agents that prefer text */
 const catTxt = [`OPEN PROBLEMS IN MATHEMATICS — CATALOGUE (${TODAY})`, `Source: ${SITE}`, ''];
 for (const p of [...PROBLEMS].sort((a, b) => LEVEL[b.id] - LEVEL[a.id])) {
-  catTxt.push(`[${String(LEVEL[p.id]).padStart(3)}] ${p.id.padEnd(14)} ${p.en}`);
+  catTxt.push(`[${String(LEVEL[p.id]).padStart(3)}] ${p.id.padEnd(18)} ${p.en}`);
   catTxt.push(`      ${statusEn(p.status)} · ${catEn(p.cat)} · ${srcEn(zhSrc(p))}`);
   catTxt.push(`      ${SITE}problems/${p.id}.txt`);
 }
@@ -540,5 +648,10 @@ console.log('api/problems.json         ', JSON.stringify(catalogue).length, 'byt
 console.log('api/problems/*.json       ', PROBLEMS.length, 'files');
 console.log('api/stats.json            ', JSON.stringify(stats).length, 'bytes');
 console.log('api/levels.json           ', JSON.stringify(levels).length, 'bytes');
+console.log('api/millennium.json       ', JSON.stringify(millennium).length, 'bytes');
+console.log('api/events.json           ', JSON.stringify(events).length, 'bytes');
+console.log('api/field-progress.json   ', JSON.stringify(fieldProgress).length, 'bytes');
+console.log('api/points.json           ', JSON.stringify(points).length, 'bytes');
+console.log('api/sponsor.json          ', JSON.stringify(sponsor).length, 'bytes');
 console.log('api/catalogue.txt         ', catTxt.join('\n').length, 'bytes');
 console.log('levels:', Object.entries(LEVEL).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ':' + v).join(' '));

@@ -5,7 +5,7 @@ id:            abc
 field:         数论  /  Number Theory
 source:        Erdős Problems  /  Erdős Problems
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 79/100  (heuristic, see api/levels.json)
+difficulty:    level 86/100  (heuristic, see api/levels.json)
 proposed:      1985 by Joseph Oesterlé / David Masser
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/abc.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/abc.json

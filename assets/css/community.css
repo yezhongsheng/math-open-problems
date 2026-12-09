@@ -1,0 +1,64 @@
+/* ===== 社区扩展样式：悬赏、积分、赞助、学科进展 ===== */
+
+/* ---- 悬赏 ---- */
+.bq-head{font-size:12px;color:var(--accent);letter-spacing:.4px;margin:2px 0 8px;font-weight:600}
+.qi.bounty .no.amt{
+  background:color-mix(in srgb,var(--accent) 16%,transparent);
+  color:var(--accent);font-family:var(--mono);font-size:12px;
+  padding:3px 8px;border-radius:7px;min-width:64px;text-align:center;white-space:nowrap
+}
+.bqform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bqform .full{grid-column:1/-1}
+.bqform label{display:block;font-size:12px;color:var(--ink-3);margin-bottom:5px}
+.bqform input,.bqform select,.bqform textarea{
+  width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;color:var(--ink);font-size:13.5px;font-family:inherit
+}
+.bqform textarea{min-height:92px;resize:vertical}
+.bqform input:focus,.bqform select:focus,.bqform textarea:focus{outline:none;border-color:var(--accent-2)}
+@media(max-width:640px){.bqform{grid-template-columns:1fr}}
+
+/* ---- 积分 ---- */
+.prules{display:grid;gap:7px}
+.prule{display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--ink-2);
+  padding:7px 11px;background:var(--bg-2);border-radius:9px;border:1px solid var(--line)}
+.prule b{font-family:var(--mono);color:var(--accent);font-size:14px;min-width:44px}
+.tierbadge{font-size:11.5px;color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent-2) 35%,transparent);
+  background:color-mix(in srgb,var(--accent-2) 10%,transparent);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.qi.pt .by{font-family:var(--mono);color:var(--accent)}
+
+/* ---- 赞助 ---- */
+.stiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stier{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;gap:13px;transition:transform .3s,border-color .3s}
+.stier:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.stier-h{display:flex;flex-direction:column;gap:6px}
+.stier-h .sic{font-family:var(--serif);font-size:18px;font-weight:600}
+.stier-h b{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.stier ul{list-style:none;display:grid;gap:7px;flex:1}
+.stier li{position:relative;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.stier li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-3);font-size:12px}
+.stier .btn{justify-content:center}
+.suses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.suse{display:flex;align-items:flex-start;gap:11px;background:var(--bg-2);border:1px solid var(--line);
+  border-radius:12px;padding:13px 15px}
+.suse .uic{font-size:18px;line-height:1.2}
+.suse b{font-size:13px;color:var(--ink-2);font-weight:500}
+
+/* ---- 学科前沿进展 ---- */
+.fprog{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.fpcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+  transition:transform .3s,border-color .3s}
+.fpcard:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.fpcard-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fpcard-h .fic{font-size:22px}
+.fpcard-h h4{font-family:var(--serif);font-size:17.5px;font-weight:600}
+.fpcard-h .fsub{font-size:11.5px;color:var(--accent);font-family:var(--mono);margin-top:2px}
+.fpitem{padding:11px 0;border-top:1px solid var(--line)}
+.fpitem:first-of-type{border-top:none;padding-top:0}
+.fpitem .fpt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fpitem .fpt b{font-size:14px;color:var(--ink)}
+.fpitem .fst{font-size:11.5px;color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);
+  background:color-mix(in srgb,var(--accent-2) 9%,transparent);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fpitem .fpd{font-size:12px;color:var(--ink-3);font-family:var(--mono);margin-top:2px}
+.fpitem p{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.6}

@@ -5,7 +5,7 @@ id:            continuum
 field:         逻辑与基础  /  Logic & Foundations
 source:        希尔伯特 23 问题  /  Hilbert's Problems
 status:        已证明独立  /  Independently proved
-difficulty:    level 67/100  (heuristic, see api/levels.json)
+difficulty:    level 75/100  (heuristic, see api/levels.json)
 proposed:      1900 by David Hilbert（第 1 问题）
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/continuum.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/continuum.json

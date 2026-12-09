@@ -5,7 +5,7 @@ id:            pie
 field:         分析  /  Analysis
 source:        社区提出  /  Community
 status:        未解决  /  Unsolved
-difficulty:    level 13/100  (heuristic, see api/levels.json)
+difficulty:    level 14/100  (heuristic, see api/levels.json)
 proposed:      ancient by 未知（自然提出）
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/pie.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/pie.json

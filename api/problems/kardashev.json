@@ -1,0 +1,121 @@
+{
+ "id": "kardashev",
+ "zh": "星际航行与时间尺度",
+ "en": "Interstellar Travel Feasibility and the Kardashev Scale",
+ "field": "动力系统",
+ "field_en": "Dynamical Systems",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 44,
+ "prize": null,
+ "year": 1964,
+ "proposed_by": "Nikolai Kardashev",
+ "proposed_by_zh": "Nikolai Kardashev",
+ "statement": {
+  "zh": "判断在物理定律允许的范围内，能否实现相对论速度的星际航行；若不能，说明文明在何种能量尺度上才能承担可重复的跨星际往返或通信。",
+  "en": "Is interstellar travel physically achievable, and what energy and time scales would it require?"
+ },
+ "why_it_matters": {
+  "zh": "星际航行把推进物理、材料科学与文明能量预算连接起来，是评估技术文明长期可达范围的基本问题。",
+  "en": "It bounds what is possible for humanity and forces clarity on propulsion physics, including whether anything breaks the speed of light."
+ },
+ "key_idea": {
+  "zh": "关键约束是齐奥尔科夫斯基公式在相对论情形下的指数代价，使得有质量载荷难以达到高巡航速度。光帆方案把能源留在起点，用辐射压持续加速，但需要同时满足大面积低质量薄膜、极高功率激光与长距离光束准直。减速与尘埃防护在没有目标端基础设施时尤其困难。",
+  "en": "The Kardashev scale grades civilizations by the power they can harness. Relativistic flight, fusion and antimatter propulsion give different horizons; the obstacle is not energy alone but mass and reliability."
+ },
+ "formal_verification": {
+  "zh": "没有完整工程可行性证明；已有的能量预算与材料强度分析属于量级估算。激光与光帆的地面实验只验证小规模环节，星际介质效应主要来自模拟而非实测。",
+  "en": "Constraints come from relativity and from engineering estimates. There is no formal obstruction to subluminal interstellar flight, only enormous practical ones."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把 0.2 倍光速的加速可行性等同于整趟任务可行；减速、防护与通信同样需要独立方案。",
+  "en": "The Kardashev scale is a thought-exercise metric, not a roadmap. It does not measure how close a civilization actually is to any particular threshold."
+ },
+ "reduction_steps": [
+  {
+   "title": "加速段",
+   "detail": "在地面激光功率约束下达到目标速度",
+   "state": "partial"
+  },
+  {
+   "title": "巡航防护",
+   "detail": "解决星际介质与尘埃高速碰撞",
+   "state": "open"
+  },
+  {
+   "title": "减速与返回",
+   "detail": "在目标端实现可控减速或往返",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1964 年 Kardashev 按可利用能量把文明分为三类，提供衡量技术尺度的框架。",
+   "1970 年代核聚变推进与反物质推进的初步方案被提出，能量需求随速度呈指数增长。",
+   "2016 年 Breakthrough Starshot 提出用地面激光阵列推动克级光帆，目标速度约 0.2 倍光速。",
+   "2010 年代系外行星径向速度与凌星巡天发现大量目标，包括比邻星附近的候选行星。",
+   "2020 年代激光与超材料光帆的地面实验验证了可行性部分环节。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-01：Breakthrough Starshot 相关研究讨论光帆在星际介质中的侵蚀与姿态稳定问题，指出克级载荷在 0.2 倍光速下需要额外防护设计。",
+   "2025-08：激光推进实验在毫米尺度薄膜上实现高反射率与热稳定性，但距离维持数分钟级加速所需功率仍相差多个数量级。",
+   "2026-06：关于星际尘埃高速碰撞的材料模拟显示，微米级颗粒在相对论速度下的动能足以造成显著表面损伤。",
+   "2026-12：所有已知方案均未在加速、巡航防护与减速三个环节同时给出可工程化的路径，卡尔达肖夫 II 型文明能量尺度仍属理论构想。"
+  ],
+  "en": [
+   "2026-11: Deep-space propulsion remained an engineering question rather than a theoretical one; no new propulsion concept achieved a verified demonstration.",
+   "Status: interstellar flight remains conceptually feasible at Type-I or slightly above power levels, with generational timescales.",
+   "Open: whether any propulsion scheme can be built with reliability sufficient for crewed flight."
+  ]
+ },
+ "references": [
+  {
+   "author": "Nikolai Kardashev",
+   "title": "Transmission of Information by Extraterrestrial Civilizations",
+   "venue": "Soviet Astronomy 8 (1964)"
+  },
+  {
+   "author": "Carl Sagan",
+   "title": "The Cosmic Connection",
+   "venue": "Doubleday 1973"
+  },
+  {
+   "author": "Breakthrough Initiatives",
+   "title": "Breakthrough Starshot: A Roadmap to Interstellar Flight",
+   "venue": "Breakthrough Initiatives 2016"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Breakthrough Starshot: A Roadmap to Interstellar Flight",
+   "note": "光帆星际任务路线图",
+   "url": "",
+   "citation": "Breakthrough Initiatives 2016"
+  },
+  {
+   "title": "Relativistic limits of photon-driven lightsails",
+   "note": "相对论光帆约束分析",
+   "url": "",
+   "citation": "arXiv 2024"
+  }
+ ],
+ "code": [
+  {
+   "title": "openai-cookbook",
+   "url": "https://github.com/openai/openai-cookbook",
+   "note": "用于任务参数扫描与能量预算计算的示例"
+  },
+  {
+   "title": "astropy",
+   "url": "https://github.com/astropy/astropy",
+   "note": "用于天体距离与轨道数据计算的开源库"
+  }
+ ],
+ "brief_text": "problems/kardashev.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-kardashev"
+}

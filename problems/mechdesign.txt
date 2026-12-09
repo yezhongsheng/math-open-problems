@@ -1,0 +1,125 @@
+==========================================================================
+BRIEF: 机制设计的可计算性  /  Computational Tractability of Incentive Compatible Mechanism Design
+==========================================================================
+id:            mechdesign
+field:         理论计算机  /  Theoretical CS
+source:        社区提出  /  Community
+status:        未解决  /  Unsolved
+difficulty:    level 22/100  (heuristic, see api/levels.json)
+proposed:      1960 by Leonid Hurwicz
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/mechdesign.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/mechdesign.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 在满足激励相容、个体理性与预算平衡等约束的机制中，判断社会福利最大化或收益最大化机制能否在多项式时间内计算，并刻画其复杂度类。
+
+[EN] Can incentive-compatible mechanisms be computed efficiently, for outcomes that cannot be specified as a simple objective function?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 机制设计把经济目标转化为算法问题；若最优机制不可计算，实际拍卖与资源配置只能依赖近似或启发式规则。
+
+[EN] Mechanism design governs auctions, markets and public-resource allocation. If the optimal mechanism is intractable to compute, the best implementable rule and the best possible rule differ.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 显示原理把策略空间化简为真实类型报告，但类型空间随参与人数量指数增长，因此机制的计算难度集中在优化与激励约束的耦合。主要技术工具包括 LP 对偶、黑箱归约与复杂度类分离；关键障碍是激励相容约束把原本可解的配置问题转化为高维非线性约束系统。
+
+[EN] Revenue equivalence and Myerson-style optimality describe the optimal mechanism in terms of allocation rules and payment formulas. When preferences are not describable by a simple objective, one seeks descriptions that are both complete and efficiently evaluable.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 若干特定环境下的 NP 难结果有严格证明，单物品与部分多物品情形存在多项式算法。一般环境下的可计算性边界没有完整刻画，自动化机制搜索只有实验性验证。
+
+[EN] Computational complexity of equilibrium computation is captured by the PPAD class. Mechanism design inherits these barriers; some variants are known to be PPAD-hard.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把存在性定理当作可构造性结论；经济机制的存在往往依赖选择公理式论证或非构造性不动点定理。
+
+[EN] Do not equate computational hardness of equilibrium computation with a proof that efficient mechanisms do not exist. Hardness of finding an equilibrium is not hardness of designing a rule.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. 单参数情形
+      给出多项式时间最优机制
+  [~] 2. 多参数难解性
+      证明一般环境中的 NP 难与不可近似性
+  [ ] 3. 复杂度分类
+      完整刻画最优机制的复杂度类
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1960 年代 Hurwicz 提出机制设计框架，研究信息效率与激励相容的权衡。
+  - 1981 年 Myerson 给出单物品最优拍卖的正则解，确立显示原理的标准用法。
+  - 2001 年 Nisan 与 Ronen 提出算法机制设计，把计算效率纳入机制评价。
+  - 2005 年前后 Papadimitriou 等人证明若干机制设计问题为 NP 难，甚至难以近似。
+  - 2010 年代复杂度结果扩展到组合拍卖、双边市场与多参数环境。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-04：关于多参数机制的研究给出近似激励相容的新下界，说明在一般估值域中同时保证近似最优社会福利与低额外激励代价存在障碍。
+  - 2025-11：组合拍卖中的获胜者确定问题在若干受限竞标语言下仍保持 NP 难，近似算法研究转向实例参数化路径。
+  - 2026-06：市场设计中的自动化机制搜索开始使用可验证优化器，但结果只对有限参与人数与离散类型空间成立。
+  - 2026-12：一般多参数环境下最优激励相容机制的计算复杂度仍未归入明确的复杂度类，已知结果以难解性与特殊情形的算法为主。
+
+  (EN)
+  - 2026-10: The disproof of ETH removed one long-standing fine-grained assumption used in conditional lower bounds, though the broad PPAD barriers remain.
+  - Status: incentive compatibility plus polynomial-time computation is open in essentially all realistic multi-dimensional outcome spaces.
+  - Open: which richer solution concepts admit efficient computable approximations.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Leonid Hurwicz — Optimality and informational efficiency in resource allocation processes  ·  Mathematical Methods in the Social Sciences 1960
+  * Roger Myerson — Optimal Auction Design  ·  Mathematics of Operations Research 6 (1981)
+  * Noam Nisan and Amir Ronen — Algorithmic Mechanism Design  ·  Games and Economic Behavior 35 (2001)
+  * Christos Papadimitriou — The Complexity of Mechanisms  ·  ACM Conference on Electronic Commerce 2005
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Algorithmic Mechanism Design — 算法机制设计奠基论文
+      (cited in Games and Economic Behavior 35 (2001))
+    * The Complexity of Mechanisms — 机制计算复杂度综述
+      (cited in ACM EC 2005)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * openai-cookbook
+    https://github.com/openai/openai-cookbook
+    用于自动机制搜索实验的工具示例
+  * cvxpy
+    https://github.com/cvxgrp/cvxpy
+    用于求解机制设计中的凸优化与线性规划松弛
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"mechdesign\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 机制设计的可计算性 / Computational Tractability of Incentive Compatible Mechanism Design
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/mechdesign-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

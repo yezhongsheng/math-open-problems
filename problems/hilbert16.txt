@@ -5,7 +5,7 @@ id:            hilbert16
 field:         动力系统  /  Dynamical Systems
 source:        希尔伯特 23 问题  /  Hilbert's Problems
 status:        未解决  /  Unsolved
-difficulty:    level 50/100  (heuristic, see api/levels.json)
+difficulty:    level 61/100  (heuristic, see api/levels.json)
 proposed:      1900 by David Hilbert
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/hilbert16.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/hilbert16.json

@@ -1,0 +1,218 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "count": 6,
+ "note": "A short, dated orientation to each discipline. It is a reading guide, not a claim that the listed problems are solved.",
+ "disciplines": [
+  {
+   "key": "physics",
+   "zh": "物理学",
+   "en": "Physics",
+   "items": [
+    {
+     "title_zh": "量子引力统一理论",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "量子引力统一理论",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "高温超导机制",
+     "status_zh": "部分突破",
+     "year_zh": "2025",
+     "title_en": "高温超导机制",
+     "status_en": "Partial progress",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "暗物质与暗能量本质",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "暗物质与暗能量本质",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "湍流统计理论",
+     "status_zh": "关键结构已解析",
+     "year_zh": "2026",
+     "title_en": "湍流统计理论",
+     "status_en": "Key structure resolved",
+     "year_en": "2026"
+    }
+   ]
+  },
+  {
+   "key": "cs",
+   "zh": "计算机科学",
+   "en": "Computer Science",
+   "items": [
+    {
+     "title_zh": "单向函数是否存在",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "单向函数是否存在",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "矩阵乘法指数 ω",
+     "status_zh": "上界持续刷新",
+     "year_zh": "2025",
+     "title_en": "矩阵乘法指数 ω",
+     "status_en": "上界持续刷新",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "量子纠错阈值",
+     "status_zh": "部分突破",
+     "year_zh": "2026",
+     "title_en": "量子纠错阈值",
+     "status_en": "Partial progress",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "可验证计算最优复杂度",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "可验证计算最优复杂度",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    }
+   ]
+  },
+  {
+   "key": "bio",
+   "zh": "生物学",
+   "en": "Biology",
+   "items": [
+    {
+     "title_zh": "蛋白质从头设计",
+     "status_zh": "部分突破",
+     "year_zh": "2026",
+     "title_en": "蛋白质从头设计",
+     "status_en": "Partial progress",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "生命起源的化学路径",
+     "status_zh": "尚无定论",
+     "year_zh": "2025",
+     "title_en": "生命起源的化学路径",
+     "status_en": "No consensus",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "衰老核心通路",
+     "status_zh": "关键结构已解析",
+     "year_zh": "2023",
+     "title_en": "衰老核心通路",
+     "status_en": "Key structure resolved",
+     "year_en": "2023"
+    },
+    {
+     "title_zh": "癌症免疫逃逸",
+     "status_zh": "部分突破",
+     "year_zh": "2025",
+     "title_en": "癌症免疫逃逸",
+     "status_en": "Partial progress",
+     "year_en": "2025"
+    }
+   ]
+  },
+  {
+   "key": "earth",
+   "zh": "地球与气候",
+   "en": "Earth and Climate",
+   "items": [
+    {
+     "title_zh": "云反馈参数化与气候敏感度",
+     "status_zh": "区间仍宽",
+     "year_zh": "2025",
+     "title_en": "云反馈参数化与气候敏感度",
+     "status_en": "区间仍宽",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "地震前兆信号",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "地震前兆信号",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "海平面临界点",
+     "status_zh": "尚无定论",
+     "year_zh": "2025",
+     "title_en": "海平面临界点",
+     "status_en": "No consensus",
+     "year_en": "2025"
+    }
+   ]
+  },
+  {
+   "key": "econ",
+   "zh": "经济与社会科学",
+   "en": "Economics and Social Sciences",
+   "items": [
+    {
+     "title_zh": "机制设计的可计算性",
+     "status_zh": "尚无定论",
+     "year_zh": "2026",
+     "title_en": "机制设计的可计算性",
+     "status_en": "No consensus",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "均衡计算的 PPAD 复杂度",
+     "status_zh": "关键结构已解析",
+     "year_zh": "2025",
+     "title_en": "均衡计算的 PPAD 复杂度",
+     "status_en": "Key structure resolved",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "观测数据因果可识别性",
+     "status_zh": "理论已完备、应用仍有缺口",
+     "year_zh": "2026",
+     "title_en": "观测数据因果可识别性",
+     "status_en": "理论已完备、应用仍有缺口",
+     "year_en": "2026"
+    }
+   ]
+  },
+  {
+   "key": "qi",
+   "zh": "量子信息",
+   "en": "Quantum Information",
+   "items": [
+    {
+     "title_zh": "容错量子计算的阈值",
+     "status_zh": "部分突破",
+     "year_zh": "2026",
+     "title_en": "容错量子计算的阈值",
+     "status_en": "Partial progress",
+     "year_en": "2026"
+    },
+    {
+     "title_zh": "量子优势的实际用途",
+     "status_zh": "尚无定论",
+     "year_zh": "2025",
+     "title_en": "量子优势的实际用途",
+     "status_en": "No consensus",
+     "year_en": "2025"
+    },
+    {
+     "title_zh": "量子纠错的纠错码构造",
+     "status_zh": "部分突破",
+     "year_zh": "2025",
+     "title_en": "量子纠错的纠错码构造",
+     "status_en": "Partial progress",
+     "year_en": "2025"
+    }
+   ]
+  }
+ ]
+}

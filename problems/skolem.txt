@@ -5,7 +5,7 @@ id:            skolem
 field:         逻辑与基础  /  Logic & Foundations
 source:        Kourovka 笔记  /  Kourovka Notebook
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 71/100  (heuristic, see api/levels.json)
+difficulty:    level 78/100  (heuristic, see api/levels.json)
 proposed:      1930 by Thoralf Skolem
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/skolem.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/skolem.json

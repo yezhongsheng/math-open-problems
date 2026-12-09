@@ -1,0 +1,124 @@
+==========================================================================
+BRIEF: 海平面升高的临界点  /  Sea Level Rise and Ice Sheet Tipping Points
+==========================================================================
+id:            sealevel
+field:         分析  /  Analysis
+source:        经典教科书  /  Classical
+status:        部分解决  /  Partially solved
+difficulty:    level 47/100  (heuristic, see api/levels.json)
+proposed:      1988
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/sealevel.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/sealevel.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 判断西南极与格陵兰冰盖是否越过不可逆退缩的临界阈值，并定量给出其对 2100 年及更长时段全球平均海平面上升的贡献区间。
+
+[EN] How quickly will sea level rise, and when will ice-sheet dynamics cross irreversible tipping points?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 海平面上升直接影响沿海人口与基础设施；冰盖动力学中的非线性反馈是气候预测中最主要的不确定性来源之一。
+
+[EN] Coastal planning, insurance and migration policy all depend on how much and how fast sea level will rise this century.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 问题归结为冰盖接地线动力学中的分岔与迟滞：一旦后退越过地形阈值，即使气候强迫回落也可能持续退缩。建模需要耦合冰流、基底润滑、海洋环流与冰架崩解，并量化参数化误差。临界点的判定依赖初值敏感性与长时间积分，无法从短期观测直接外推。
+
+[EN] The Greenland and Antarctic ice sheets have metastable equilibria. Marine ice-sheet instability and ice-cliff instability can push the system past a threshold beyond which melting is self-sustaining.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 冰流方程的数值解有大量验证，但没有对真实冰盖存在临界点的严格数学证明。模型间比较显示参数化差异导致的离散度超过观测误差，预测只能以概率区间表述。
+
+[EN] These are numerical and statistical questions, not formal ones. Large ensembles of ocean-ice simulations constrain the probability of tipping within a century, with wide uncertainty.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把某一年的冰盖质量损失速率直接外推到 2100 年；冰盖响应具有强非线性和长时间滞后。
+
+[EN] A tipping point in the model is not a date. The literature gives probability distributions over timing, and the distributions are broad and heavily dependent on emission scenarios.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. 观测约束
+      用卫星与现场数据限定质量损失速率
+  [~] 2. 机制建模
+      耦合海洋强迫与冰架崩解
+  [ ] 3. 临界点判定
+      确定不可逆退缩的阈值与不可逆性
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1980 年代首次把冰盖不稳定性纳入长期海平面预测框架。
+  - 2004 年海洋冰盖不稳定性的机制被重新表述为接地线后退的正反馈。
+  - 2016 年 DeConto 与 Pollard 把冰崖不稳定性引入模型，显著抬高了高排放情景的上尾。
+  - 2021 年 IPCC 第六次评估报告给出 2100 年海平面上升的可能区间，并把低可信度冰盖快速退缩作为尾部风险单列。
+  - 2020 年代卫星测高与重力任务持续约束冰盖质量损失速率。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-03：多项观测研究指出西南极思韦茨冰川接地线仍在后退，但短期退缩速率的归因在海洋强迫与基线地形之间仍有争议。
+  - 2025-09：格陵兰冰盖表面融水与冰湖排水事件的观测被纳入区域气候模型，使 2100 年质量损失估计的不确定区间略有收窄。
+  - 2026-04：IPCC AR6 的 2100 年评估仍是主流基准，高排放情景下相对 1995 至 2014 年的上升区间为 0.63 至 1.01 米，冰盖快速失稳属于低可信度尾部。
+  - 2026-10：冰盖模型间比较计划报告称，网格分辨率与基底滑动参数化仍是造成预测分歧的最大因素。
+
+  (EN)
+  - 2026-11: Earth and climate questions continued to be framed probabilistically, with scenario-dependent projections rather than single dates.
+  - Status: sea-level rise projections for 2100 span roughly 0.3 to 1.0 meters depending on scenario, with the upper tail dominated by ice-sheet uncertainty.
+  - Open: whether the West Antarctic and Greenland thresholds are crossed this century at a meaningful probability.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * IPCC — Climate Change 2021: The Physical Science Basis, AR6 WGI  ·  Cambridge University Press 2021
+  * Jonathan Gregory et al. — Sea-level rise and ice-sheet dynamics  ·  Nature Climate Change 2013
+  * Robert DeConto and David Pollard — Contribution of Antarctica to past and future sea-level rise  ·  Nature 531 (2016)
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Contribution of Antarctica to past and future sea-level rise — 冰崖不稳定性机制
+      (cited in Nature 531 (2016))
+    * Climate Change 2021: The Physical Science Basis — 海平面预测区间
+      (cited in IPCC AR6 WGI)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * openai-cookbook
+    https://github.com/openai/openai-cookbook
+    用于气候时序数据处理的公开示例
+  * xarray
+    https://github.com/pydata/xarray
+    用于多维气候与遥感数据分析的开源库
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"sealevel\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 海平面升高的临界点 / Sea Level Rise and Ice Sheet Tipping Points
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/sealevel-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

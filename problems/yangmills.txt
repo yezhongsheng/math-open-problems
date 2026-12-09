@@ -5,7 +5,7 @@ id:            yangmills
 field:         数学物理  /  Mathematical Physics
 source:        克雷千禧年  /  Clay Millennium
 status:        部分解决  /  Partially solved
-difficulty:    level 92/100  (heuristic, see api/levels.json)
+difficulty:    level 94/100  (heuristic, see api/levels.json)
 prize:         100 万美元
 proposed:      1954 by 杨振宁 / Robert Mills
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/yangmills.txt

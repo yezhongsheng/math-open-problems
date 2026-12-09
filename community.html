@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社区 · 投稿、悬赏与赞助</title>
+<meta name="description" content="向本站提交论文、形式化代码或勘误；发布悬赏提问；查看贡献者积分榜与赞助方案。">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+<div id="bar"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><span class="mark">∑</span><span data-t="未解数学问题" data-tn="未解数学问题">未解数学问题</span></a>
+    <nav class="links" id="links">
+      <a href="index.html#now" data-t="2026 剧变" data-tn="2026 剧变">2026 剧变</a>
+      <a href="index.html#mill" data-t="千禧年" data-tn="千禧年">千禧年</a>
+      <a href="problems.html#all" data-t="全部问题" data-tn="全部问题">全部问题</a>
+      <a href="disciplines.html#disc" data-t="各学科" data-tn="各学科">各学科</a>
+      <a href="problems.html#agent" data-t="Agent 工作台" data-tn="Agent 工作台">Agent 工作台</a>
+      <a href="index.html#prizes" data-t="奖金与等级" data-tn="奖金与等级">奖金与等级</a>
+      <a href="community.html#submit" data-t="社区与悬赏" data-tn="社区与悬赏" class="on">社区与悬赏</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="lang" title="Language / 语言">EN</button>
+      <button class="btn" id="theme" data-t="◐ 主题">◐ 主题</button>
+      <button class="menu" id="menu" aria-label="菜单">≡</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section id="submit">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="提交论文与代码">提交论文与代码</h2>
+        <p data-t="外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。">外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。</p>
+      </div>
+      <div class="submit reveal">
+
+        <div class="auth">
+          <div class="auth-head">
+            <h4 data-t="身份认证">身份认证</h4>
+            <span class="auth-badge" id="auth-badge" data-t="未认证">未认证</span>
+          </div>
+          <div id="auth-user" hidden></div>
+          <div class="auth-row" id="auth-row">
+            <input id="auth-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_ 开头的 GitHub 访问令牌">
+            <button class="btn primary" id="auth-go" data-t="验证身份">验证身份</button>
+            <button class="btn" id="auth-out" hidden data-t="退出认证">退出认证</button>
+          </div>
+          <div class="auth-note">
+            <b data-t="为什么需要令牌：">为什么需要令牌：</b><span data-t="本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。">本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。</span><br>
+            <b data-t="令牌要求：">令牌要求：</b>GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> <span data-t="→ Generate new token，勾选">→ Generate new token，勾选</span> <code>public_repo</code> <span data-t="一项即可（细粒度令牌无法访问他人仓库，不适用）。">一项即可（细粒度令牌无法访问他人仓库，不适用）。</span><br>
+            <b data-t="安全说明：">安全说明：</b><span data-t="令牌">令牌</span><b data-t="仅保存在当前页面的内存中">仅保存在当前页面的内存中</b><span data-t="，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。">，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。</span>
+          </div>
+        </div>
+
+        <div class="form locked" id="form">
+          <div>
+            <label for="f-type" data-t="提交类型">提交类型</label>
+            <select id="f-type">
+              <option value="论文 / 预印本" data-t="论文 / 预印本">论文 / 预印本</option>
+              <option value="Lean 形式化代码" data-t="Lean 形式化代码">Lean 形式化代码</option>
+              <option value="研究进展更新" data-t="研究进展更新">研究进展更新</option>
+              <option value="数据集 / 计算结果" data-t="数据集 / 计算结果">数据集 / 计算结果</option>
+              <option value="勘误 / 纠错" data-t="勘误 / 纠错">勘误 / 纠错</option>
+              <option value="新问题建议" data-t="新问题建议">新问题建议</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-prob" data-t="关联问题">关联问题</label>
+            <select id="f-prob"><option value="（未指定）" data-t="（未指定）">（未指定）</option></select>
+          </div>
+          <div class="full">
+            <label for="f-title" data-t="标题">标题</label>
+            <input id="f-title" placeholder="例如：Erdős #205 的部分解法（含 Lean 验证）">
+          </div>
+          <div class="full">
+            <label for="f-url" data-t="链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）">链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）</label>
+            <input id="f-url" placeholder="https://arxiv.org/abs/... 或 https://github.com/...">
+          </div>
+          <div>
+            <label for="f-author" data-t="作者 / 署名">作者 / 署名</label>
+            <input id="f-author" placeholder="姓名或机构，可留空">
+          </div>
+          <div>
+            <label for="f-affil" data-t="单位 / 联系邮箱（可留空）">单位 / 联系邮箱（可留空）</label>
+            <input id="f-affil" placeholder="例如：某大学数学系 / name@example.com">
+          </div>
+          <div class="full">
+            <label for="f-body" data-t="说明">说明</label>
+            <textarea id="f-body" placeholder="简述结果内容、验证方式（是否经 Lean 核验、是否有独立复现）、与现有文献的关系。"></textarea>
+          </div>
+          <div class="full">
+            <label class="declare"><input type="checkbox" id="f-agree">
+              <span data-t="我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。">我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。</span></label>
+          </div>
+          <div class="full form-actions">
+            <button class="btn primary" id="f-go" data-t="提交审核">提交审核</button>
+            <button class="btn" id="f-prev" data-t="预览内容">预览内容</button>
+            <button class="btn" id="f-copy" data-t="复制 Markdown">复制 Markdown</button>
+            <button class="btn" id="f-anon" data-t="不认证，仅生成 Issue 链接">不认证，仅生成 Issue 链接</button>
+          </div>
+          <div class="full"><div class="preview" id="f-out"></div></div>
+        </div>
+
+        <div class="queue">
+          <div class="queue-head">
+            <h4 data-t="审核队列">审核队列</h4>
+            <span id="q-count" data-t="读取中…">读取中…</span>
+          </div>
+          <div class="queue-list" id="q-list"><div class="q-empty" data-t="正在从 GitHub 读取提交记录…">正在从 GitHub 读取提交记录…</div></div>
+        </div>
+
+        <div class="queue">
+          <div class="queue-head">
+            <h4 data-t="提交代码与实现">提交代码与实现</h4>
+            <span id="c-count" data-t="代码可提交到本站仓库，提交后此处显示仓库地址">代码可提交到本站仓库，提交后此处显示仓库地址</span>
+          </div>
+          <div class="code-form">
+            <div>
+              <label for="c-prob" data-t="关联问题">关联问题</label>
+              <select id="c-prob"><option value="（未指定）" data-t="（未指定）">（未指定）</option></select>
+            </div>
+            <div>
+              <label for="c-lang" data-t="语言 / 形式化系统">语言 / 形式化系统</label>
+              <select id="c-lang">
+                <option>Lean 4</option><option>Python</option><option>Julia</option>
+                <option>Coq / Rocq</option><option>Isabelle</option><option>Haskell</option>
+                <option>C++</option><option>Rust</option><option data-t="其他">其他</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="c-title" data-t="代码标题">代码标题</label>
+              <input id="c-title" placeholder="例如：BSD 低余秩情形的 SageMath 验证脚本">
+            </div>
+            <div class="full">
+              <label for="c-url" data-t="代码仓库地址（GitHub / GitLab / Zenodo）">代码仓库地址（GitHub / GitLab / Zenodo）</label>
+              <input id="c-url" placeholder="https://github.com/your-name/your-repo">
+            </div>
+            <div class="full">
+              <label for="c-desc" data-t="说明">说明</label>
+              <textarea id="c-desc" placeholder="实现了什么、依赖什么、如何复现（编译命令、所需版本）、是否可验证。"></textarea>
+            </div>
+            <div class="full">
+              <label for="c-file" data-t="直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）">直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）</label>
+              <textarea id="c-file" class="code-input" placeholder="留空则只登记仓库地址；填写则代码文件会一并提交到仓库。"></textarea>
+            </div>
+            <div class="full">
+              <label class="declare"><input type="checkbox" id="c-agree">
+                <span data-t="我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。">我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。</span></label>
+            </div>
+            <div class="full form-actions">
+              <button class="btn primary" id="c-go" data-t="提交代码">提交代码</button>
+              <button class="btn" id="c-link" data-t="仅登记仓库地址（无需令牌）">仅登记仓库地址（无需令牌）</button>
+            </div>
+            <div class="full"><div class="preview" id="c-out"></div></div>
+          </div>
+          <div class="queue-list" id="c-list" style="margin-top:16px"><div class="q-empty" data-t="正在读取代码索引…">正在读取代码索引…</div></div>
+        </div>
+
+        <div class="side">
+          <a href="https://www.unsolvedmath.com/" target="_blank" rel="noopener"><b>UnsolvedMath</b><span data-t="17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记">17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记</span></a>
+          <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener"><b>Erdős Problems</b><span data-t="Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论">Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论</span></a>
+          <a href="https://github.com/openai/math" target="_blank" rel="noopener"><b data-t="OpenAI math 仓库">OpenAI math 仓库</b><span data-t="2026 年 10 月批量公开的 719 篇 AI 生成数学手稿">2026 年 10 月批量公开的 719 篇 AI 生成数学手稿</span></a>
+          <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener"><b>Anthropic formal-math</b><span data-t="含 ETH 证否、黎曼与 GRH 的 Lean 形式化工程">含 ETH 证否、黎曼与 GRH 的 Lean 形式化工程</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bounty">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="悬赏提问">悬赏提问</h2>
+        <p data-t="悬赏是一个公开承诺：提问人设定赏金，回答并被采纳者获得积分与致谢。悬赏以仓库 Issue 承载，标题前缀「[悬赏 金额]」，全程公开可追溯。本站不发钱、不抽成，赏金由双方自行约定，本站只负责记账与公示。">悬赏是一个公开承诺：提问人设定赏金，回答并被采纳者获得积分与致谢。悬赏以仓库 Issue 承载，标题前缀「[悬赏 金额]」，全程公开可追溯。本站不发钱、不抽成，赏金由双方自行约定，本站只负责记账与公示。</p>
+      </div>
+      <div class="lgrid">
+        <div class="pbox reveal">
+          <h4 data-t="开放中的悬赏">开放中的悬赏</h4>
+          <div id="bountyList" class="feed"><div class="q-empty" data-t="读取中…">读取中…</div></div>
+        </div>
+        <div class="pbox reveal">
+          <h4 data-t="发布一个悬赏">发布一个悬赏</h4>
+          <div class="bqform">
+            <div>
+              <label for="b-title" data-t="悬赏问题">悬赏问题</label>
+              <input id="b-title" placeholder="例如：abc 猜想在数域上的最优常数是否可达？">
+            </div>
+            <div>
+              <label for="b-amount" data-t="赏金">赏金</label>
+              <input id="b-amount" placeholder="例如：500 元 / 500 积分">
+            </div>
+            <div>
+              <label for="b-prob" data-t="关联问题">关联问题</label>
+              <select id="b-prob"><option value="（未指定）" data-t="（未指定）">（未指定）</option></select>
+            </div>
+            <div class="full">
+              <label for="b-body" data-t="补充说明">补充说明</label>
+              <textarea id="b-body" placeholder="说明你已经尝试过什么、期望的答案形式、需要哪些证据。"></textarea>
+            </div>
+            <div class="full form-actions">
+              <button class="btn primary" id="b-go" data-t="提交悬赏">提交悬赏</button>
+              <button class="btn" id="b-copy" data-t="复制 Markdown">复制 Markdown</button>
+              <button class="btn" id="b-link" data-t="仅生成 Issue 链接">仅生成 Issue 链接</button>
+            </div>
+            <div class="full"><div class="preview" id="b-out"></div></div>
+          </div>
+          <p class="fine" data-t="提交后会跳转到仓库 Issue 页面，用你的 GitHub 账号登录并确认创建即可。站点不接收你的令牌。">提交后会跳转到仓库 Issue 页面，用你的 GitHub 账号登录并确认创建即可。站点不接收你的令牌。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="points">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="贡献者积分">贡献者积分</h2>
+        <p data-t="积分是本站对公开贡献的记账，单位「点」。它不是货币、不可提现、不可转让，只用于在社区内部标记贡献等级。计分依据全部来自 GitHub 公开标签，任何人都可以按同样规则复算。">积分是本站对公开贡献的记账，单位「点」。它不是货币、不可提现、不可转让，只用于在社区内部标记贡献等级。计分依据全部来自 GitHub 公开标签，任何人都可以按同样规则复算。</p>
+      </div>
+      <div class="lgrid">
+        <div class="pbox reveal">
+          <h4 data-t="积分榜">积分榜</h4>
+          <div id="pointsList" class="feed"><div class="q-empty" data-t="读取中…">读取中…</div></div>
+        </div>
+        <div class="pbox reveal">
+          <h4 data-t="计分规则">计分规则</h4>
+          <div id="pointRules" class="prules"></div>
+          <p class="fine" data-t="等级按累计积分划分：新面孔（0）、参与者（20）、研究者（80）、贡献者（200）、开拓者（500）。">等级按累计积分划分：新面孔（0）、参与者（20）、研究者（80）、贡献者（200）、开拓者（500）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="sponsor">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="赞助本站">赞助本站</h2>
+        <p data-t="本站是纯静态站点，没有广告、没有付费墙，也没有从任何数学奖金中分成。运行成本来自域名、静态托管与 API 额度。赞助的唯一用途是覆盖这些成本，让站点可以长期保持免费、无追踪、无需注册。">本站是纯静态站点，没有广告、没有付费墙，也没有从任何数学奖金中分成。运行成本来自域名、静态托管与 API 额度。赞助的唯一用途是覆盖这些成本，让站点可以长期保持免费、无追踪、无需注册。</p>
+        <div class="notice"><b data-t="声明：">声明：</b><span data-t="赞助不代表对任何数学结论的认可，也不构成任何学术背书，本站不参与克雷等任何奖金的分配与认领。">赞助不代表对任何数学结论的认可，也不构成任何学术背书，本站不参与克雷等任何奖金的分配与认领。</span></div>
+      </div>
+      <div id="sponsorTiers" class="stiers"></div>
+      <div class="pbox reveal" style="margin-top:20px">
+        <h4 data-t="赞助用途">赞助用途</h4>
+        <div id="sponsorUses" class="suses"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div data-t="© 2026 未解数学问题">© 2026 未解数学问题</div>
+    <div>Ye Zhongsheng</div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="回到顶部">↑</button>
+<div id="toast"></div>
+<div class="mask" id="mask" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script src="data/zh.js"></script>
+<script src="data/community.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="data/en.js"></script>
+<script src="data/levels.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/modules.js"></script>
+<script src="assets/js/fields.js"></script>
+<script src="assets/js/agent.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/community.js"></script>
+<script src="assets/js/community2.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/canvas.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

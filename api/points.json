@@ -1,0 +1,96 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "unit_zh": "积分",
+ "unit_en": "points",
+ "note_zh": "积分是本站对贡献的公开记账单位，不是货币，不可提现，不可转让。计分依据全部来自 GitHub 公开 Issue 与 PR，任何人都可以按同样的规则复算。",
+ "note_en": "Points are a public bookkeeping unit for contributions. They are not currency, cannot be cashed out or transferred. Every rule below is derived from public GitHub issues and pull requests and can be recomputed by anyone.",
+ "rules": [
+  {
+   "key": "submission_accepted",
+   "points": 50,
+   "zh": "投稿被收录",
+   "en": "Submission accepted"
+  },
+  {
+   "key": "code_merged",
+   "points": 40,
+   "zh": "代码被合并",
+   "en": "Code merged"
+  },
+  {
+   "key": "bounty_answered",
+   "points": 30,
+   "zh": "悬赏被解答",
+   "en": "Bounty answered"
+  },
+  {
+   "key": "bounty_posted",
+   "points": 20,
+   "zh": "发布悬赏提问",
+   "en": "Bounty question posted"
+  },
+  {
+   "key": "correction_accepted",
+   "points": 15,
+   "zh": "勘误被采纳",
+   "en": "Correction accepted"
+  },
+  {
+   "key": "reference_added",
+   "points": 10,
+   "zh": "补充有效文献",
+   "en": "Useful reference added"
+  },
+  {
+   "key": "first_blood",
+   "points": 25,
+   "zh": "首解（该悬赏首个解答）",
+   "en": "First answer on this bounty"
+  }
+ ],
+ "tiers": [
+  {
+   "min_points": 500,
+   "zh": "开拓者",
+   "en": "Pioneer",
+   "icon": "◆"
+  },
+  {
+   "min_points": 200,
+   "zh": "贡献者",
+   "en": "Contributor",
+   "icon": "◇"
+  },
+  {
+   "min_points": 80,
+   "zh": "研究者",
+   "en": "Researcher",
+   "icon": "●"
+  },
+  {
+   "min_points": 20,
+   "zh": "参与者",
+   "en": "Participant",
+   "icon": "○"
+  },
+  {
+   "min_points": 0,
+   "zh": "新面孔",
+   "en": "Newcomer",
+   "icon": "·"
+  }
+ ],
+ "labels_recognised": [
+  "已收录 / accepted",
+  "代码已合并 / code merged",
+  "勘误已采纳 / correction accepted",
+  "悬赏已解答 / bounty answered",
+  "文献补充 / reference added",
+  "bounty,悬赏"
+ ],
+ "disclaimer": {
+  "zh": "赞助仅用于支付本站的运行成本。本站不分文不抽成，不参与任何数学奖金的分配，也不代表对赞助者学术观点的认可。积分不是货币，不可提现或转让。",
+  "en": "Sponsorship only pays for the running cost of this site. The site takes no cut, takes no part in distributing any mathematical prize money, and does not endorse a sponsor's scholarly views. Points are not money and cannot be cashed out or transferred."
+ }
+}

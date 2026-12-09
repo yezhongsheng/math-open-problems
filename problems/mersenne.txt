@@ -5,7 +5,7 @@ id:            mersenne
 field:         数论  /  Number Theory
 source:        经典教科书  /  Classical
 status:        未解决  /  Unsolved
-difficulty:    level 4/100  (heuristic, see api/levels.json)
+difficulty:    level 3/100  (heuristic, see api/levels.json)
 proposed:      1644 by Marin Mersenne
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/mersenne.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/mersenne.json

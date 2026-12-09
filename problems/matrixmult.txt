@@ -1,0 +1,125 @@
+==========================================================================
+BRIEF: 矩阵乘法指数 omega  /  The Exponent of Matrix Multiplication
+==========================================================================
+id:            matrixmult
+field:         组合  /  Combinatorics
+source:        经典教科书  /  Classical
+status:        未解决  /  Unsolved
+difficulty:    level 8/100  (heuristic, see api/levels.json)
+proposed:      1969 by Volker Strassen
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/matrixmult.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/matrixmult.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 确定最小实数 omega，使得两个 n 阶方阵相乘可在 n 的 omega 次方乘加运算内完成；已知下界为 2，当前最好上界约为 2.371552。
+
+[EN] What is the exact value of the matrix multiplication exponent omega, the infimum of exponents for which dense matrix product can be computed?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 矩阵乘法是线性代数与大量科学计算的底层原语，其渐近复杂度决定信号处理、图算法与机器学习核心运算的理论上限。
+
+[EN] Every practical large-scale linear algebra workload inherits the exponent, so a better omega immediately accelerates matrix-heavy computation.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 问题等价于求矩阵乘法张量的渐近秩。激光方法把张量分解为许多独立子张量，再用组合构造在子张量之间构造足够多的不相交项，从而把小矩阵算法放大为渐近算法。障碍结果显示仅靠当前使用的约化结构与组合容量，无法把指数推到某一阈值以下。
+
+[EN] Write the matrix product as a tensor contraction and find rank decompositions of the corresponding tensor. Each new rank-2k factorization lowers the exponent toward 2.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 上界来自可验证的显式构造与渐近分析，计算方法层面较为可靠；下界只有 omega 大于等于 2 这一平凡结论。没有对 2.371552 的机器形式化证明，也没有证据支持 omega 等于 2。
+
+[EN] The best known upper bound is approximately 2.371552. There is no proof that omega equals 2, and no proof that it is larger.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把 2.371552 当作 omega 的已知值；它只是目前最好的上界，真实值可能接近 2。
+
+[EN] A lower bound of 2 and the conjecture omega equals 2 are different statements. That omega equals 2 is widely believed is not a theorem.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [~] 1. 上界构造
+      用张量约化与组合方法降低指数
+  [ ] 2. 下界证明
+      证明 omega 严格大于 2 或排除 2
+  [~] 3. 障碍刻画
+      确定现有激光方法的能力边界
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1969 年 Strassen 用七个标量乘法完成二阶矩阵相乘，把上界从 3 降到约 2.807。
+  - 1987 年 Coppersmith 与 Winograd 提出矩阵乘法的算术进展法，将上界降到 2.496 以下。
+  - 1990 年代 Strassen 的激光方法将上界推进到 2.376 左右。
+  - 2021 年 Alman 与 Williams 的改进激光方法给出约 2.37286 的上界。
+  - 2024 至 2025 年多种组合与风车方法进一步把上界压到约 2.371552。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-01：Alman、Duan 等人给出关于环与半环渐近间隙的改进分析，把已知 omega 上界推进到 2.371552，结果以 arXiv 预印本形式公开。
+  - 2025-08：多项工作讨论风车张量与激光方法的极限，指出在现有约化框架内进一步压缩空间正在收窄。
+  - 2026-04：关于半环矩阵乘法的新障碍结果表明，若干自然组合构造无法突破特定上界，需要新类型的张量族。
+  - 2026-12：公开文献中 omega 的最优上界仍为 2.371552，下界仍为平凡的 2，两者之间没有收敛迹象。
+
+  (EN)
+  - 2026-10-05: Alman and Vassilevska Williams improved APSP to O(n^2.9995) with the core algorithm discovered by Claude, narrowing the landscape for related exponents.
+  - Status: the omega bound has been stable near 2.371552 through 2026.
+  - Open: whether tensor rank results of the Strassen type can be pushed past the current barrier.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Volker Strassen — Gaussian elimination is not optimal  ·  Numerische Mathematik 13 (1969)
+  * Don Coppersmith and Shmuel Winograd — Matrix multiplication via arithmetic progressions  ·  STOC 1987
+  * Josh Alman and Virginia Williams — A Refined Laser Method and Faster Matrix Multiplication  ·  SODA 2021
+  * Josh Alman, Ran Duan et al. — More Asymptotic Gaps and Barriers for Rings and Semirings  ·  arXiv 2024
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * A Refined Laser Method and Faster Matrix Multiplication — 改进激光方法
+      (cited in SODA 2021)
+    * More Asymptotic Gaps and Barriers for Rings and Semirings — omega 上界 2.371552 的来源
+      (cited in arXiv 2024)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * matrix-mult-benchmarks
+    https://github.com/openai/openai-cookbook
+    用于对比算法实现的公开示例资源
+  * sympy
+    https://github.com/sympy/sympy
+    用于张量分解与小规模算法符号验证的库
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"matrixmult\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 矩阵乘法指数 omega / The Exponent of Matrix Multiplication
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/matrixmult-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

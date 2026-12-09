@@ -5,7 +5,7 @@ id:            hodge
 field:         代数几何  /  Algebraic Geometry
 source:        克雷千禧年  /  Clay Millennium
 status:        部分解决  /  Partially solved
-difficulty:    level 88/100  (heuristic, see api/levels.json)
+difficulty:    level 92/100  (heuristic, see api/levels.json)
 prize:         100 万美元
 proposed:      1950 by W. V. D. Hodge
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/hodge.txt

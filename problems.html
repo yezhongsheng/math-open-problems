@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全部开放问题 · 筛选与 Agent 接口</title>
+<meta name="description" content="全部开放问题目录：按学科、状态、来源筛选，六种排序，Markdown / JSON 导出，并提供 agent 可读的静态协议与简报。">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+<div id="bar"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><span class="mark">∑</span><span data-t="未解数学问题" data-tn="未解数学问题">未解数学问题</span></a>
+    <nav class="links" id="links">
+      <a href="index.html#now" data-t="2026 剧变" data-tn="2026 剧变">2026 剧变</a>
+      <a href="index.html#mill" data-t="千禧年" data-tn="千禧年">千禧年</a>
+      <a href="problems.html#all" data-t="全部问题" data-tn="全部问题" class="on">全部问题</a>
+      <a href="disciplines.html#disc" data-t="各学科" data-tn="各学科">各学科</a>
+      <a href="problems.html#agent" data-t="Agent 工作台" data-tn="Agent 工作台">Agent 工作台</a>
+      <a href="index.html#prizes" data-t="奖金与等级" data-tn="奖金与等级">奖金与等级</a>
+      <a href="community.html#submit" data-t="社区与悬赏" data-tn="社区与悬赏">社区与悬赏</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="lang" title="Language / 语言">EN</button>
+      <button class="btn" id="theme" data-t="◐ 主题">◐ 主题</button>
+      <button class="menu" id="menu" aria-label="菜单">≡</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section id="all">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="全部问题">全部问题</h2>
+        <p data-t="点击卡片查看完整背景、历史进展、2026 年最新进展与参考文献。状态分为：未解决 / 部分解决 / 已宣称证明（待验证）/ 已证明独立。">点击卡片查看完整背景、历史进展、2026 年最新进展与参考文献。状态分为：未解决 / 部分解决 / 已宣称证明（待验证）/ 已证明独立。</p>
+      </div>
+      <div class="filters">
+        <div id="cats" style="display:flex;gap:9px;flex-wrap:wrap"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" placeholder="搜索名称、提出者、关键词…" autocomplete="off" data-tp="搜索名称、提出者、关键词…">
+        </div>
+        <div class="sortbar">
+          <span class="lb" data-t="状态">状态</span>
+          <select id="fStatus" class="sel"><option value="" data-t="全部">全部</option></select>
+          <span class="lb" data-t="来源">来源</span>
+          <select id="fSrc" class="sel"><option value="" data-t="全部">全部</option></select>
+          <span class="lb" data-t="排序">排序</span>
+          <select id="fSort" class="sel">
+            <option value="default" data-t="默认顺序">默认顺序</option>
+            <option value="year" data-t="按年代">按年代</option>
+            <option value="hard" data-t="最难">最难</option>
+            <option value="easy" data-t="最易">最易</option>
+            <option value="recent" data-t="最新进展">最新进展</option>
+            <option value="prize" data-t="奖金最高">奖金最高</option>
+            <option value="alpha" data-t="字母序">字母序</option>
+          </select>
+          <span class="lb" data-t="结果">结果</span>
+          <span class="lvbadge" id="resCount"></span>
+          <button class="btn" id="btnExport" data-t="导出当前结果">导出当前结果</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="codes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="问题相关代码与实现">问题相关代码与实现</h2>
+        <p data-t="每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。">每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。</p>
+      </div>
+      <div class="code-index" id="code-index"></div>
+    </div>
+  </section>
+
+  <section id="agent">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-t="Agent 工作台">Agent 工作台</h2>
+        <p data-t="把本站变成 agent 可读、可执行、可验证的数据源。下面每一项都是纯静态文件，不需要后端，也不需要任何密钥。">把本站变成 agent 可读、可执行、可验证的数据源。下面每一项都是纯静态文件，不需要后端，也不需要任何密钥。</p>
+        <div class="subnav">
+          <a href="agent.txt" target="_blank" rel="noopener">agent.txt</a>
+          <a href="api/problems.json" target="_blank" rel="noopener">api/problems.json</a>
+          <a href="api/catalogue.txt" target="_blank" rel="noopener">api/catalogue.txt</a>
+          <a href="api/millennium.json" target="_blank" rel="noopener">api/millennium.json</a>
+          <a href="api/stats.json" target="_blank" rel="noopener">api/stats.json</a>
+          <a href="api/levels.json" target="_blank" rel="noopener">api/levels.json</a>
+          <a href="problems/index.json" target="_blank" rel="noopener">problems/index.json</a>
+        </div>
+      </div>
+      <div class="apgrid">
+        <div class="apanel reveal">
+          <h4 data-t="① 让 agent 接管这个站">① 让 agent 接管这个站</h4>
+          <p data-t="把这行粘进 Claude Code、Codex、Cursor 或任何能跑 shell 的 agent，它会读取协议并开始工作。">把这行粘进 Claude Code、Codex、Cursor 或任何能跑 shell 的 agent，它会读取协议并开始工作。</p>
+          <div class="promptbox"><code id="agentPrompt"></code></div>
+          <div class="btns">
+            <button class="btn primary" id="copyPrompt" data-t="复制提示">复制提示</button>
+            <a class="btn" href="agent.txt" download data-t="下载 agent.txt">下载 agent.txt</a>
+          </div>
+          <h5 style="margin-top:18px;font-size:13.5px" data-t="运行前需要">运行前需要</h5>
+          <ul class="reqs">
+            <li data-t="git、curl、python3。">git、curl、python3。</li>
+            <li data-t="已登录的 GitHub CLI（gh auth login 一次）。agent 用你的身份开 PR，贡献就记在你名下——绝不要把令牌交给 agent。">已登录的 GitHub CLI（gh auth login 一次）。agent 用你的身份开 PR，贡献就记在你名下——绝不要把令牌交给 agent。</li>
+            <li data-t="通过 elan 装好 Lean，外加约 10 GB 空闲磁盘（Mathlib 首次下载要几分钟）。">通过 elan 装好 Lean，外加约 10 GB 空闲磁盘（Mathlib 首次下载要几分钟）。</li>
+            <li data-t="agent 跑在你自己机器上、用你自己的模型额度。本站不分文不收费。">agent 跑在你自己机器上、用你自己的模型额度。本站不分文不收费。</li>
+          </ul>
+        </div>
+        <div class="apanel reveal">
+          <h4 data-t="② 生成单题简报">② 生成单题简报</h4>
+          <p data-t="每个问题都有一份纯文本简报：陈述、核心思想、形式化现状、常见误述、该先查的文献、代码地址和提交方式。">每个问题都有一份纯文本简报：陈述、核心思想、形式化现状、常见误述、该先查的文献、代码地址和提交方式。</p>
+          <select id="briefPick" class="sel" style="width:100%;margin-top:6px"></select>
+          <textarea id="briefOut" class="briefout" spellcheck="false" readonly style="margin-top:10px"></textarea>
+          <div class="btns">
+            <button class="btn primary" id="copyBrief" data-t="复制简报">复制简报</button>
+            <button class="btn" id="dlBrief" data-t="下载 .txt">下载 .txt</button>
+            <a class="btn" id="briefLink" target="_blank" rel="noopener" data-t="查看仓库文件">查看仓库文件</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div data-t="© 2026 未解数学问题">© 2026 未解数学问题</div>
+    <div>Ye Zhongsheng</div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="回到顶部">↑</button>
+<div id="toast"></div>
+<div class="mask" id="mask" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script src="data/zh.js"></script>
+<script src="data/community.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="data/en.js"></script>
+<script src="data/levels.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/modules.js"></script>
+<script src="assets/js/fields.js"></script>
+<script src="assets/js/agent.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/community.js"></script>
+<script src="assets/js/community2.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/canvas.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

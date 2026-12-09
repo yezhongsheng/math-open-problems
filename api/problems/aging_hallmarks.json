@@ -1,0 +1,121 @@
+{
+ "id": "aging_hallmarks",
+ "zh": "衰老通路与干预",
+ "en": "Hallmarks of Aging and Their Interventions",
+ "field": "动力系统",
+ "field_en": "Dynamical Systems",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 42,
+ "prize": null,
+ "year": 2013,
+ "proposed_by": "Carlos Lopez-Otin",
+ "proposed_by_zh": "Carlos Lopez-Otin",
+ "statement": {
+  "zh": "区分衰老过程中的驱动性通路与伴随性变化，并判断针对其中任一通路的干预能否在哺乳动物中稳定延缓多器官功能衰退而不引入肿瘤风险。",
+  "en": "Is there a single core pathway driving aging, and can it be reversed?"
+ },
+ "why_it_matters": {
+  "zh": "衰老是多种慢性病共同的危险因素；识别因果通路决定干预策略是延寿还是仅仅延带病生存期。",
+  "en": "If a small set of causal mechanisms drives aging, then targeting them could extend healthspan substantially rather than treating symptoms one at a time."
+ },
+ "key_idea": {
+  "zh": "核心是把高维分子变化压缩为可干预的因果节点，并用表观遗传时钟与功能终点双重读数评估效果。难点在于标志之间存在强耦合，单一通路干预可能被代偿机制抵消；此外生物年龄指标与真实临床结局之间的因果关系尚未建立。",
+  "en": "Hallmark frameworks list genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, deregulated nutrient sensing, mitochondrial dysfunction, cellular senescence, stem cell exhaustion and altered intercellular communication."
+ },
+ "formal_verification": {
+  "zh": "十二项衰老标志是基于文献的综合框架，不是数学定理；动物实验提供部分因果证据，人体试验样本与随访时间有限。表观遗传时钟只有统计验证，尚未被证明是死亡率的充分替代终点。",
+  "en": "Partial interventions have formal or rigorous preclinical backing, most notably the partial reprogramming work; no whole-body rejuvenation has been proven in mammals."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把表观遗传年龄下降等同于寿命延长；时钟读数与临床结局之间的因果联系仍在检验中。",
+  "en": "Animal lifespan extension is not human healthspan extension. Most longevity results do not transfer across species, and healthspan and lifespan are different outcomes."
+ },
+ "reduction_steps": [
+  {
+   "title": "标志归纳",
+   "detail": "建立跨组织的衰老标志框架",
+   "state": "done"
+  },
+  {
+   "title": "因果判别",
+   "detail": "区分驱动通路与伴随变化",
+   "state": "partial"
+  },
+  {
+   "title": "临床验证",
+   "detail": "证明干预可延长健康寿命且安全",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "2013 年 Lopez-Otin 等提出衰老的九项标志，建立跨组织的研究框架。",
+   "2010 年代 Horvath 表观遗传时钟提供以 DNA 甲基化估计生物年龄的量化工具。",
+   "2018 年 Senolytics 类药物治疗在小鼠中清除衰老细胞并改善组织功能。",
+   "2023 年 Cell 发表更新版衰老标志，扩展到十二项，加入自噬失调、慢性炎症与菌群失衡。",
+   "2020 年代多项针对 NAD 前体、mTOR 抑制与炎症通路的临床试验推进到人体阶段。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-03：表观遗传时钟研究给出组织特异的衰老速率估计，但不同时钟对同一干预的效果评估仍不一致。",
+   "2025-09：清除衰老细胞的动物实验在肝与肺纤维化模型中显示功能改善，肿瘤发生风险与免疫微环境变化仍需长期追踪。",
+   "2026-02：mTOR 抑制剂在老年人中的小规模试验报告免疫应答改善，样本量不足以支持延寿结论。",
+   "2026-11：BioBasicsBench 发布，用于检验 AI 读取显微成像与核酸分析等真实湿实验数据；GPT-6 Astra 在最高推理档得分 66.7%，为自动化筛选衰老干预提供工具评估基准。"
+  ],
+  "en": [
+   "2026-10-14: AI-designed proteases and, in the same period, the expansion of protein design to general language models broadened the toolbox for targeting senescent and misfolded proteins.",
+   "Status: senolytics, rapamycin and partial reprogramming each have randomized-trial evidence for specific outcomes, not for systemic rejuvenation.",
+   "Open: whether the hallmarks are causally independent or downstream of a small number of upstream mechanisms."
+  ]
+ },
+ "references": [
+  {
+   "author": "Carlos Lopez-Otin et al.",
+   "title": "The hallmarks of aging",
+   "venue": "Cell 153 (2013)"
+  },
+  {
+   "author": "Carlos Lopez-Otin et al.",
+   "title": "Hallmarks of aging: An expanding universe",
+   "venue": "Cell 186 (2023)"
+  },
+  {
+   "author": "Steve Horvath",
+   "title": "DNA methylation age of human tissues and cell types",
+   "venue": "Genome Biology 11 (2010)"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Hallmarks of aging: An expanding universe",
+   "note": "衰老标志更新至十二项",
+   "url": "",
+   "citation": "Cell 186 (2023)"
+  },
+  {
+   "title": "DNA methylation age of human tissues and cell types",
+   "note": "表观遗传时钟",
+   "url": "",
+   "citation": "Genome Biology 11 (2010)"
+  }
+ ],
+ "code": [
+  {
+   "title": "openai-cookbook",
+   "url": "https://github.com/openai/openai-cookbook",
+   "note": "用于湿实验数据读取与筛选流程的示例"
+  },
+  {
+   "title": "scanpy",
+   "url": "https://github.com/scverse/scanpy",
+   "note": "用于单细胞组学分析与衰老细胞状态识别的库"
+  }
+ ],
+ "brief_text": "problems/aging_hallmarks.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-aging_hallmarks"
+}

@@ -5,7 +5,7 @@ id:            oddperfect
 field:         数论  /  Number Theory
 source:        经典教科书  /  Classical
 status:        未解决  /  Unsolved
-difficulty:    level 21/100  (heuristic, see api/levels.json)
+difficulty:    level 19/100  (heuristic, see api/levels.json)
 proposed:      ancient by 古希腊时期
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/oddperfect.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/oddperfect.json

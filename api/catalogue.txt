@@ -1,78 +1,114 @@
 OPEN PROBLEMS IN MATHEMATICS — CATALOGUE (2026-12-09)
 Source: https://yezhongsheng.github.io/math-open-problems/
 
-[100] riemann        Riemann Hypothesis
+[100] riemann            Riemann Hypothesis
       Proof claimed · pending verification · Number Theory · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/riemann.txt
-[ 96] navier         Navier–Stokes Existence and Smoothness
+[ 97] navier             Navier–Stokes Existence and Smoothness
       Proof claimed · pending verification · Mathematical Physics · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/navier.txt
-[ 92] yangmills      Yang–Mills Existence and Mass Gap
+[ 94] yangmills          Yang–Mills Existence and Mass Gap
       Partially solved · Mathematical Physics · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/yangmills.txt
-[ 88] hodge          Hodge Conjecture
+[ 92] hodge              Hodge Conjecture
       Partially solved · Algebraic Geometry · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/hodge.txt
-[ 83] bsd            Birch and Swinnerton-Dyer Conjecture
+[ 89] bsd                Birch and Swinnerton-Dyer Conjecture
       Partially solved · Algebraic Geometry · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/bsd.txt
-[ 79] abc            ABC Conjecture
+[ 86] abc                ABC Conjecture
       Proof claimed · pending verification · Number Theory · Erdős Problems
       https://yezhongsheng.github.io/math-open-problems/problems/abc.txt
-[ 75] pvsnp          P versus NP
+[ 83] pvsnp              P versus NP
       Unsolved · Theoretical CS · Clay Millennium
       https://yezhongsheng.github.io/math-open-problems/problems/pvsnp.txt
-[ 71] skolem         Skolem's Problem
+[ 81] p_vs_np_equiv      Cryptographic Form of P versus NP and One-Way Functions
+      Unsolved · Theoretical CS · Clay Millennium
+      https://yezhongsheng.github.io/math-open-problems/problems/p_vs_np_equiv.txt
+[ 78] skolem             Skolem's Problem
       Proof claimed · pending verification · Logic & Foundations · Kourovka Notebook
       https://yezhongsheng.github.io/math-open-problems/problems/skolem.txt
-[ 67] continuum      Continuum Hypothesis
+[ 75] continuum          Continuum Hypothesis
       Independently proved · Logic & Foundations · Hilbert's Problems
       https://yezhongsheng.github.io/math-open-problems/problems/continuum.txt
-[ 63] unitdist       Erdős Unit Distance Problem
+[ 72] unitdist           Erdős Unit Distance Problem
       Proof claimed · pending verification · Combinatorics · Erdős Problems
       https://yezhongsheng.github.io/math-open-problems/problems/unitdist.txt
-[ 58] jacobi         Jacobian Conjecture
+[ 69] jacobi             Jacobian Conjecture
       Proof claimed · pending verification · Algebraic Geometry · Smale's 16th
       https://yezhongsheng.github.io/math-open-problems/problems/jacobi.txt
-[ 54] kakeya         Kakeya Conjecture
+[ 67] quantumgravity     Quantum Gravity and the Unification of General Relativity with Quantum Mechanics
+      Unsolved · Mathematical Physics · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/quantumgravity.txt
+[ 64] kakeya             Kakeya Conjecture
       Partially solved · Analysis · Green's 100
       https://yezhongsheng.github.io/math-open-problems/problems/kakeya.txt
-[ 50] hilbert16      Hilbert's 16th Problem
+[ 61] hilbert16          Hilbert's 16th Problem
       Unsolved · Dynamical Systems · Hilbert's Problems
       https://yezhongsheng.github.io/math-open-problems/problems/hilbert16.txt
-[ 46] langlands      Langlands Program
+[ 58] langlands          Langlands Program
       Partially solved · Algebraic Geometry · Community
       https://yezhongsheng.github.io/math-open-problems/problems/langlands.txt
-[ 42] catalanconst   Irrationality of Catalan's Constant
+[ 56] catalanconst       Irrationality of Catalan's Constant
       Proof claimed · pending verification · Analysis · OEIS
       https://yezhongsheng.github.io/math-open-problems/problems/catalanconst.txt
-[ 38] eulerconst     Irrationality of Euler–Mascheroni Constant
+[ 53] consciousness      Neural Correlates of Consciousness
+      Unsolved · Logic & Foundations · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/consciousness.txt
+[ 50] eulerconst         Irrationality of Euler–Mascheroni Constant
       Unsolved · Analysis · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/eulerconst.txt
-[ 33] twin           Twin Prime Conjecture
+[ 47] sealevel           Sea Level Rise and Ice Sheet Tipping Points
+      Partially solved · Analysis · Classical
+      https://yezhongsheng.github.io/math-open-problems/problems/sealevel.txt
+[ 44] kardashev          Interstellar Travel Feasibility and the Kardashev Scale
+      Unsolved · Dynamical Systems · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/kardashev.txt
+[ 42] aging_hallmarks    Hallmarks of Aging and Their Interventions
+      Partially solved · Dynamical Systems · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/aging_hallmarks.txt
+[ 39] twin               Twin Prime Conjecture
       Unsolved · Number Theory · Erdős Problems
       https://yezhongsheng.github.io/math-open-problems/problems/twin.txt
-[ 29] collatz        Collatz Conjecture
+[ 36] collatz            Collatz Conjecture
       Unsolved · Dynamical Systems · Erdős Problems
       https://yezhongsheng.github.io/math-open-problems/problems/collatz.txt
-[ 25] goldbach       Goldbach's Conjecture
+[ 33] hubbard_afm        Antiferromagnetic Order in the Three-Dimensional Hubbard Model
+      Partially solved · Mathematical Physics · Classical
+      https://yezhongsheng.github.io/math-open-problems/problems/hubbard_afm.txt
+[ 31] qec_threshold      Optimal Threshold for Quantum Error Correction
+      Unsolved · Mathematical Physics · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/qec_threshold.txt
+[ 28] proteinfolding     Protein Folding and De Novo Protein Design
+      Partially solved · Mathematical Physics · Classical
+      https://yezhongsheng.github.io/math-open-problems/problems/proteinfolding.txt
+[ 25] goldbach           Goldbach's Conjecture
       Unsolved · Number Theory · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/goldbach.txt
-[ 21] oddperfect     Existence of Odd Perfect Numbers
+[ 22] mechdesign         Computational Tractability of Incentive Compatible Mechanism Design
+      Unsolved · Theoretical CS · Community
+      https://yezhongsheng.github.io/math-open-problems/problems/mechdesign.txt
+[ 19] oddperfect         Existence of Odd Perfect Numbers
       Unsolved · Number Theory · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/oddperfect.txt
-[ 17] cramer         Cramér's Conjecture
+[ 17] cramer             Cramér's Conjecture
       Unsolved · Number Theory · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/cramer.txt
-[ 13] pie            Irrationality of π + e
+[ 14] pie                Irrationality of π + e
       Unsolved · Analysis · Community
       https://yezhongsheng.github.io/math-open-problems/problems/pie.txt
-[  8] erdosstraus    Erdős–Straus Conjecture
+[ 11] causal_id          Causal Identifiability from Observational Data
+      Partially solved · Logic & Foundations · Classical
+      https://yezhongsheng.github.io/math-open-problems/problems/causal_id.txt
+[  8] matrixmult         The Exponent of Matrix Multiplication
+      Unsolved · Combinatorics · Classical
+      https://yezhongsheng.github.io/math-open-problems/problems/matrixmult.txt
+[  6] erdosstraus        Erdős–Straus Conjecture
       Unsolved · Number Theory · Erdős Problems
       https://yezhongsheng.github.io/math-open-problems/problems/erdosstraus.txt
-[  4] mersenne       Infinitude of Mersenne Primes
+[  3] mersenne           Infinitude of Mersenne Primes
       Unsolved · Number Theory · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/mersenne.txt
-[  1] legendre       Legendre's Conjecture
+[  1] legendre           Legendre's Conjecture
       Unsolved · Number Theory · Classical
       https://yezhongsheng.github.io/math-open-problems/problems/legendre.txt

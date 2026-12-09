@@ -1,0 +1,121 @@
+{
+ "id": "hubbard_afm",
+ "zh": "三维 Hubbard 模型反铁磁序",
+ "en": "Antiferromagnetic Order in the Three-Dimensional Hubbard Model",
+ "field": "数学物理",
+ "field_en": "Mathematical Physics",
+ "source": "经典教科书",
+ "source_en": "Classical",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 33,
+ "prize": null,
+ "year": 1963,
+ "proposed_by": "John Hubbard",
+ "proposed_by_zh": "John Hubbard",
+ "statement": {
+  "zh": "确定三维 Hubbard 模型在半填充与有限温度下的奈尔转变温度及其临界指数，并说明掺杂后反铁磁序如何与条纹相、超导相竞争。",
+  "en": "Does the three-dimensional Hubbard model at half-filling exhibit long-range antiferromagnetic order?"
+ },
+ "why_it_matters": {
+  "zh": "Hubbard 模型是强关联电子体系的最小模型；三维情形的严格结论可以为高温超导与磁性材料提供可检验的理论基准。",
+  "en": "It is the canonical model of a correlated electron system and the setting in which the mechanism of high-temperature superconductivity is usually discussed."
+ },
+ "key_idea": {
+  "zh": "核心是把二分格上的粒子空穴对称性转化为自旋算符的相关不等式，从而证明基态长程有序。有限温情形需要控制热涨落并给出临界指数的严格标度律，掺杂后符号问题使量子蒙特卡洛难以直接访问低温区。",
+  "en": "The model is defined by hopping, an on-site repulsion and a lattice; the unsolved step is proving that the ground state carries staggered long-range magnetic order at zero temperature."
+ },
+ "formal_verification": {
+  "zh": "半填充基态的长程反铁磁序有严格的数学证明。有限温转变温度与掺杂相图只有数值证据，低温区域的符号问题使模拟结果无法通过独立方法完全交叉验证。",
+  "en": "Rigorous results exist for the two-dimensional model and for related bounds, but the three-dimensional case at half-filling remains open."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把二维与三维情形混为一谈：三维基态有序已有定理保证，二维有限温情形则受 Mermin-Wagner 类限制。",
+  "en": "Numerical evidence for antiferromagnetism in three dimensions is strong but is not a proof. Reporting \"confirmed\" overstates the status."
+ },
+ "reduction_steps": [
+  {
+   "title": "基态有序",
+   "detail": "证明半填充二分格上的长程反铁磁序",
+   "state": "done"
+  },
+  {
+   "title": "有限温转变",
+   "detail": "确定奈尔温度与临界指数",
+   "state": "partial"
+  },
+  {
+   "title": "掺杂相图",
+   "detail": "解析条纹相与超导相的竞争关系",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1963 年 Hubbard 提出窄能带电子关联模型。",
+   "1989 年 Lieb 证明半填充二分格上 Hubbard 模型基态具有长程反铁磁序。",
+   "1990 年代 Tasaki 等人推广了长程有序的证明到更一般的格点结构。",
+   "2000 年代量子蒙特卡洛给出三维半填充情形的有限温转变温度估计。",
+   "2010 年代掺杂相图的数值研究揭示条纹与反铁磁态的竞争。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-02：改进的辅助场量子蒙特卡洛给出三维半填充 Hubbard 模型奈尔温度的更窄估计区间，并量化了有限尺寸标度误差。",
+   "2025-08：张量网络与量子蒙特卡洛的交叉验证显示，低温临界指数的估计对不同数值方法仍存在系统偏差。",
+   "2026-05：冷原子晶格实验在三维体系中观测到随相互作用强度变化的磁关联长度，为模型参数提供了独立校准。",
+   "2026-12：基态反铁磁有序已有严格证明，但有限温转变温度与掺杂后相图的完整解析仍然缺失。"
+  ],
+  "en": [
+   "2026-10: OpenAI announced a strict existence proof for four-dimensional interacting quantum field theory, reviewed by a David Gross-led panel; it does not settle the Hubbard model.",
+   "Status: the three-dimensional half-filled Hubbard model remains unsolved; the gap between two-dimensional results and three-dimensional ones is unbridged.",
+   "Open: rigorous proof of long-range order at arbitrary interaction strength in three dimensions."
+  ]
+ },
+ "references": [
+  {
+   "author": "John Hubbard",
+   "title": "Electron correlations in narrow energy bands",
+   "venue": "Proceedings of the Royal Society A 276 (1963)"
+  },
+  {
+   "author": "Elliott Lieb",
+   "title": "Two theorems on the Hubbard model",
+   "venue": "Physical Review Letters 62 (1989)"
+  },
+  {
+   "author": "Hal Tasaki",
+   "title": "Long-range order in the Hubbard model",
+   "venue": "Journal of Statistical Physics 63 (1991)"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Two theorems on the Hubbard model",
+   "note": "基态反铁磁有序的严格证明",
+   "url": "",
+   "citation": "Physical Review Letters 62 (1989)"
+  },
+  {
+   "title": "Long-range order in the Hubbard model",
+   "note": "长程有序的推广",
+   "url": "",
+   "citation": "Journal of Statistical Physics 63 (1991)"
+  }
+ ],
+ "code": [
+  {
+   "title": "ALPS",
+   "url": "https://github.com/ALPSCore/ALPS",
+   "note": "用于强关联模型量子蒙特卡洛模拟的开源包"
+  },
+  {
+   "title": "TeNeS",
+   "url": "https://github.com/open-te/tenes",
+   "note": "用于二维张量网络计算的开源程序"
+  }
+ ],
+ "brief_text": "problems/hubbard_afm.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-hubbard_afm"
+}

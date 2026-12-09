@@ -1,30 +1,42 @@
 {
  "generated": "2026-12-09",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "problems": 25,
+ "problems": 37,
  "millennium": 7,
- "events": 17,
- "references": 83,
- "papers": 86,
- "code_repositories": 59,
- "problems_with_formalisation": 25,
- "problems_with_steps": 6,
+ "events": 27,
+ "fields": 8,
+ "disciplines": 6,
+ "references": 126,
+ "papers": 110,
+ "code_repositories": 83,
+ "problems_with_formalisation": 37,
+ "problems_with_steps": 18,
  "status_counts": {
   "claimed": 7,
-  "open": 12,
+  "open": 19,
   "indep": 1,
-  "partial": 5
+  "partial": 10
  },
  "source_counts": {
-  "克雷千禧年": 6,
-  "经典教科书": 6,
+  "克雷千禧年": 7,
+  "经典教科书": 11,
   "Erdős Problems": 5,
   "希尔伯特 23 问题": 2,
-  "社区提出": 2,
+  "社区提出": 8,
   "Green 100 问题": 1,
   "Smale 第 16 问题": 1,
   "OEIS 数列": 1,
   "Kourovka 笔记": 1
+ },
+ "field_counts": {
+  "数论": 9,
+  "动力系统": 4,
+  "逻辑与基础": 4,
+  "分析": 5,
+  "数学物理": 6,
+  "代数几何": 4,
+  "理论计算机": 3,
+  "组合": 2
  },
  "prize_problems": [
   {
@@ -62,6 +74,18 @@
    "zh": "P 对 NP 问题",
    "en": "P versus NP",
    "prize": "100 万美元"
+  },
+  {
+   "id": "quantumgravity",
+   "zh": "量子引力统一理论",
+   "en": "Quantum Gravity and the Unification of General Relativity with Quantum Mechanics",
+   "prize": "菲尔兹奖级别"
+  },
+  {
+   "id": "p_vs_np_equiv",
+   "zh": "密码学形式的 P 与 NP",
+   "en": "Cryptographic Form of P versus NP and One-Way Functions",
+   "prize": "100 万美元"
   }
  ],
  "hardest": [
@@ -71,19 +95,19 @@
   },
   {
    "id": "navier",
-   "level": 96
+   "level": 97
   },
   {
    "id": "yangmills",
-   "level": 92
+   "level": 94
   },
   {
    "id": "hodge",
-   "level": 88
+   "level": 92
   },
   {
    "id": "bsd",
-   "level": 83
+   "level": 89
   }
  ],
  "easiest": [
@@ -93,19 +117,19 @@
   },
   {
    "id": "mersenne",
-   "level": 4
+   "level": 3
   },
   {
    "id": "erdosstraus",
+   "level": 6
+  },
+  {
+   "id": "matrixmult",
    "level": 8
   },
   {
-   "id": "pie",
-   "level": 13
-  },
-  {
-   "id": "cramer",
-   "level": 17
+   "id": "causal_id",
+   "level": 11
   }
  ]
 }

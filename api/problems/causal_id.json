@@ -1,0 +1,121 @@
+{
+ "id": "causal_id",
+ "zh": "观测数据因果可识别性",
+ "en": "Causal Identifiability from Observational Data",
+ "field": "逻辑与基础",
+ "field_en": "Logic & Foundations",
+ "source": "经典教科书",
+ "source_en": "Classical",
+ "status": "partial",
+ "status_en": "Partially solved",
+ "level": 11,
+ "prize": null,
+ "year": 1995,
+ "proposed_by": "Judea Pearl",
+ "proposed_by_zh": "Judea Pearl",
+ "statement": {
+  "zh": "给定含隐变量的因果图与观测分布，判定某个处理效应能否由观测分布唯一确定；若可识别，给出可估计的表达式，并刻画有限样本下的稳定性。",
+  "en": "Which causal effects can be identified from observational data alone, and which require experiments or assumptions?"
+ },
+ "why_it_matters": {
+  "zh": "大量社会科学与医学问题无法随机实验，因果可识别性是决定观察性研究结论是否可信的形式化前提。",
+  "en": "It determines what any observational study, including machine-learning-based ones, can honestly claim, and it is the boundary between correlation and causation in medicine and economics."
+ },
+ "key_idea": {
+  "zh": "do-演算把干预分布的识别化为图上的变量消去问题，完备性定理说明若算法判定不可识别，则不存在任何观测分布函数能确定该效应。主要技术工具是 c-因子分解、hedge 结构与图分离准则；有限样本层面的困难来自图结构不确定性与高维 nuisance 参数估计。",
+  "en": "Identification requires assumptions: no unmeasured confounding, positivity, consistency and correct model specification. Different estimands tolerate different violations, and the front-door and do-calculus criteria formalize which designs suffice."
+ },
+ "formal_verification": {
+  "zh": "半马尔可夫模型上的识别算法有严格完备性证明，属于理论计算机与统计学的扎实结果。实际应用中因果图通常由研究者假设，图错误导致的偏差无法从数据内部检测。",
+  "en": "There is no open conjecture, but the boundary is genuinely unsolved in practice: for a given data-generating process, whether a target causal effect is identifiable is a hard decision problem."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把统计相关性或回归系数当作因果效应；没有可识别性条件与正确的因果图，任何调整估计都可能产生偏差。",
+  "en": "A model that predicts outcomes well is not thereby identifying a causal effect. Predictive accuracy and identifiability are independent properties."
+ },
+ "reduction_steps": [
+  {
+   "title": "识别理论",
+   "detail": "给出完备的可识别性判定算法",
+   "state": "done"
+  },
+  {
+   "title": "估计方法",
+   "detail": "构造高维情形下稳健的估计量",
+   "state": "partial"
+  },
+  {
+   "title": "图结构学习",
+   "detail": "从观测数据可靠恢复因果图",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1995 年 Pearl 提出 do-演算，给出干预分布变换为观测分布的三条规则。",
+   "2003 年前后 Huang 与 Valtorta 等给出若干图类上的完备识别算法。",
+   "2006 年 Shpitser 与 Pearl 提出完全识别算法，证明 do-演算对半马尔可夫模型是完备的。",
+   "2010 年代因果发现算法扩展到含隐变量与选择偏差的场景。",
+   "2020 年代双重稳健估计与合成控制方法把识别理论接入高维统计。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-04：关于缺失数据与选择偏差的研究给出新的可识别性图判据，扩展了 do-演算在非标准数据生成机制下的适用范围。",
+   "2025-10：高维协变量下的双重稳健估计被证明在较弱的稀疏性假设下仍可达到根 n 收敛，前提是识别条件成立。",
+   "2026-03：大语言模型被用于从文献中抽取因果图，评测显示对显式因果陈述的抽取准确率较高，但对隐含假设的还原仍不可靠。",
+   "2026-12：一般半马尔可夫模型的可识别性判定已有完备算法，但从有限样本中稳健选择正确因果图仍无统一解决方案。"
+  ],
+  "en": [
+   "2026-10: The ETH disproof relaxed some conditional hardness assumptions used in lower bounds for related problems, without settling identifiability questions.",
+   "Status: identification theory is mature in structure; practical identification in messy data remains contested.",
+   "Open: principled ways to relax the unmeasured-confounding assumption using negative controls and proxies."
+  ]
+ },
+ "references": [
+  {
+   "author": "Judea Pearl",
+   "title": "Causality: Models, Reasoning, and Inference",
+   "venue": "Cambridge University Press 2000"
+  },
+  {
+   "author": "Ilya Shpitser and Judea Pearl",
+   "title": "Complete Identification Methods for the Causal Hierarchy",
+   "venue": "Journal of Machine Learning Research 9 (2008)"
+  },
+  {
+   "author": "Marco Valtorta et al.",
+   "title": "Causal Discovery and Inference: A Survey",
+   "venue": "ACM Computing Surveys 2021"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Complete Identification Methods for the Causal Hierarchy",
+   "note": "do-演算完备性证明",
+   "url": "",
+   "citation": "Journal of Machine Learning Research 9 (2008)"
+  },
+  {
+   "title": "Causality: Models, Reasoning, and Inference",
+   "note": "因果推断标准教材",
+   "url": "",
+   "citation": "Cambridge University Press 2000"
+  }
+ ],
+ "code": [
+  {
+   "title": "pywhy",
+   "url": "https://github.com/pywhy-ai/pywhy",
+   "note": "因果推断工具生态，含识别与因果发现实现"
+  },
+  {
+   "title": "causal-learn",
+   "url": "https://github.com/causal-learn/causal-learn",
+   "note": "Python 因果发现与因果效应估计库"
+  }
+ ],
+ "brief_text": "problems/causal_id.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-causal_id"
+}

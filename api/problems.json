@@ -2,7 +2,7 @@
  "generated": "2026-12-09",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
  "repository": "https://github.com/yezhongsheng/math-open-problems",
- "count": 25,
+ "count": 37,
  "fields": [
   "数论",
   "动力系统",
@@ -159,7 +159,7 @@
    "source_en": "Erdős Problems",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 33,
+   "level": 39,
    "prize": null,
    "year": 1846,
    "proposed_by": "Alphonse de Polignac",
@@ -206,7 +206,7 @@
    "source_en": "Erdős Problems",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 29,
+   "level": 36,
    "prize": null,
    "year": 1937,
    "proposed_by": "Lothar Collatz",
@@ -263,7 +263,7 @@
    "source_en": "Classical",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 21,
+   "level": 19,
    "prize": null,
    "year": null,
    "proposed_by": "Ancient Greece",
@@ -310,7 +310,7 @@
    "source_en": "Classical",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 4,
+   "level": 3,
    "prize": null,
    "year": 1644,
    "proposed_by": "Marin Mersenne",
@@ -357,7 +357,7 @@
    "source_en": "Erdős Problems",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 79,
+   "level": 86,
    "prize": null,
    "year": 1985,
    "proposed_by": "Joseph Oesterlé / David Masser",
@@ -420,7 +420,7 @@
    "source_en": "Hilbert's Problems",
    "status": "indep",
    "status_en": "Independently proved",
-   "level": 67,
+   "level": 75,
    "prize": null,
    "year": 1900,
    "proposed_by": "David Hilbert (Problem 1)",
@@ -519,7 +519,7 @@
    "source_en": "Classical",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 38,
+   "level": 50,
    "prize": null,
    "year": 1735,
    "proposed_by": "Leonhard Euler",
@@ -571,7 +571,7 @@
    "source_en": "Erdős Problems",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 8,
+   "level": 6,
    "prize": null,
    "year": 1948,
    "proposed_by": "Paul Erdős / Ernst Straus",
@@ -680,7 +680,7 @@
    "source_en": "Clay Millennium",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 96,
+   "level": 97,
    "prize": "100 万美元",
    "year": 1822,
    "proposed_by": "Navier / Stokes",
@@ -743,7 +743,7 @@
    "source_en": "Clay Millennium",
    "status": "partial",
    "status_en": "Partially solved",
-   "level": 92,
+   "level": 94,
    "prize": "100 万美元",
    "year": 1954,
    "proposed_by": "Chen-Ning Yang / Robert Mills",
@@ -806,7 +806,7 @@
    "source_en": "Clay Millennium",
    "status": "partial",
    "status_en": "Partially solved",
-   "level": 88,
+   "level": 92,
    "prize": "100 万美元",
    "year": 1950,
    "proposed_by": "W. V. D. Hodge",
@@ -864,7 +864,7 @@
    "source_en": "Clay Millennium",
    "status": "partial",
    "status_en": "Partially solved",
-   "level": 83,
+   "level": 89,
    "prize": "100 万美元",
    "year": 1965,
    "proposed_by": "Birch / Swinnerton-Dyer",
@@ -922,7 +922,7 @@
    "source_en": "Clay Millennium",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 75,
+   "level": 83,
    "prize": "100 万美元",
    "year": 1971,
    "proposed_by": "Stephen Cook",
@@ -980,7 +980,7 @@
    "source_en": "Hilbert's Problems",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 50,
+   "level": 61,
    "prize": null,
    "year": 1900,
    "proposed_by": "David Hilbert",
@@ -1027,7 +1027,7 @@
    "source_en": "Community",
    "status": "partial",
    "status_en": "Partially solved",
-   "level": 46,
+   "level": 58,
    "prize": null,
    "year": 1967,
    "proposed_by": "Robert Langlands",
@@ -1090,7 +1090,7 @@
    "source_en": "Community",
    "status": "open",
    "status_en": "Unsolved",
-   "level": 13,
+   "level": 14,
    "prize": null,
    "year": null,
    "proposed_by": "Unknown (arises naturally)",
@@ -1142,7 +1142,7 @@
    "source_en": "Erdős Problems",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 63,
+   "level": 72,
    "prize": null,
    "year": 1946,
    "proposed_by": "Paul Erdős",
@@ -1199,7 +1199,7 @@
    "source_en": "Green's 100",
    "status": "partial",
    "status_en": "Partially solved",
-   "level": 54,
+   "level": 64,
    "prize": null,
    "year": 1917,
    "proposed_by": "Soichiro Kakeya",
@@ -1257,7 +1257,7 @@
    "source_en": "Smale's 16th",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 58,
+   "level": 69,
    "prize": null,
    "year": 1939,
    "proposed_by": "Ott-Heinrich Keller",
@@ -1325,7 +1325,7 @@
    "source_en": "OEIS",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 42,
+   "level": 56,
    "prize": null,
    "year": 1865,
    "proposed_by": "Eugène Charles Catalan",
@@ -1383,7 +1383,7 @@
    "source_en": "Kourovka Notebook",
    "status": "claimed",
    "status_en": "Proof claimed · pending verification",
-   "level": 71,
+   "level": 78,
    "prize": null,
    "year": 1930,
    "proposed_by": "Thoralf Skolem",
@@ -1435,6 +1435,558 @@
    "brief": "problems/skolem.txt",
    "json": "api/problems/skolem.json",
    "page": "https://yezhongsheng.github.io/math-open-problems/#p-skolem"
+  },
+  {
+   "id": "quantumgravity",
+   "zh": "量子引力统一理论",
+   "en": "Quantum Gravity and the Unification of General Relativity with Quantum Mechanics",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 67,
+   "prize": "菲尔兹奖级别",
+   "year": 1915,
+   "proposed_by": null,
+   "proposed_by_zh": null,
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Quantum Gravity and the Black Hole Information Paradox",
+     "note": "综述与开放问题清单",
+     "url": "",
+     "citation": "Nature Reviews Physics 2025"
+    },
+    {
+     "title": "Swampland Conjectures and de Sitter Space",
+     "note": "弦论低能约束综述",
+     "url": "",
+     "citation": "arXiv:2205.04801"
+    }
+   ],
+   "code": [
+    {
+     "title": "mathlib4",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "用于形式化微分几何与量子场论片段的 Lean 数学库"
+    },
+    {
+     "title": "sage",
+     "url": "https://github.com/sagemath/sage",
+     "note": "用于张量对称性与引力振幅符号计算的开源系统"
+    }
+   ],
+   "brief": "problems/quantumgravity.txt",
+   "json": "api/problems/quantumgravity.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-quantumgravity"
+  },
+  {
+   "id": "proteinfolding",
+   "zh": "蛋白质折叠与从头设计",
+   "en": "Protein Folding and De Novo Protein Design",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 28,
+   "prize": null,
+   "year": 1961,
+   "proposed_by": "Christian Anfinsen",
+   "proposed_by_zh": "Christian Anfinsen",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Highly accurate protein structure prediction with AlphaFold",
+     "note": "CASP14 突破性结果",
+     "url": "",
+     "citation": "Nature 596 (2021)"
+    },
+    {
+     "title": "De novo design of catalytically active proteases",
+     "note": "两类蛋白酶从头设计",
+     "url": "",
+     "citation": "Nature 2026"
+    }
+   ],
+   "code": [
+    {
+     "title": "AlphaFold",
+     "url": "https://github.com/google-deepmind/alphafold",
+     "note": "DeepMind 开源的结构预测推理代码"
+    },
+    {
+     "title": "RFdiffusion",
+     "url": "https://github.com/bakerlab/RFdiffusion",
+     "note": "Baker 实验室的蛋白质骨架生成与设计工具"
+    }
+   ],
+   "brief": "problems/proteinfolding.txt",
+   "json": "api/problems/proteinfolding.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-proteinfolding"
+  },
+  {
+   "id": "p_vs_np_equiv",
+   "zh": "密码学形式的 P 与 NP",
+   "en": "Cryptographic Form of P versus NP and One-Way Functions",
+   "field": "理论计算机",
+   "field_en": "Theoretical CS",
+   "source": "克雷千禧年",
+   "source_en": "Clay Millennium",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 81,
+   "prize": "100 万美元",
+   "year": 1971,
+   "proposed_by": "Stephen Cook",
+   "proposed_by_zh": "Stephen Cook",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "The Complexity of Theorem-Proving Procedures",
+     "note": "P 与 NP 问题的原始论文",
+     "url": "",
+     "citation": "STOC 1971"
+    },
+    {
+     "title": "A Note on the Existence of One-Way Functions",
+     "note": "单向函数与复杂度分离的关系",
+     "url": "",
+     "citation": "Journal of Computer and System Sciences 1990"
+    }
+   ],
+   "code": [
+    {
+     "title": "mathlib4",
+     "url": "https://github.com/leanprover-community/mathlib4",
+     "note": "复杂度与可计算性定理的形式化基础库"
+    },
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于复现机器辅助证明实验的示例与工具集"
+    }
+   ],
+   "brief": "problems/p_vs_np_equiv.txt",
+   "json": "api/problems/p_vs_np_equiv.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-p_vs_np_equiv"
+  },
+  {
+   "id": "matrixmult",
+   "zh": "矩阵乘法指数 omega",
+   "en": "The Exponent of Matrix Multiplication",
+   "field": "组合",
+   "field_en": "Combinatorics",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 8,
+   "prize": null,
+   "year": 1969,
+   "proposed_by": "Volker Strassen",
+   "proposed_by_zh": "Volker Strassen",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "A Refined Laser Method and Faster Matrix Multiplication",
+     "note": "改进激光方法",
+     "url": "",
+     "citation": "SODA 2021"
+    },
+    {
+     "title": "More Asymptotic Gaps and Barriers for Rings and Semirings",
+     "note": "omega 上界 2.371552 的来源",
+     "url": "",
+     "citation": "arXiv 2024"
+    }
+   ],
+   "code": [
+    {
+     "title": "matrix-mult-benchmarks",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于对比算法实现的公开示例资源"
+    },
+    {
+     "title": "sympy",
+     "url": "https://github.com/sympy/sympy",
+     "note": "用于张量分解与小规模算法符号验证的库"
+    }
+   ],
+   "brief": "problems/matrixmult.txt",
+   "json": "api/problems/matrixmult.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-matrixmult"
+  },
+  {
+   "id": "qec_threshold",
+   "zh": "量子纠错最优阈值",
+   "en": "Optimal Threshold for Quantum Error Correction",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 31,
+   "prize": null,
+   "year": 1996,
+   "proposed_by": "Peter Shor",
+   "proposed_by_zh": "Peter Shor",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Topological quantum memory",
+     "note": "拓扑码与阈值的奠基工作",
+     "url": "",
+     "citation": "Journal of Mathematical Physics 43 (2002)"
+    },
+    {
+     "title": "Quantum error correction below the surface code threshold",
+     "note": "Willow 处理器实验",
+     "url": "",
+     "citation": "Nature 638 (2025)"
+    }
+   ],
+   "code": [
+    {
+     "title": "Cirq",
+     "url": "https://github.com/quantumlib/Cirq",
+     "note": "用于构建纠错线路与阈值模拟的开源框架"
+    },
+    {
+     "title": "Qiskit",
+     "url": "https://github.com/Qiskit/qiskit",
+     "note": "IBM 开源量子计算框架，含稳定子与解码工具"
+    }
+   ],
+   "brief": "problems/qec_threshold.txt",
+   "json": "api/problems/qec_threshold.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-qec_threshold"
+  },
+  {
+   "id": "mechdesign",
+   "zh": "机制设计的可计算性",
+   "en": "Computational Tractability of Incentive Compatible Mechanism Design",
+   "field": "理论计算机",
+   "field_en": "Theoretical CS",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 22,
+   "prize": null,
+   "year": 1960,
+   "proposed_by": "Leonid Hurwicz",
+   "proposed_by_zh": "Leonid Hurwicz",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Algorithmic Mechanism Design",
+     "note": "算法机制设计奠基论文",
+     "url": "",
+     "citation": "Games and Economic Behavior 35 (2001)"
+    },
+    {
+     "title": "The Complexity of Mechanisms",
+     "note": "机制计算复杂度综述",
+     "url": "",
+     "citation": "ACM EC 2005"
+    }
+   ],
+   "code": [
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于自动机制搜索实验的工具示例"
+    },
+    {
+     "title": "cvxpy",
+     "url": "https://github.com/cvxgrp/cvxpy",
+     "note": "用于求解机制设计中的凸优化与线性规划松弛"
+    }
+   ],
+   "brief": "problems/mechdesign.txt",
+   "json": "api/problems/mechdesign.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-mechdesign"
+  },
+  {
+   "id": "consciousness",
+   "zh": "意识的神经相关物",
+   "en": "Neural Correlates of Consciousness",
+   "field": "逻辑与基础",
+   "field_en": "Logic & Foundations",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 53,
+   "prize": null,
+   "year": 1995,
+   "proposed_by": "David Chalmers",
+   "proposed_by_zh": "David Chalmers",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "An adversarial collaboration to test theories of consciousness",
+     "note": "对抗性合作的主要结果",
+     "url": "",
+     "citation": "Nature 2025"
+    },
+    {
+     "title": "Consciousness in humans and nonhuman animals",
+     "note": "意识状态评估综述",
+     "url": "",
+     "citation": "Annual Review of Neuroscience 2022"
+    }
+   ],
+   "code": [
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于分析语言报告与实验文本记录的示例"
+    },
+    {
+     "title": "mne-python",
+     "url": "https://github.com/mne-tools/mne-python",
+     "note": "用于脑电与脑磁数据分析的开源 Python 库"
+    }
+   ],
+   "brief": "problems/consciousness.txt",
+   "json": "api/problems/consciousness.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-consciousness"
+  },
+  {
+   "id": "sealevel",
+   "zh": "海平面升高的临界点",
+   "en": "Sea Level Rise and Ice Sheet Tipping Points",
+   "field": "分析",
+   "field_en": "Analysis",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 47,
+   "prize": null,
+   "year": 1988,
+   "proposed_by": null,
+   "proposed_by_zh": null,
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Contribution of Antarctica to past and future sea-level rise",
+     "note": "冰崖不稳定性机制",
+     "url": "",
+     "citation": "Nature 531 (2016)"
+    },
+    {
+     "title": "Climate Change 2021: The Physical Science Basis",
+     "note": "海平面预测区间",
+     "url": "",
+     "citation": "IPCC AR6 WGI"
+    }
+   ],
+   "code": [
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于气候时序数据处理的公开示例"
+    },
+    {
+     "title": "xarray",
+     "url": "https://github.com/pydata/xarray",
+     "note": "用于多维气候与遥感数据分析的开源库"
+    }
+   ],
+   "brief": "problems/sealevel.txt",
+   "json": "api/problems/sealevel.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-sealevel"
+  },
+  {
+   "id": "hubbard_afm",
+   "zh": "三维 Hubbard 模型反铁磁序",
+   "en": "Antiferromagnetic Order in the Three-Dimensional Hubbard Model",
+   "field": "数学物理",
+   "field_en": "Mathematical Physics",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 33,
+   "prize": null,
+   "year": 1963,
+   "proposed_by": "John Hubbard",
+   "proposed_by_zh": "John Hubbard",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Two theorems on the Hubbard model",
+     "note": "基态反铁磁有序的严格证明",
+     "url": "",
+     "citation": "Physical Review Letters 62 (1989)"
+    },
+    {
+     "title": "Long-range order in the Hubbard model",
+     "note": "长程有序的推广",
+     "url": "",
+     "citation": "Journal of Statistical Physics 63 (1991)"
+    }
+   ],
+   "code": [
+    {
+     "title": "ALPS",
+     "url": "https://github.com/ALPSCore/ALPS",
+     "note": "用于强关联模型量子蒙特卡洛模拟的开源包"
+    },
+    {
+     "title": "TeNeS",
+     "url": "https://github.com/open-te/tenes",
+     "note": "用于二维张量网络计算的开源程序"
+    }
+   ],
+   "brief": "problems/hubbard_afm.txt",
+   "json": "api/problems/hubbard_afm.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-hubbard_afm"
+  },
+  {
+   "id": "kardashev",
+   "zh": "星际航行与时间尺度",
+   "en": "Interstellar Travel Feasibility and the Kardashev Scale",
+   "field": "动力系统",
+   "field_en": "Dynamical Systems",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "open",
+   "status_en": "Unsolved",
+   "level": 44,
+   "prize": null,
+   "year": 1964,
+   "proposed_by": "Nikolai Kardashev",
+   "proposed_by_zh": "Nikolai Kardashev",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Breakthrough Starshot: A Roadmap to Interstellar Flight",
+     "note": "光帆星际任务路线图",
+     "url": "",
+     "citation": "Breakthrough Initiatives 2016"
+    },
+    {
+     "title": "Relativistic limits of photon-driven lightsails",
+     "note": "相对论光帆约束分析",
+     "url": "",
+     "citation": "arXiv 2024"
+    }
+   ],
+   "code": [
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于任务参数扫描与能量预算计算的示例"
+    },
+    {
+     "title": "astropy",
+     "url": "https://github.com/astropy/astropy",
+     "note": "用于天体距离与轨道数据计算的开源库"
+    }
+   ],
+   "brief": "problems/kardashev.txt",
+   "json": "api/problems/kardashev.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-kardashev"
+  },
+  {
+   "id": "aging_hallmarks",
+   "zh": "衰老通路与干预",
+   "en": "Hallmarks of Aging and Their Interventions",
+   "field": "动力系统",
+   "field_en": "Dynamical Systems",
+   "source": "社区提出",
+   "source_en": "Community",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 42,
+   "prize": null,
+   "year": 2013,
+   "proposed_by": "Carlos Lopez-Otin",
+   "proposed_by_zh": "Carlos Lopez-Otin",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Hallmarks of aging: An expanding universe",
+     "note": "衰老标志更新至十二项",
+     "url": "",
+     "citation": "Cell 186 (2023)"
+    },
+    {
+     "title": "DNA methylation age of human tissues and cell types",
+     "note": "表观遗传时钟",
+     "url": "",
+     "citation": "Genome Biology 11 (2010)"
+    }
+   ],
+   "code": [
+    {
+     "title": "openai-cookbook",
+     "url": "https://github.com/openai/openai-cookbook",
+     "note": "用于湿实验数据读取与筛选流程的示例"
+    },
+    {
+     "title": "scanpy",
+     "url": "https://github.com/scverse/scanpy",
+     "note": "用于单细胞组学分析与衰老细胞状态识别的库"
+    }
+   ],
+   "brief": "problems/aging_hallmarks.txt",
+   "json": "api/problems/aging_hallmarks.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-aging_hallmarks"
+  },
+  {
+   "id": "causal_id",
+   "zh": "观测数据因果可识别性",
+   "en": "Causal Identifiability from Observational Data",
+   "field": "逻辑与基础",
+   "field_en": "Logic & Foundations",
+   "source": "经典教科书",
+   "source_en": "Classical",
+   "status": "partial",
+   "status_en": "Partially solved",
+   "level": 11,
+   "prize": null,
+   "year": 1995,
+   "proposed_by": "Judea Pearl",
+   "proposed_by_zh": "Judea Pearl",
+   "has_formalisation": true,
+   "papers": [
+    {
+     "title": "Complete Identification Methods for the Causal Hierarchy",
+     "note": "do-演算完备性证明",
+     "url": "",
+     "citation": "Journal of Machine Learning Research 9 (2008)"
+    },
+    {
+     "title": "Causality: Models, Reasoning, and Inference",
+     "note": "因果推断标准教材",
+     "url": "",
+     "citation": "Cambridge University Press 2000"
+    }
+   ],
+   "code": [
+    {
+     "title": "pywhy",
+     "url": "https://github.com/pywhy-ai/pywhy",
+     "note": "因果推断工具生态，含识别与因果发现实现"
+    },
+    {
+     "title": "causal-learn",
+     "url": "https://github.com/causal-learn/causal-learn",
+     "note": "Python 因果发现与因果效应估计库"
+    }
+   ],
+   "brief": "problems/causal_id.txt",
+   "json": "api/problems/causal_id.json",
+   "page": "https://yezhongsheng.github.io/math-open-problems/#p-causal_id"
   }
  ]
 }

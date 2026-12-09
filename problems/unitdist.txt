@@ -5,7 +5,7 @@ id:            unitdist
 field:         组合  /  Combinatorics
 source:        Erdős Problems  /  Erdős Problems
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 63/100  (heuristic, see api/levels.json)
+difficulty:    level 72/100  (heuristic, see api/levels.json)
 proposed:      1946 by Paul Erdős
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/unitdist.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/unitdist.json

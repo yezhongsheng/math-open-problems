@@ -5,7 +5,7 @@ id:            jacobi
 field:         代数几何  /  Algebraic Geometry
 source:        Smale 第 16 问题  /  Smale's 16th
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 58/100  (heuristic, see api/levels.json)
+difficulty:    level 69/100  (heuristic, see api/levels.json)
 proposed:      1939 by Ott-Heinrich Keller
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/jacobi.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/jacobi.json

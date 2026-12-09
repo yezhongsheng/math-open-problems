@@ -5,7 +5,7 @@ id:            navier
 field:         数学物理  /  Mathematical Physics
 source:        克雷千禧年  /  Clay Millennium
 status:        已宣称证明 · 待验证  /  Proof claimed · pending verification
-difficulty:    level 96/100  (heuristic, see api/levels.json)
+difficulty:    level 97/100  (heuristic, see api/levels.json)
 prize:         100 万美元
 proposed:      1822 by Navier / Stokes
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/navier.txt

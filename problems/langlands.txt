@@ -5,7 +5,7 @@ id:            langlands
 field:         代数几何  /  Algebraic Geometry
 source:        社区提出  /  Community
 status:        部分解决  /  Partially solved
-difficulty:    level 46/100  (heuristic, see api/levels.json)
+difficulty:    level 58/100  (heuristic, see api/levels.json)
 proposed:      1967 by Robert Langlands
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/langlands.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/langlands.json

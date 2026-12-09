@@ -5,7 +5,7 @@ id:            erdosstraus
 field:         数论  /  Number Theory
 source:        Erdős Problems  /  Erdős Problems
 status:        未解决  /  Unsolved
-difficulty:    level 8/100  (heuristic, see api/levels.json)
+difficulty:    level 6/100  (heuristic, see api/levels.json)
 proposed:      1948 by Paul Erdős / Ernst Straus
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/erdosstraus.txt
 json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/erdosstraus.json

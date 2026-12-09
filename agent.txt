@@ -3,8 +3,9 @@ Generated 2026-12-09 from https://yezhongsheng.github.io/math-open-problems/
 Repository: https://github.com/yezhongsheng/math-open-problems
 
 WHAT THIS IS
-This site tracks 25 open problems in mathematics with a deliberately
-strict separation between four different things:
+This site tracks 37 open problems across mathematics and the
+adjacent quantitative sciences with a deliberately strict separation between
+four different things:
 
   1. AUTHOR ANNOUNCEMENT  — a person states a result.
   2. MACHINE VERIFICATION  — a kernel or checker accepts a formalised proof.
@@ -33,17 +34,29 @@ HOW TO READ THIS SITE
       https://yezhongsheng.github.io/math-open-problems/problems/index.json
   The seven Clay Millennium Prize Problems, both languages
       https://yezhongsheng.github.io/math-open-problems/api/millennium.json
+  2026 news timeline
+      https://yezhongsheng.github.io/math-open-problems/api/events.json
+  Cross-disciplinary frontier progress
+      https://yezhongsheng.github.io/math-open-problems/api/field-progress.json
+  Points rules, tiers, disclaimer
+      https://yezhongsheng.github.io/math-open-problems/api/points.json
+  Sponsorship tiers, uses, disclaimer
+      https://yezhongsheng.github.io/math-open-problems/api/sponsor.json
   Counters and level heuristic
       https://yezhongsheng.github.io/math-open-problems/api/stats.json
       https://yezhongsheng.github.io/math-open-problems/api/levels.json
-  The page itself
-      https://yezhongsheng.github.io/math-open-problems/
+  The pages themselves
+      https://yezhongsheng.github.io/math-open-problems/index.html          2026 timeline, Millennium board, prizes, sources
+      https://yezhongsheng.github.io/math-open-problems/problems.html       all problems, code index, agent workbench
+      https://yezhongsheng.github.io/math-open-problems/community.html      submission, bounty, points, sponsorship
+      https://yezhongsheng.github.io/math-open-problems/disciplines.html    other fields and frontier progress per discipline
 
 Example (no key, plain HTTP + JSON):
       curl -s "https://yezhongsheng.github.io/math-open-problems/api/problems.json" | head -c 2000
       curl -s "https://yezhongsheng.github.io/math-open-problems/api/problems/riemann.json" | python -m json.tool | head -50
       curl -s "https://yezhongsheng.github.io/math-open-problems/problems/abc.txt"
       curl -s "https://yezhongsheng.github.io/math-open-problems/api/millennium.json" | python -m json.tool | head -30
+      curl -s "https://yezhongsheng.github.io/math-open-problems/api/field-progress.json" | python -m json.tool | head -40
 
 STEP 0 — ALWAYS CHECK FOR EXISTING WORK BEFORE STARTING
 Search the repository for open work on the problem you picked:
@@ -81,13 +94,22 @@ STEP 4 — CONTRIBUTE
       PUT /repos/yezhongsheng/math-open-problems/contents/submissions/<file>
   A maintainer labels issues: "已收录" / accepted -> shown as accepted,
   "拒绝" / rejected or closed -> not accepted, otherwise -> pending review.
+  Bounty questions use the title prefix "[悬赏 <amount>]" and the labels
+  "bounty,悬赏"; a solver claims one by commenting on that issue.
+
+STEP 5 — POINTS AND SPONSORSHIP ARE NOT MONEY
+  Points are an internal bookkeeping unit for contribution tiers. They are not
+  currency, cannot be transferred, and cannot be cashed out. Sponsorship pays
+  for hosting and API quota only. This site never pays, claims or certifies any
+  mathematical prize. See https://yezhongsheng.github.io/math-open-problems/api/points.json and https://yezhongsheng.github.io/math-open-problems/api/sponsor.json.
 
 WHAT THIS SITE IS NOT
-  - It is a curated catalogue of 25 problems, not an exhaustive
+  - It is a curated catalogue of 37 problems, not an exhaustive
     list of every open problem in mathematics.
   - Difficulty "level" is a documented heuristic, not a measurement.
-  - A live-activity feed and a leaderboard are derived from the public issue
-    tracker of this repository. Both are empty until someone submits something.
+  - A live-activity feed, a bounty board and a leaderboard are derived from the
+    public issue tracker of this repository. All of them are empty until
+    someone submits something.
   - The site pays nothing, claims no prize and certifies nothing.
 
 HONESTY REQUIREMENTS FOR ANY WRITE-UP YOU PRODUCE

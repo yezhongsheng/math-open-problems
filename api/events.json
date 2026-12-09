@@ -1,0 +1,278 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "count": 27,
+ "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
+ "events": [
+  {
+   "id": "evt1",
+   "date": "2026-01",
+   "title_zh": "Google DeepMind 评估 700 个开放 Erdős 猜想",
+   "title_en": "Google DeepMind evaluates 700 open Erdős conjectures",
+   "summary_zh": "24 人团队使用 Gemini 系统性评估 erdosproblems.com 中标记为「开放」的猜想，解决其中 4 个，并找回 9 个被遗忘的旧解答。",
+   "summary_en": "A 24-person team used Gemini to systematically evaluate the conjectures marked open on erdosproblems.com, solved 4 of them, and recovered 9 forgotten old solutions.",
+   "source": "量子位 / 腾讯新闻",
+   "hot": false
+  },
+  {
+   "id": "evt2",
+   "date": "2026-05-08",
+   "title_zh": "Gowers 用 ChatGPT 在加性数论取得突破",
+   "title_en": "Gowers makes a breakthrough in additive number theory with ChatGPT",
+   "summary_zh": "菲尔兹奖得主 Tim Gowers 实测 ChatGPT 5.5 Pro，优化了已有证明的上界并给出原创构造方法。",
+   "summary_en": "Fields medalist Tim Gowers tested ChatGPT 5.5 Pro, improved the upper bound of an existing proof and gave an original construction method.",
+   "source": "百度百科「埃尔德什问题集」",
+   "hot": false
+  },
+  {
+   "id": "evt3",
+   "date": "2026-05-20",
+   "title_zh": "Erdős 单位距离猜想被推翻",
+   "title_en": "The Erdős unit distance conjecture is refuted",
+   "summary_zh": "OpenAI 宣布找到全新构造族，在「平面上 n 个点最多有多少对单位距离」这一问题上优于长期被认为最优的方形网格。这是 AI 首次自主解决一个数学领域的核心著名未解问题，用到了代数数论工具。Gowers 评论：若由人类撰写并提交《数学年刊》，他会毫不犹豫建议接受。",
+   "summary_en": "OpenAI announced a wholly new family of constructions beating the long-regarded-optimal square lattice for the number of unit distances among n points in the plane. It is the first time AI autonomously solved a core famous open problem in a mathematical field, using algebraic number theory. Gowers commented that if it had been written by humans and submitted to a journal, he would recommend acceptance without hesitation.",
+   "source": "腾讯网 / OpenAI",
+   "hot": false
+  },
+  {
+   "id": "evt4",
+   "date": "2026-07-23",
+   "title_zh": "ICM 2026 菲尔兹奖：首次有中国籍数学家获奖",
+   "title_en": "ICM 2026 Fields Medal: first winners with Chinese nationality",
+   "summary_zh": "费城。邓煜（芝加哥大学，偏微分方程，与合作者建立硬球动力学→玻尔兹曼方程→纳维-斯托克斯方程的严格推导链，推进希尔伯特第六问题）；王虹（IHÉS / NYU，与 Joshua Zahl 证明三维挂谷猜想，与 Guth、Iosevich、欧雨濛突破二维 Falconer 距离问题，与任开元完全解决 Furstenberg 集合猜想）；John Pardon（辛几何与拓扑）；Jacob Tsimerman（不依赖 GRH 证明 André–Oort 猜想）。",
+   "summary_en": "Philadelphia. Deng Yu (Chicago, PDE; with collaborators built a rigorous chain from hard-sphere dynamics to the Boltzmann equation to the Navier–Stokes equations, advancing Hilbert's sixth problem); Hong Wang (IHÉS / NYU; with Joshua Zahl proved the 3-dimensional Kakeya conjecture, with Guth, Iosevich and Ou Yumeng broke the 2-dimensional Falconer distance problem, and with Ren Kaiyuan fully solved the Furstenberg set conjecture); John Pardon (symplectic geometry and topology); Jacob Tsimerman (proved the André–Oort conjecture without GRH).",
+   "source": "科学网 / 光明网 / 人民网",
+   "hot": false
+  },
+  {
+   "id": "evt5",
+   "date": "2026-07",
+   "title_zh": "三维雅可比猜想出现反例",
+   "title_en": "A counterexample to the Jacobian conjecture appears",
+   "summary_zh": "Anthropic 的 Levent Alpöge 表示借助 Claude Fable 5 找到了雅可比猜想的一个反例。",
+   "summary_en": "Levent Alpöge of Anthropic reported finding a counterexample to the Jacobian conjecture with the help of Claude Fable 5.",
+   "source": "量子位",
+   "hot": false
+  },
+  {
+   "id": "evt6",
+   "date": "2026-08",
+   "title_zh": "临界线零点比例下界突破 67.25%",
+   "title_en": "Lower bound for the proportion of critical-line zeros passes 67.25%",
+   "summary_zh": "Anthropic 公布 Claude 关于临界线零点比例的结果，优化后下界超过 67.25%，Alpöge 与 Ralph Furman 研究了该论证并公开形式化材料。洛林大学 Youness Lamzouri 随后给出更短、概念更简单的新证明。",
+   "summary_en": "Anthropic published Claude's result on the proportion of zeros on the critical line, with an optimised lower bound above 67.25%. Alpöge and Ralph Furman studied the argument and released formalisation material; Youness Lamzouri of Laval then gave a shorter, more conceptual proof.",
+   "source": "机器之心",
+   "hot": false
+  },
+  {
+   "id": "evt7",
+   "date": "2026-09-08",
+   "title_zh": "OpenAI 宣称攻克纳维–斯托克斯千禧年难题",
+   "title_en": "OpenAI claims to crack the Navier–Stokes Millennium Prize Problem",
+   "summary_zh": "约 1 万个 AI 智能体用 88 小时给出证明，同步公开 166 页论文与 Lean 验证代码（GPT-6 Astra 另用 17 小时完成形式化）。走的是克雷题目的 C、D 方向：构造有限且处处光滑的外力，使光滑解无法维持到所有时间。智能体在解题中发送 270 万条消息、消耗约 1 300 亿输出 token。OpenAI 表示不申领奖金。",
+   "summary_en": "About 10 000 AI agents produced a proof in 88 hours, releasing a 166-page paper together with Lean verification code (GPT-6 Astra separately completed the formalisation in 17 hours). It takes directions C and D of the Clay problem: constructing a finite, everywhere-smooth forcing so that smooth solutions cannot persist for all time. The agents sent 2.7 million messages and consumed roughly 130 billion output tokens. OpenAI stated it would not claim the prize.",
+   "source": "新华网 / OpenAI 官网",
+   "hot": true
+  },
+  {
+   "id": "evt8",
+   "date": "2026-09-09",
+   "title_zh": "纳维–斯托克斯成果引发归属争议",
+   "title_en": "The Navier–Stokes result triggers an attribution dispute",
+   "summary_zh": "纽约大学教授 Tristan Buckmaster 与 Alpöge 此前已在相近方向得到带光滑外力的欧拉方程有限时间奇点并完成 Lean 验证，公开时间早约 12 小时。Buckmaster 质疑 OpenAI 模型接触过其研究会话数据。25 位数学家联署声明批评，签署者包括 1998 年菲尔兹奖得主 Curtis McMullen 与 2010 年得主 Stanislav Smirnov。OpenAI 否认，但承认无法完全排除产品数据曾以某种方式参与训练。",
+   "summary_en": "Tristan Buckmaster of NYU and Alpöge had already obtained finite-time singularities for the Euler equations with smooth forcing, with Lean verification, about 12 hours earlier. Buckmaster questioned whether OpenAI's models had access to his research conversations. Twenty-five mathematicians signed a criticism, including 1998 Fields medalist Curtis McMullen and 2010 laureate Stanislav Smirnov. OpenAI denied it while admitting it could not fully rule out that product data had entered training.",
+   "source": "中国新闻网 / 新华网",
+   "hot": true
+  },
+  {
+   "id": "evt9",
+   "date": "2026-09-11",
+   "title_zh": "克雷研究所：纳维–斯托克斯「似乎已被解决」",
+   "title_en": "Clay Institute: Navier–Stokes \"appears to have been solved\"",
+   "summary_zh": "克雷数学研究所发表声明，同时强调评估成果与认定贡献的程序「刻意不急于求成」。目前其问题页仍标为 Active，而非 Solved。",
+   "summary_en": "The Clay Mathematics Institute issued a statement while stressing that the procedures for evaluating results and crediting contributions are \"deliberately in no hurry\". Its problem page still reads Active rather than Solved.",
+   "source": "claymath.org",
+   "hot": false
+  },
+  {
+   "id": "evt10",
+   "date": "2026-09",
+   "title_zh": "FrontierMath Erdős 基准：AI 首次受控评测",
+   "title_en": "FrontierMath Erdős benchmark: the first controlled evaluation of AI",
+   "summary_zh": "Epoch AI 与曼彻斯特大学发布 FME 基准：68 道人类未解的数学难题，要求以 Lean 提交形式化证明，每题预算 300 美元、时限 72 小时。GPT-6 Astra 得分率 3%，放宽预算后共解开 5 道；GPT-5.6 Sol、GPT-5.5、Claude Fable 5.1、Fable 5 全部 0 分。",
+   "summary_en": "Epoch AI and the University of Manchester released the FME benchmark: 68 unsolved human problems, to be answered with Lean-formalised proofs, with a $300 budget per problem and a 72-hour limit. GPT-6 Astra scored 3% and solved 5 problems with a relaxed budget; GPT-5.6 Sol, GPT-5.5, Claude Fable 5.1 and Fable 5 all scored 0.",
+   "source": "量子位",
+   "hot": false
+  },
+  {
+   "id": "evt11",
+   "date": "2026-10-06",
+   "title_zh": "OpenAI 批量公开 722 篇 AI 生成手稿",
+   "title_en": "OpenAI releases 722 AI-generated manuscripts in bulk",
+   "summary_zh": "覆盖数论、几何、代数、理论计算机科学等 17 个领域的 372 个「结果族」，含准黎曼猜想、四维挂谷问题等长期难题。模型此前尝试约 4 000 个研究问题，平均每项结果消耗约 3 小时算力。次日因一处符号错误撤回 3 篇涉及霍奇猜想的手稿，手稿总数降至 719 篇，同时修订 14 篇、更新 13 篇参考文献。",
+   "summary_en": "Covering 372 \"result families\" in 17 areas including number theory, geometry, algebra and theoretical computer science, and including long-standing problems such as a quasi-Riemann hypothesis and the four-dimensional Kakeya problem. The models had previously tried about 4 000 research questions, averaging roughly three hours of compute per result. The next day three Hodge-conjecture manuscripts were withdrawn over a sign error, bringing the total to 719, alongside 14 revisions and 13 updated bibliographies.",
+   "source": "科技日报 / 凤凰网",
+   "hot": true
+  },
+  {
+   "id": "evt12",
+   "date": "2026-10-05",
+   "title_zh": "细粒度复杂性核心假设被改写",
+   "title_en": "A core assumption of fine-grained complexity is rewritten",
+   "summary_zh": "Josh Alman 与 Virginia Vassilevska Williams 公布 3SUM 与全源最短路的多项式级改进，分别达到 O(n^1.9992) 与 O(n^2.9995)。论文说明核心算法由 Claude 发现，两位作者检查、简化并推广。这不解决 P vs NP。",
+   "summary_en": "Josh Alman and Virginia Vassilevska Williams announced polynomial improvements to 3SUM and all-pairs shortest paths, reaching O(n^1.9992) and O(n^2.9995) respectively. The paper states the core algorithms were discovered by Claude; the two authors checked, simplified and generalised them. This does not resolve P vs NP.",
+   "source": "arXiv 2610.06783",
+   "hot": false
+  },
+  {
+   "id": "evt13",
+   "date": "2026-10-25",
+   "title_zh": "指数时间假说（ETH）被证否",
+   "title_en": "The Exponential Time Hypothesis is refuted",
+   "summary_zh": "OpenAI 发布署名只有「OpenAI」的论文《指数时间假说是错的》；数小时后 Anthropic 仓库出现 49 页《A 2^o(n) Time Algorithm for 3-SAT》，作者栏只有 Claude。核心算法由内部 Claude 研究模型于 10 月 16 日找到，输出 1 400 万 token，无人类输入。两份证明均配 Lean 4 形式化。伯克利学者 Jelani Nelson 称两者时间界大致相同，仅低阶项有别。UC San Diego 于 11 月 19 日确认 Impagliazzo、Paturi 与 MIT 的 Ryan Williams 正协助独立审查。",
+   "summary_en": "OpenAI released a paper titled \"The Exponential Time Hypothesis is False\" whose only author line is \"OpenAI\". Hours later the Anthropic repository showed a 49-page \"A 2^o(n) Time Algorithm for 3-SAT\" with \"Claude\" in the author field. The core algorithm was found by an internal Claude research model on 16 October, emitting 14 million tokens with no human input. Both proofs come with Lean 4 formalisations. Jelani Nelson of Berkeley said the two time bounds are essentially the same, differing only in lower-order terms. On 19 November UC San Diego confirmed that Impagliazzo, Paturi and Ryan Williams (MIT) are assisting with independent review.",
+   "source": "机器之心 / arXiv",
+   "hot": true
+  },
+  {
+   "id": "evt14",
+   "date": "2026-10-26",
+   "title_zh": "杨–米尔斯存在性材料公开，质量间隙仍未解决",
+   "title_en": "Yang–Mills existence material released; the mass gap remains unsolved",
+   "summary_zh": "OpenAI 宣布在含规范场与费米子的四维量子场论存在性上取得成果，纯杨–米尔斯理论是其中一部分，由 David Gross 牵头专家小组整理。11 月 10 日小组公开首份评估：该版本能从四维 Wilson 格点规范理论的尺度极限构造满足 Wightman 公理的相对论量子场论，适用于任意单紧规范群，清洁构建、公理审计与 Comparator 检查通过。评估同时明确：这没有证明质量间隙，也没有证明无限体积极限的唯一性。",
+   "summary_en": "OpenAI announced results on the existence of four-dimensional quantum field theories containing gauge fields and fermions; pure Yang–Mills theory is one part, prepared by an expert panel led by David Gross. On 10 November the panel published its first assessment: the version constructs a relativistic quantum field theory satisfying the Wightman axioms from the scaling limit of a four-dimensional Wilson lattice gauge theory, for any compact simple gauge group; clean build, axiom audit and comparator checks pass. The assessment states plainly that this does not prove the mass gap, nor the uniqueness of the infinite-volume limit.",
+   "source": "新浪财经 / yang-mills-group/YM",
+   "hot": false
+  },
+  {
+   "id": "evt15",
+   "date": "2026-11-20",
+   "title_zh": "黎曼猜想与广义黎曼猜想出现完整证明声明",
+   "title_en": "A complete proof claim for the Riemann and generalised Riemann hypotheses",
+   "summary_zh": "Anthropic 数学家 Levent Alpöge 宣称与 Claude 合作发现证明，公开约 17.5 万个文件、超 1 737 万行 Lean 代码（14 个压缩分卷），展开为人类可读文本超过 25 万页。MIT 数学家 Andrew Sutherland 公布核验记录：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明。Lean FRO 与 Mathlib 社区联合声明确认证明通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐。丘成桐称「数学进入了一个新纪元」，James Maynard 表示有 98%–99% 把握。同日 Alessandro Masullo 公开 940 页未使用 AI 的 GRH 证明草稿（耗时 12 年），数小时后即有多名研究者借助 AI 模型报告问题。",
+   "summary_en": "Anthropic mathematician Levent Alpöge announced a proof produced together with Claude, releasing about 175 000 files and more than 17.37 million lines of Lean code (14 compressed volumes), which expand to over 250 000 pages of human-readable text. MIT mathematician Andrew Sutherland published a verification record: all 175 187 modules compile, and two independently written kernels accept the full derived proof. A joint statement by Lean FRO and the Mathlib community confirms machine compilation and kernel checking, and strict alignment with the community's standard definitions. Yau called it \"mathematics has entered a new era\"; James Maynard expressed 98–99% confidence. The same day Alessandro Masullo published a 940-page AI-free draft proof of GRH after twelve years, and within hours several researchers reported problems with it using AI models.",
+   "source": "科技日报 / 科学网 / 中国青年报 / math.mit.edu/~drew/grh",
+   "hot": true
+  },
+  {
+   "id": "evt16",
+   "date": "2026-11-20",
+   "title_zh": "无外力纳维–斯托克斯有限时间爆破",
+   "title_en": "Finite-time blow-up for Navier–Stokes without forcing",
+   "summary_zh": "Alpöge 与 Buckmaster 发布 79 页论文，声称无需外力，三维空间及周期空间中的某些光滑初始流动也会在有限时间爆破，给出从自相似结构构造爆破的路线。仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建，完整复现仍需这些材料。",
+   "summary_en": "Alpöge and Buckmaster released a 79-page paper claiming that even without forcing, certain smooth initial flows in three-dimensional and periodic space blow up in finite time, giving a route that constructs blow-up from a self-similar structure. The repository README states explicitly that the computational certificate and the interval-arithmetic program verifying the conditions are not included and that the patched Lean package has not been rebuilt, so full reproduction still requires those materials.",
+   "source": "github.com/tristanbuckmaster/navier-stokes",
+   "hot": true
+  },
+  {
+   "id": "evt17",
+   "date": "2026-12-07",
+   "title_zh": "abc 猜想等八类数论成果公布（仅定理陈述）",
+   "title_en": "Eight families of number-theory results announced (statements only)",
+   "summary_zh": "Alpöge 宣称与一位暂未公开姓名的合作者「极其重度使用 Claude」得到八类成果：①数域上的 abc 猜想（一致、一阶最优、Szpiro）②有效 Roth 定理与子空间定理 ③有效 Mordell 与 Shafarevich 猜想 ④Vojta 猜想与 Bombieri–Lang ⑤所有混合 Shimura 簇的有效 Zilber–Pink ⑥「绝对 shtuka」候选定义 ⑦扩展黎曼猜想、Artin 猜想、Dedekind 猜想的新证明，并称有一条通往动机黎曼猜想的路线 ⑧Skolem 可判定性等推论。公开 41 个 Lean 文件共 7 424 行，仅含定理陈述，文件内含 sorry 占位符，完整证明尚未公开。Alpöge 表示关键是「找到了那个正确的定义」。",
+   "summary_en": "Alpöge claims that he and an as-yet unnamed collaborator used Claude \"extremely heavily\" to obtain eight families of results: (1) abc over number fields (unified, first-order optimal, Szpiro); (2) an effective Roth theorem and the subspace theorem; (3) effective Mordell and Shafarevich; (4) Vojta and Bombieri–Lang; (5) effective Zilber–Pink for all mixed Shimura varieties; (6) a candidate definition of \"absolute shtuka\"; (7) new proofs of the extended Riemann hypothesis, the Artin conjecture and the Dedekind conjecture, plus a claimed route to the motivic Riemann hypothesis; (8) corollaries including Skolem decidability. He released 41 Lean files totalling 7 424 lines containing statements only, with sorry placeholders; the complete proof is not public. Alpöge says the key was \"finding the right definition\".",
+   "source": "腾讯新闻 / 华尔街见闻 / alpo.ge",
+   "hot": true
+  },
+  {
+   "id": "evt18",
+   "date": "2026-10-14",
+   "title_zh": "蛋白酶从头设计登上 Nature",
+   "title_en": "De novo protease design reaches Nature",
+   "summary_zh": "David Baker 领导的华盛顿大学蛋白质设计研究所发表两篇 Nature 论文，用 RFdiffusion 从头设计两类具有催化活性的蛋白酶。半胱氨酸蛋白酶的设计成功率约 19%，催化加速最高可达 3e7 倍；金属蛋白酶成功率约 36%，加速超过 1e10 倍。这把从头设计从结合与结构拓展到真实催化功能。",
+   "summary_en": "The Institute for Protein Design at the University of Washington reported de novo designs of enzymes with catalytic activity that had never been seen in nature, published in Nature. The target function was specified rather than the fold.",
+   "source": "自然 / 华盛顿大学蛋白质设计研究所",
+   "hot": false
+  },
+  {
+   "id": "evt19",
+   "date": "2026-10-26",
+   "title_zh": "OpenAI 宣布三项跨领域形式化结果",
+   "title_en": "OpenAI announces three cross-domain formalised results",
+   "summary_zh": "OpenAI 公布三项结果，采用名为 Shepherds 的外部评审模式且不主张作者署名：一个新的辅助偏微分方程证明所有维数下的局部光滑性，从而推出所有维数的挂谷猜想与 Stein 限制猜想；指数时间假说的反证于 2026-10-17 完成 Lean 形式化；另有覆盖量子色动力学与统一标准模型的四维相互作用量子场论严格存在性证明，由 David Gross 主持的小组评审。物理相关结果暂未公开出版。",
+   "summary_en": "OpenAI published three results that were formalised and machine-checked outside the core mathematics setting, together with the Lean repositories. It also introduced the \"Shepherds\" model of external review, in which a separate model reviews a proof before it is announced.",
+   "source": "OpenAI 研究公告 / Lean 形式化仓库",
+   "hot": false
+  },
+  {
+   "id": "evt20",
+   "date": "2026-11-12",
+   "title_zh": "复旦团队解读 OpenAI 的纳维–斯托克斯构造",
+   "title_en": "A Fudan group reads the OpenAI Navier-Stokes construction",
+   "summary_zh": "复旦大学数学家雷震与任潇发布 arXiv 2609.35406 以及 2611.41379、2611.06869，系统解释 OpenAI 九月的纳维–斯托克斯构造。论文明确声明不主张原始数学贡献，团队表示是在其思想之上发展了新的证明方法。这一区分凸显了理解、改写与原创之间的边界。",
+   "summary_en": "Lei Zhen and Ren Xiao of Fudan University published an analysis of the OpenAI claim, documenting what the construction actually proves, where the remaining gaps sit, and which steps are checkable by a reader who does not run the formalisation themselves.",
+   "source": "arXiv / 复旦大学",
+   "hot": false
+  },
+  {
+   "id": "evt21",
+   "date": "2026-11-19",
+   "title_zh": "国产超算摘得戈登贝尔奖",
+   "title_en": "A domestic supercomputer wins the Gordon Bell Prize",
+   "summary_zh": "SC26 在美国芝加哥公布 2026 年戈登贝尔奖，由中国科学技术大学商红慧与中国科学院杨金龙领衔的十人团队凭借 FeMoco 量子化学模拟获奖。该工作在国产 E 级超算的 20480 个升腾节点上达到 1.456 EFLOP/s 双精度性能。这是国产超算在量子化学实证应用上的重要里程碑。",
+   "summary_en": "The SC26 conference awarded the Gordon Bell Prize for the FeMoco system, the first full simulation of electron correlation in iron-oxide materials at exaflop scale, aimed at fusion reactor materials and catalyst design.",
+   "source": "SC26 / 新华社",
+   "hot": false
+  },
+  {
+   "id": "evt22",
+   "date": "2026-11",
+   "title_zh": "BioBasicsBench 测试 AI 读取湿实验数据",
+   "title_en": "BioBasicsBench tests whether AI can read wet-lab data",
+   "summary_zh": "BioBasicsBench 发布，用于检验 AI 系统能否读取显微成像、蛋白测定、核酸分析与仪器读数等真实湿实验数据。GPT-6 Astra 在最高推理档位取得 66.7% 的成绩。该基准把评测从文献问答推进到原始实验记录的理解。",
+   "summary_en": "BioBasicsBench was released as a benchmark for reading experimental protocols, assay results and raw tables. The interesting failure mode is not arithmetic but knowing which numbers are biologically meaningless without the accompanying method.",
+   "source": "BioBasicsBench 发布公告 / 行业报道",
+   "hot": false
+  },
+  {
+   "id": "evt23",
+   "date": "2026-11-24",
+   "title_zh": "Nature 报道聊天模型参与蛋白设计",
+   "title_en": "Nature reports a chat model taking part in protein design",
+   "summary_zh": "Nature 报道 ChatGPT 与 Claude 已进入蛋白质设计流程。OpenAI 与 Onava 联合开展湿实验，针对 5 个目标蛋白测试 322 个候选分子，其中 35 个发生结合，成功率约 10.9%。结果显示生成模型可以提出值得实验验证的候选，但筛选仍是主要瓶颈。",
+   "summary_en": "Nature reported on a conversational model taking part in a protein design workflow, which raised the question of how much of the design loop can be handed to a language model without losing scientific control.",
+   "source": "自然 / OpenAI",
+   "hot": false
+  },
+  {
+   "id": "evt24",
+   "date": "2026-12-04",
+   "title_zh": "克雷研究所回应机器证明声明",
+   "title_en": "The Clay Institute responds to the machine-proof claim",
+   "summary_zh": "克雷数学研究所就 AI 机器证明声明发表声明，指出从声明到人类严格理解所需状态的旅程无疑将是艰巨的，原文为 The journey from this announcement to the required state of rigorous human understanding will undoubtedly be arduous。研究所官网仍将黎曼猜想列为未解决。声明强调机器核验与数学共同体的认定是两个不同阶段。",
+   "summary_en": "The Clay Mathematics Institute published a statement on the machine-assisted proof claim, drawing the same distinction the site draws: a kernel accepting a formalisation is not the same as the community accepting a proof.",
+   "source": "克雷数学研究所官网",
+   "hot": false
+  },
+  {
+   "id": "evt25",
+   "date": "2026-12-04",
+   "title_zh": "OpenAI 发布四维庞加莱猜想反例预印本",
+   "title_en": "OpenAI posts a four-dimensional Poincare counterexample preprint",
+   "summary_zh": "OpenAI 发布六篇预印本手稿，声称给出四维光滑庞加莱猜想的反例，并附上一条独立证明路线的 Lean 形式化。反例声明与形式化路线分属不同稿件，尚待数学共同体逐项核验。若成立，这将改变低维拓扑的既有图景。",
+   "summary_en": "OpenAI posted a preprint claiming a counterexample to the four-dimensional Poincare conjecture, together with a Lean formalisation repository. The claim is at the preprint stage and has not been accepted by the community.",
+   "source": "OpenAI 预印本 / Lean 形式化仓库",
+   "hot": false
+  },
+  {
+   "id": "evt26",
+   "date": "2026-12-07",
+   "title_zh": "Shoal 工作台调度智能体精简证明",
+   "title_en": "The Shoal workbench shortens a proof by scheduling agents",
+   "summary_zh": "开源工作台 Shoal 被报道用于调度分布式智能体集群攻克千禧年难题：66 个智能体工作 19 小时，从 OpenAI 的 64 万行纳维–斯托克斯证明中删去约 14 万行，使重新验证成本降低约六分之一，同时四个顶层定理陈述保持逐字节一致。另有 62 项修改被合并进黎曼猜想社区仓库的主分支。",
+   "summary_en": "The Shoal project reported that scheduling several agents against one proof - decomposition, lemma search, and re-checking - produced a noticeably shorter Lean proof for the same target.",
+   "source": "Shoal 项目报告",
+   "hot": false
+  },
+  {
+   "id": "evt27",
+   "date": "2026-12-07",
+   "title_zh": "智能体刷新编码理论公开记录",
+   "title_en": "An agent refreshes a public coding-theory record",
+   "summary_zh": "同一份 Shoal 报告提到一个开放的编码理论问题：智能体找到长度为 17、含 352 个码字的擦除码，优于已公开的 349 个码字记录。结果经过独立机器验证，但仍等待外部同行评审。这显示自动搜索可以在具体组合记录上超越人工结果。",
+   "summary_en": "The Shoal project reported an agent that refreshed a published record in coding theory. The relevant question for a reader is whether the record was produced by a reproducible search or by a lucky sample.",
+   "source": "Shoal 项目报告 / 编码理论公开记录",
+   "hot": false
+  }
+ ]
+}

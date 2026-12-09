@@ -1,0 +1,127 @@
+==========================================================================
+BRIEF: 蛋白质折叠与从头设计  /  Protein Folding and De Novo Protein Design
+==========================================================================
+id:            proteinfolding
+field:         数学物理  /  Mathematical Physics
+source:        经典教科书  /  Classical
+status:        部分解决  /  Partially solved
+difficulty:    level 28/100  (heuristic, see api/levels.json)
+proposed:      1961 by Christian Anfinsen
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/proteinfolding.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/proteinfolding.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 给定氨基酸序列，能否从物理原理预测其唯一天然构象；反过来，能否从目标功能出发直接设计出可稳定折叠并执行催化或结合任务的全新序列。
+
+[EN] Can we predict protein three-dimensional structure from sequence, and design new functional proteins from scratch?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 结构预测与从头设计决定了对生命分子机器的理解与工程化能力，直接影响药物发现、酶工程与合成生物学。
+
+[EN] Structure prediction is largely solved; de novo design of catalytically active proteins is what now limits synthetic biology and drug discovery.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] 预测侧把折叠视为序列到结构的条件生成问题，利用多序列比对中的共进化信息与端到端几何网络。设计侧反转映射，先生成满足几何与对称性约束的骨架，再反推序列并用能量函数与实验筛选闭环验证。关键难点在于功能位点周围的动态构象集合，而不仅是单个静态结构。
+
+[EN] AlphaFold-style models fold sequences into structures. Design methods such as RFdiffusion generate backbones that satisfy geometric constraints, then binders are screened for catalytic activity.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 结构预测在基准数据集上有大量数值验证，但没有对一般序列收敛到天然构象的数学证明；从头设计的功能由湿实验测定，2026 年两项 Nature 工作的成功率分别约 19% 与 36%。AI 生成序列的可靠性仍需逐条实验确认。
+
+[EN] For folding, the guarantees are statistical, not formal. For design, activity is verified by wet-lab assay rather than proof: the cysteine-protease design set had roughly 19 percent of 69 candidates active, the metalloprotease set about 36 percent of 135.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把 AlphaFold 的成功当作蛋白质折叠问题已被解决；它解决的是有足够同源信息时的结构预测，而非从头热力学推导或任意功能的设计。
+
+[EN] Do not read a successful structure prediction as a solved design problem. Prediction accuracy and catalytic function are different claims, and only the second matters for making a new enzyme.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. 结构预测
+      单链静态结构的近实验精度预测
+  [~] 2. 复合物与动态
+      核酸、配体与柔性构象集合的可靠预测
+  [~] 3. 功能设计
+      从头设计可复用且高活性的催化与结合蛋白
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1961 年 Anfinsen 通过核糖核酸酶的变性与复性实验提出序列决定天然构象的热力学假说。
+  - 1990 年代从头预测方法依赖能量函数与构象搜索，CASP 评测显示对小型蛋白开始可用。
+  - 2021 年 AlphaFold 2 在 CASP14 上达到接近实验精度的结构预测。
+  - 2023 年 RFdiffusion 等扩散模型把设计问题转化为结构生成问题，为全新功能蛋白提供路径。
+  - 2024 年 AlphaFold 3 把预测范围扩展到蛋白与核酸、小分子的复合物。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-02：David Baker 团队发布 RFdiffusion 系列更新，把对称寡聚体与结合蛋白设计整合进统一生成流程，相关预印本在 bioRxiv 公开。
+  - 2025-09：CASP16 评测结果显示，蛋白复合物与配体结合构象的预测精度仍显著低于单链结构，界面与柔性区域是主要误差来源。
+  - 2026-10：14 日华盛顿大学蛋白质设计研究所的两篇 Nature 论文报告用 RFdiffusion 从头设计两类催化性蛋白酶，半胱氨酸蛋白酶设计成功率约 19%、加速可达 3e7 倍，金属蛋白酶成功率约 36%、加速超过 1e10 倍。
+  - 2026-11：BioBasicsBench 发布，检验 AI 系统读取显微成像、蛋白测定与核酸分析等真实湿实验数据的能力；GPT-6 Astra 在最高推理档得到 66.7%。
+  - 2026-11：24 日 Nature 报道 ChatGPT 与 Claude 已参与蛋白设计流程；OpenAI 与 Onava 湿实验对 5 个目标蛋白测试 322 个候选，35 个发生结合，成功率约 10.9%。
+
+  (EN)
+  - 2026-10-14: The Baker lab at the University of Washington published two Nature papers designing two classes of catalytically active proteases with RFdiffusion; cysteine-protease designs accelerated hydrolysis up to 3e7-fold and metalloprotease designs above 1e10-fold.
+  - 2026-11-24: Nature reported that ChatGPT and Claude already participate in protein design; OpenAI with Onava tested 322 candidates against 5 target proteins and 35 bound, about 10.9 percent.
+  - 2026-11: BioBasicsBench was released to test whether AI can read real wet-lab data; GPT-6 Astra scored 66.7 percent at maximum reasoning effort.
+  - Status: design works for narrow well-specified targets; general catalytic design is unsolved.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Christian Anfinsen — Principles that Govern the Folding of Protein Chains  ·  Science 181 (1973)
+  * John Jumper et al. — Highly accurate protein structure prediction with AlphaFold  ·  Nature 596 (2021)
+  * John Jumper et al. — Accurate structure prediction of biomolecular interactions with AlphaFold 3  ·  Nature 630 (2024)
+  * David Baker et al. — De novo design of catalytically active proteases  ·  Nature 2026
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Highly accurate protein structure prediction with AlphaFold — CASP14 突破性结果
+      (cited in Nature 596 (2021))
+    * De novo design of catalytically active proteases — 两类蛋白酶从头设计
+      (cited in Nature 2026)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * AlphaFold
+    https://github.com/google-deepmind/alphafold
+    DeepMind 开源的结构预测推理代码
+  * RFdiffusion
+    https://github.com/bakerlab/RFdiffusion
+    Baker 实验室的蛋白质骨架生成与设计工具
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"proteinfolding\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 蛋白质折叠与从头设计 / Protein Folding and De Novo Protein Design
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/proteinfolding-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

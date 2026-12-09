@@ -1,0 +1,126 @@
+{
+ "id": "qec_threshold",
+ "zh": "量子纠错最优阈值",
+ "en": "Optimal Threshold for Quantum Error Correction",
+ "field": "数学物理",
+ "field_en": "Mathematical Physics",
+ "source": "社区提出",
+ "source_en": "Community",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 31,
+ "prize": null,
+ "year": 1996,
+ "proposed_by": "Peter Shor",
+ "proposed_by_zh": "Peter Shor",
+ "statement": {
+  "zh": "在给定噪声模型与门集下，求使任意长量子线路可被任意精度容错模拟的物理错误率上确界，并证明该阈值对码族与解码器是最优的。",
+  "en": "What is the exact threshold of fault-tolerant quantum error correction, and which codes attain it?"
+ },
+ "why_it_matters": {
+  "zh": "阈值决定容错量子计算的可行性边界；精确阈值及其证明能把硬件目标从经验指标变为可判定的理论条件。",
+  "en": "Below threshold, arbitrarily long computation is possible in principle; above it, error correction fails and quantum advantage cannot be sustained."
+ },
+ "key_idea": {
+  "zh": "阈值定理把物理错误率足够低时的任意长计算化为可证明可靠的逻辑操作，证明依赖级联编码或拓扑码的层级结构。最优阈值问题要求在给定噪声与门集上同时给出上界与可达构造，涉及统计物理中的相变类比、解码算法复杂度以及关联噪声的严格建模。",
+  "en": "Thresholds are determined by competition between the code distance (which suppresses errors) and the overhead of syndrome extraction (which introduces new errors). Surface codes give a concrete threshold; color codes and other families may do better."
+ },
+ "formal_verification": {
+  "zh": "容错阈值定理在随机独立噪声假设下有严格证明，但具体码族的最优阈值未被证明。数值阈值来自蒙特卡洛模拟，实验验证限于有限码距，无法直接外推到任意长计算。",
+  "en": "Thresholds are established by statistical-mechanical analysis under a cell-local noise model, not by proof for arbitrary noise. Rigorous results exist for specific models but the constants are not tight."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把某个实验低于表面码阈值解读为容错量子计算已经实现；实验只显示有限距离下的错误抑制趋势。",
+  "en": "Theorized thresholds assume idealized local noise. Real devices have correlated and leakage errors, so the practical threshold is strictly below the theoretical one."
+ },
+ "reduction_steps": [
+  {
+   "title": "阈值定理",
+   "detail": "在独立噪声下证明容错可行性",
+   "state": "done"
+  },
+  {
+   "title": "数值估计",
+   "detail": "在具体码族与噪声模型下计算阈值",
+   "state": "partial"
+  },
+  {
+   "title": "最优性证明",
+   "detail": "给出阈值上确界的严格刻画",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1995 年 Shor 提出九量子比特纠错码，证明单比特错误可被纠正。",
+   "1996 年 Steane 给出七量子比特码，Shor 进一步证明容错阈值定理。",
+   "2000 年代拓扑码与表面码被提出，电路级噪声下的阈值估计落在百分之一量级。",
+   "2023 年 Google Quantum AI 展示距离递增的表面码错误抑制，验证距离越大逻辑错误率越低的趋势。",
+   "2024 年 Google 的 Willow 处理器在距离七表面码上报告逻辑错误随码距增加而指数下降。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-02：微软与 Quantinuum 报告多个高保真逻辑量子比特实验，逻辑错误率比对应物理门低约一个数量级，显示阈值以下运行的可行性。",
+   "2025-07：中性原子阵列实验实现百比特级纠错编码与并行稳定子测量，物理门保真度与阈值估计之间的差距继续缩小。",
+   "2026-05：表面码阈值在不同噪声模型下的数值估计集中在 0.5% 至 1% 区间，泄漏错误与关联噪声仍会显著改变结论。",
+   "2026-11：公开文献尚未给出任一噪声模型下量子纠错最优阈值的严格数学证明，所有已知数值都来自有限规模模拟与实验外推。"
+  ],
+  "en": [
+   "2026-11: Quantum information remains among the fields where frontier labs publish machine-checked formalizations alongside the physics.",
+   "Status: the surface-code threshold of roughly 1 percent remains the practical reference; higher-threshold families are actively researched.",
+   "Open: thresholds under biased, correlated, and non-Markovian noise."
+  ]
+ },
+ "references": [
+  {
+   "author": "Peter Shor",
+   "title": "Scheme for reducing decoherence in quantum computer memory",
+   "venue": "Physical Review A 52 (1995)"
+  },
+  {
+   "author": "Andrew Steane",
+   "title": "Error correcting quantum code",
+   "venue": "Physical Review Letters 77 (1996)"
+  },
+  {
+   "author": "Dennis, Kitaev, Landahl and Preskill",
+   "title": "Topological quantum memory",
+   "venue": "Journal of Mathematical Physics 43 (2002)"
+  },
+  {
+   "author": "Google Quantum AI",
+   "title": "Quantum error correction below the surface code threshold",
+   "venue": "Nature 638 (2025)"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Topological quantum memory",
+   "note": "拓扑码与阈值的奠基工作",
+   "url": "",
+   "citation": "Journal of Mathematical Physics 43 (2002)"
+  },
+  {
+   "title": "Quantum error correction below the surface code threshold",
+   "note": "Willow 处理器实验",
+   "url": "",
+   "citation": "Nature 638 (2025)"
+  }
+ ],
+ "code": [
+  {
+   "title": "Cirq",
+   "url": "https://github.com/quantumlib/Cirq",
+   "note": "用于构建纠错线路与阈值模拟的开源框架"
+  },
+  {
+   "title": "Qiskit",
+   "url": "https://github.com/Qiskit/qiskit",
+   "note": "IBM 开源量子计算框架，含稳定子与解码工具"
+  }
+ ],
+ "brief_text": "problems/qec_threshold.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-qec_threshold"
+}

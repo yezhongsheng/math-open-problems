@@ -1,0 +1,127 @@
+{
+ "id": "p_vs_np_equiv",
+ "zh": "密码学形式的 P 与 NP",
+ "en": "Cryptographic Form of P versus NP and One-Way Functions",
+ "field": "理论计算机",
+ "field_en": "Theoretical CS",
+ "source": "克雷千禧年",
+ "source_en": "Clay Millennium",
+ "status": "open",
+ "status_en": "Unsolved",
+ "level": 81,
+ "prize": "100 万美元",
+ "year": 1971,
+ "proposed_by": "Stephen Cook",
+ "proposed_by_zh": "Stephen Cook",
+ "statement": {
+  "zh": "证明或否定存在多项式时间可计算、但对任意多项式时间算法都难以求逆的单向函数，并确定这一存在性与 P 不等于 NP 之间的精确逻辑关系。",
+  "en": "Do one-way functions exist? Equivalently, is cryptography possible at all under standard computational assumptions?"
+ },
+ "why_it_matters": {
+  "zh": "单向函数是现代密码学的根基；它的存在性等价于 NP 中存在不能用多项式时间求逆的问题，是把复杂度分离转化为可验证密码构造的关键。",
+  "en": "One-way functions are the foundation of nearly all public-key cryptography. If they do not exist, most current protocols break; if they do, provable security becomes achievable."
+ },
+ "key_idea": {
+  "zh": "若单向函数存在，则 P 不等于 NP 直接成立，因为 NP 中的逆解搜索无法多项式完成。反方向至今未知：可能存在 P 不等于 NP 但所有多项式可计算函数都可被高效求逆的世界。证明路径主要依赖电路下界、伪随机性与自然证明屏障的绕行，后者说明许多常见证明技术不可能奏效。",
+  "en": "One-way functions are functions that are easy to compute but hard to invert. The cryptographic form of P versus NP asks whether distributive one-way functions exist, which is weaker than P versus NP itself."
+ },
+ "formal_verification": {
+  "zh": "不存在对单向函数存在性的证明或否证；所有实际密码方案的安全性都建立在未经证明的复杂度假设上。2026 年围绕指数时间假说的机器形式化工作针对的是另一个复杂度命题，不能替代 P 与 NP 的解决。",
+  "en": "No proof either way. The 2026 disproof of the Exponential Time Hypothesis changed the complexity-theoretic landscape but does not settle one-way functions."
+ },
+ "pitfalls": {
+  "zh": "最常见的误解是把某个加密方案未被攻破当作 P 不等于 NP 的证据；经验安全与数学证明属于完全不同的层次。",
+  "en": "The ETH disproof is routinely reported as a solution to P versus NP. It is not. ETH was an assumption about fine-grained complexity, and its failure does not imply P equals NP."
+ },
+ "reduction_steps": [
+  {
+   "title": "归约链",
+   "detail": "建立单向函数与各类密码原语的等价关系",
+   "state": "done"
+  },
+  {
+   "title": "电路下界",
+   "detail": "突破自然证明屏障得到一般电路下界",
+   "state": "open"
+  },
+  {
+   "title": "分离结论",
+   "detail": "证明或否证 P 与 NP 的分离",
+   "state": "open"
+  }
+ ],
+ "history": {
+  "zh": [
+   "1971 年 Cook 证明布尔可满足性问题是 NP 完备的，确立 P 与 NP 问题的正式表述。",
+   "1973 年 Levin 独立提出类似的完备性概念。",
+   "1980 年代 Goldreich、Micali 与 Rackoff 把单向函数定义为伪随机生成与零知识证明的基础。",
+   "1990 年代出现单向函数存在性若成立则可构造伪随机函数与加密方案的完整归约链。",
+   "2024 年 NIST 发布后量子密码标准 FIPS 203、204 与 205，把格问题难度的假设工程化。"
+  ],
+  "en": []
+ },
+ "latest": {
+  "zh": [
+   "2025-03：NIST 后量子密码标准化进入迁移实施阶段，FIPS 203 的 ML-KEM 成为首选密钥封装方案，其安全性依赖模块格上的困难假设而非已证明的单向函数存在性。",
+   "2025-10：格密码研究给出对部分参数集的改进攻击，促使多个实现上调维数参数，说明基于假设的安全边际需要持续复核。",
+   "2026-10：17 日一个声称反驳指数时间假说的证明完成 Lean 形式化；26 日 OpenAI 对外宣布该项及其他两项结果，采用 Shepherds 外部评审模式且不主张作者署名。",
+   "2026-12：04 日克雷数学研究所重申 P 与 NP 问题仍未解决，并提醒机器证明声明到人类严格理解之间仍有很长的路。"
+  ],
+  "en": [
+   "2026-10-25: OpenAI published a paper titled \"The Exponential Time Hypothesis is false\", and Anthropic released a 49-page A 2^o(n) time algorithm for 3-SAT whose author line reads only \"Claude\"; both carry Lean 4 formalizations.",
+   "2026-11-19: UC San Diego confirmed that Impagliazzo, Paturi and Ryan Williams are assisting with independent review, explicitly without endorsing the claim.",
+   "2026-10-05: Josh Alman and Virginia Vassilevska Williams improved 3SUM to O(n^1.9992) and APSP to O(n^2.9995), with the core algorithms discovered by Claude.",
+   "Status: one-way functions remain open."
+  ]
+ },
+ "references": [
+  {
+   "author": "Stephen Cook",
+   "title": "The Complexity of Theorem-Proving Procedures",
+   "venue": "STOC 1971"
+  },
+  {
+   "author": "Leonid Levin",
+   "title": "Universal sequential search problems",
+   "venue": "Problems of Information Transmission 9 (1973)"
+  },
+  {
+   "author": "Oded Goldreich",
+   "title": "The Foundations of Cryptography",
+   "venue": "Cambridge University Press 2001"
+  },
+  {
+   "author": "NIST",
+   "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Standard",
+   "venue": "NIST 2024"
+  }
+ ],
+ "papers": [
+  {
+   "title": "The Complexity of Theorem-Proving Procedures",
+   "note": "P 与 NP 问题的原始论文",
+   "url": "",
+   "citation": "STOC 1971"
+  },
+  {
+   "title": "A Note on the Existence of One-Way Functions",
+   "note": "单向函数与复杂度分离的关系",
+   "url": "",
+   "citation": "Journal of Computer and System Sciences 1990"
+  }
+ ],
+ "code": [
+  {
+   "title": "mathlib4",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "note": "复杂度与可计算性定理的形式化基础库"
+  },
+  {
+   "title": "openai-cookbook",
+   "url": "https://github.com/openai/openai-cookbook",
+   "note": "用于复现机器辅助证明实验的示例与工具集"
+  }
+ ],
+ "brief_text": "problems/p_vs_np_equiv.txt",
+ "page": "https://yezhongsheng.github.io/math-open-problems/#p-p_vs_np_equiv"
+}

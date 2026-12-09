@@ -1,0 +1,117 @@
+{
+ "generated": "2026-12-09",
+ "site": "https://yezhongsheng.github.io/math-open-problems/",
+ "note_zh": "赞助仅用于支付本站的运行成本。本站不分文不抽成，不参与任何数学奖金的分配，也不代表对赞助者学术观点的认可。",
+ "note_en": "Sponsorship only pays for the running cost of this site. The site takes no cut, takes no part in distributing any mathematical prize money, and does not endorse a sponsor's scholarly views.",
+ "tiers": [
+  {
+   "key": "platinum",
+   "zh": "铂金赞助",
+   "en": "Platinum",
+   "amount": "¥2000 / 年",
+   "amount_en": "$280 / year",
+   "icon": "◆",
+   "perks_zh": [
+    "首页致谢区铭牌",
+    "仓库 README 署名",
+    "优先响应功能需求",
+    "年度进展报告 PDF"
+   ],
+   "perks_en": [
+    "Named plaque on the acknowledgements wall",
+    "Credit in the repository README",
+    "Priority response to feature requests",
+    "Annual progress report (PDF)"
+   ]
+  },
+  {
+   "key": "gold",
+   "zh": "黄金赞助",
+   "en": "Gold",
+   "amount": "¥600 / 年",
+   "amount_en": "$85 / year",
+   "icon": "◇",
+   "perks_zh": [
+    "首页致谢区列出",
+    "仓库 README 署名",
+    "进展邮件简报"
+   ],
+   "perks_en": [
+    "Listed on the acknowledgements wall",
+    "Credit in the repository README",
+    "Progress newsletter"
+   ]
+  },
+  {
+   "key": "silver",
+   "zh": "白银赞助",
+   "en": "Silver",
+   "amount": "¥200 / 年",
+   "amount_en": "$28 / year",
+   "icon": "●",
+   "perks_zh": [
+    "首页致谢区列出",
+    "进展邮件简报"
+   ],
+   "perks_en": [
+    "Listed on the acknowledgements wall",
+    "Progress newsletter"
+   ]
+  },
+  {
+   "key": "bronze",
+   "zh": "青铜赞助",
+   "en": "Bronze",
+   "amount": "¥50 / 年",
+   "amount_en": "$7 / year",
+   "icon": "○",
+   "perks_zh": [
+    "进展邮件简报"
+   ],
+   "perks_en": [
+    "Progress newsletter"
+   ]
+  }
+ ],
+ "uses": [
+  {
+   "zh": "静态托管与域名",
+   "en": "Hosting and domain",
+   "icon": "🌐"
+  },
+  {
+   "zh": "GitHub API 额度（匿名调用每 IP 每小时 60 次，赞助可提升缓存与镜像）",
+   "en": "GitHub API quota",
+   "icon": "🔑"
+  },
+  {
+   "zh": "形式化验证的算力（Lean 编译与复现）",
+   "en": "Compute for formal verification",
+   "icon": "⚙️"
+  },
+  {
+   "zh": "agent 端点的带宽与镜像",
+   "en": "Bandwidth for agent endpoints",
+   "icon": "📦"
+  }
+ ],
+ "bounty": {
+  "titlePattern": "[悬赏 <金额>] <问题标题>",
+  "labels": [
+   "bounty",
+   "悬赏"
+  ],
+  "solvedLabels": [
+   "悬赏已解答",
+   "bounty answered",
+   "已解决",
+   "solved"
+  ],
+  "note": "悬赏以 GitHub Issue 承载。提问人出赏金，回答人可认领，维护者核实后结算积分。赏金由提问人直接支付给解答人，本站不经手资金。",
+  "noteEn": "Bounties are carried by GitHub Issues. The asker pays the solver directly; this site never handles money."
+ },
+ "disclaimer": {
+  "zh": "赞助仅用于支付本站的运行成本。本站不分文不抽成，不参与任何数学奖金的分配，也不代表对赞助者学术观点的认可。积分不是货币，不可提现或转让。",
+  "en": "Sponsorship only pays for the running cost of this site. The site takes no cut, takes no part in distributing any mathematical prize money, and does not endorse a sponsor's scholarly views. Points are not money and cannot be cashed out or transferred."
+ }
+}

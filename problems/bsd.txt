@@ -5,7 +5,7 @@ id:            bsd
 field:         代数几何  /  Algebraic Geometry
 source:        克雷千禧年  /  Clay Millennium
 status:        部分解决  /  Partially solved
-difficulty:    level 83/100  (heuristic, see api/levels.json)
+difficulty:    level 89/100  (heuristic, see api/levels.json)
 prize:         100 万美元
 proposed:      1965 by Birch / Swinnerton-Dyer
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/bsd.txt

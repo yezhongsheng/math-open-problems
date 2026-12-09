@@ -1,0 +1,124 @@
+==========================================================================
+BRIEF: 观测数据因果可识别性  /  Causal Identifiability from Observational Data
+==========================================================================
+id:            causal_id
+field:         逻辑与基础  /  Logic & Foundations
+source:        经典教科书  /  Classical
+status:        部分解决  /  Partially solved
+difficulty:    level 11/100  (heuristic, see api/levels.json)
+proposed:      1995 by Judea Pearl
+brief url:     https://yezhongsheng.github.io/math-open-problems/problems/causal_id.txt
+json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/causal_id.json
+
+--------------------------------------------------------------------------
+1. STATEMENT / 问题陈述
+--------------------------------------------------------------------------
+[ZH] 给定含隐变量的因果图与观测分布，判定某个处理效应能否由观测分布唯一确定；若可识别，给出可估计的表达式，并刻画有限样本下的稳定性。
+
+[EN] Which causal effects can be identified from observational data alone, and which require experiments or assumptions?
+
+--------------------------------------------------------------------------
+2. WHY IT MATTERS / 为什么重要
+--------------------------------------------------------------------------
+[ZH] 大量社会科学与医学问题无法随机实验，因果可识别性是决定观察性研究结论是否可信的形式化前提。
+
+[EN] It determines what any observational study, including machine-learning-based ones, can honestly claim, and it is the boundary between correlation and causation in medicine and economics.
+
+--------------------------------------------------------------------------
+3. KEY IDEA / 简要思想
+--------------------------------------------------------------------------
+[ZH] do-演算把干预分布的识别化为图上的变量消去问题，完备性定理说明若算法判定不可识别，则不存在任何观测分布函数能确定该效应。主要技术工具是 c-因子分解、hedge 结构与图分离准则；有限样本层面的困难来自图结构不确定性与高维 nuisance 参数估计。
+
+[EN] Identification requires assumptions: no unmeasured confounding, positivity, consistency and correct model specification. Different estimands tolerate different violations, and the front-door and do-calculus criteria formalize which designs suffice.
+
+--------------------------------------------------------------------------
+4. FORMAL VERIFICATION STATUS / 形式化验证细节
+--------------------------------------------------------------------------
+[ZH] 半马尔可夫模型上的识别算法有严格完备性证明，属于理论计算机与统计学的扎实结果。实际应用中因果图通常由研究者假设，图错误导致的偏差无法从数据内部检测。
+
+[EN] There is no open conjecture, but the boundary is genuinely unsolved in practice: for a given data-generating process, whether a target causal effect is identifiable is a hard decision problem.
+
+--------------------------------------------------------------------------
+5. COMMON MISSTATEMENTS AND PITFALLS / 常见误述与陷阱
+--------------------------------------------------------------------------
+[ZH] 最常见的误解是把统计相关性或回归系数当作因果效应；没有可识别性条件与正确的因果图，任何调整估计都可能产生偏差。
+
+[EN] A model that predicts outcomes well is not thereby identifying a causal effect. Predictive accuracy and identifiability are independent properties.
+
+--------------------------------------------------------------------------
+6. REDUCTION STEPS / 拆解步骤
+--------------------------------------------------------------------------
+  [x] 1. 识别理论
+      给出完备的可识别性判定算法
+  [~] 2. 估计方法
+      构造高维情形下稳健的估计量
+  [ ] 3. 图结构学习
+      从观测数据可靠恢复因果图
+
+--------------------------------------------------------------------------
+7. HISTORICAL PROGRESS / 历史进展
+--------------------------------------------------------------------------
+  - 1995 年 Pearl 提出 do-演算，给出干预分布变换为观测分布的三条规则。
+  - 2003 年前后 Huang 与 Valtorta 等给出若干图类上的完备识别算法。
+  - 2006 年 Shpitser 与 Pearl 提出完全识别算法，证明 do-演算对半马尔可夫模型是完备的。
+  - 2010 年代因果发现算法扩展到含隐变量与选择偏差的场景。
+  - 2020 年代双重稳健估计与合成控制方法把识别理论接入高维统计。
+
+--------------------------------------------------------------------------
+8. LATEST PROGRESS / 最新进展
+--------------------------------------------------------------------------
+  - 2025-04：关于缺失数据与选择偏差的研究给出新的可识别性图判据，扩展了 do-演算在非标准数据生成机制下的适用范围。
+  - 2025-10：高维协变量下的双重稳健估计被证明在较弱的稀疏性假设下仍可达到根 n 收敛，前提是识别条件成立。
+  - 2026-03：大语言模型被用于从文献中抽取因果图，评测显示对显式因果陈述的抽取准确率较高，但对隐含假设的还原仍不可靠。
+  - 2026-12：一般半马尔可夫模型的可识别性判定已有完备算法，但从有限样本中稳健选择正确因果图仍无统一解决方案。
+
+  (EN)
+  - 2026-10: The ETH disproof relaxed some conditional hardness assumptions used in lower bounds for related problems, without settling identifiability questions.
+  - Status: identification theory is mature in structure; practical identification in messy data remains contested.
+  - Open: principled ways to relax the unmeasured-confounding assumption using negative controls and proxies.
+
+--------------------------------------------------------------------------
+9. CLASSICAL REFERENCES / 参考文献
+--------------------------------------------------------------------------
+  * Judea Pearl — Causality: Models, Reasoning, and Inference  ·  Cambridge University Press 2000
+  * Ilya Shpitser and Judea Pearl — Complete Identification Methods for the Causal Hierarchy  ·  Journal of Machine Learning Research 9 (2008)
+  * Marco Valtorta et al. — Causal Discovery and Inference: A Survey  ·  ACM Computing Surveys 2021
+
+--------------------------------------------------------------------------
+10. CHECK THESE FIRST / 先查这些地方
+--------------------------------------------------------------------------
+  Papers and primary sources:
+    * Complete Identification Methods for the Causal Hierarchy — do-演算完备性证明
+      (cited in Journal of Machine Learning Research 9 (2008))
+    * Causality: Models, Reasoning, and Inference — 因果推断标准教材
+      (cited in Cambridge University Press 2000)
+  Community trackers:
+    * https://www.erdosproblems.com/
+    * https://www.unsolvedmath.com/
+    * https://github.com/yezhongsheng/math-open-problems/issues
+
+--------------------------------------------------------------------------
+11. CODE / 代码仓库
+--------------------------------------------------------------------------
+  * pywhy
+    https://github.com/pywhy-ai/pywhy
+    因果推断工具生态，含识别与因果发现实现
+  * causal-learn
+    https://github.com/causal-learn/causal-learn
+    Python 因果发现与因果效应估计库
+
+--------------------------------------------------------------------------
+12. HOW TO CONTRIBUTE A RESULT FOR THIS PROBLEM / 如何提交成果
+--------------------------------------------------------------------------
+  1. Check for existing work:  gh api --method GET search/issues -f "q=repo:yezhongsheng/math-open-problems is:pr \"causal_id\""
+  2. Open an issue:  https://github.com/yezhongsheng/math-open-problems/issues/new
+     Title:  [投稿] 观测数据因果可识别性 / Causal Identifiability from Observational Data
+     Body:   the claim, the primary source link, the verification status,
+             and which of the four tiers you are claiming.
+  3. Or submit code directly:  PUT /repos/yezhongsheng/math-open-problems/contents/submissions/causal_id-<name>
+  4. A maintainer labels the issue. "已收录" means accepted.
+
+  Never claim a prize through this site. Clay and Erdős prizes are claimed
+  from the original offerers under their own rules.
+
+Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/

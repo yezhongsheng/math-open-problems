@@ -5,7 +5,7 @@ id:            pvsnp
 field:         理论计算机  /  Theoretical CS
 source:        克雷千禧年  /  Clay Millennium
 status:        未解决  /  Unsolved
-difficulty:    level 75/100  (heuristic, see api/levels.json)
+difficulty:    level 83/100  (heuristic, see api/levels.json)
 prize:         100 万美元
 proposed:      1971 by Stephen Cook
 brief url:     https://yezhongsheng.github.io/math-open-problems/problems/pvsnp.txt

@@ -15,7 +15,7 @@
    "status_en": "Unsolved",
    "note_zh": "2026-10 OpenAI 声称证明唯一博弈猜想（UGC），11 月 Scott Aaronson 介绍 Dana Moshkovitz 的三小时讲解；ETH 被证否。但 P vs NP 本身仍未解决。",
    "note_en": "In October 2026 OpenAI claimed a proof of the Unique Games Conjecture (UGC); in November Scott Aaronson presented Dana Moshkovitz’s three-hour lecture on it. ETH was refuted. P versus NP itself remains unsolved.",
-   "level": 75,
+   "level": 83,
    "prize_usd": 1000000,
    "brief": "problems/pvsnp.txt",
    "json": "api/problems/pvsnp.json"
@@ -30,7 +30,7 @@
    "status_en": "CM case progressing",
    "note_zh": "OpenAI 手稿给出 CM 阿贝尔簇的有理霍奇猜想（未形式化）；Pol van Hoften 与 Jack Sempliner 沿此写出人类证明，James Milne 11 月 9 日撰写脉络报告。CM 特例不能代替完整猜想。",
    "note_en": "An OpenAI manuscript gives a (non-formalised) rational Hodge conjecture for CM abelian varieties; Pol van Hoften and Jack Sempliner wrote a human proof along those lines, and James Milne wrote a survey of the reasoning on 9 November. A CM special case does not substitute for the full conjecture.",
-   "level": 88,
+   "level": 92,
    "prize_usd": 1000000,
    "brief": "problems/hodge.txt",
    "json": "api/problems/hodge.json"
@@ -60,7 +60,7 @@
    "status_en": "Existence progressing",
    "note_zh": "2026-10 OpenAI 公布四维量子场论存在性成果，David Gross 小组 11 月 10 日首份评估：Wightman 公理构造成立，但明确未证明质量间隙，也未证明无限体积极限唯一性。",
    "note_en": "In October 2026 OpenAI announced an existence result for four-dimensional quantum field theory. David Gross’s group published its first assessment on 10 November: the Wightman axioms construction succeeds, but the mass gap is explicitly not proved, nor is uniqueness of the infinite-volume limit.",
-   "level": 92,
+   "level": 94,
    "prize_usd": 1000000,
    "brief": "problems/yangmills.txt",
    "json": "api/problems/yangmills.json"
@@ -75,7 +75,7 @@
    "status_en": "Proof claimed · pending verification",
    "note_zh": "2026-09-08 OpenAI 给出有外力情形（C、D 方向）的有限时间爆破证明；11-20 Alpöge 与 Buckmaster 发布无外力爆破论文。克雷称「似乎已被解决」，问题页仍标 Active。",
    "note_en": "On 2026-09-08 OpenAI gave a finite-time blow-up proof for the forced case (directions C and D); on 11-20 Alpöge and Buckmaster released an unforced blow-up paper. The Clay Institute said the problem \"seems to have been solved\", yet the problem page still reads Active.",
-   "level": 96,
+   "level": 97,
    "prize_usd": 1000000,
    "brief": "problems/navier.txt",
    "json": "api/problems/navier.json"
@@ -90,7 +90,7 @@
    "status_en": "Low-corank cases",
    "note_zh": "OpenAI 10 月手稿对完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线证明完整 BSD 首项公式，含 Tate–Shafarevich 群有限性。「完整」仅修饰所覆盖的曲线范围。",
    "note_en": "An October OpenAI manuscript proves the full leading-term BSD formula for elliptic curves over rational number fields with full q-power Selmer group corank 0 or 1, including finiteness of the Tate–Shafarevich group. \"Full\" modifies only the range of curves covered.",
-   "level": 83,
+   "level": 89,
    "prize_usd": 1000000,
    "brief": "problems/bsd.txt",
    "json": "api/problems/bsd.json"
