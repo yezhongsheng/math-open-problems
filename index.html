@@ -185,7 +185,29 @@ input[type=range]{flex:1;accent-color:var(--accent);height:4px}
 .st-badge.ok{color:var(--accent-3);border-color:color-mix(in srgb,var(--accent-3) 45%,transparent)}
 .st-badge.rej{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
 .q-empty{text-align:center;padding:26px 0;color:var(--ink-3);font-size:13px}
-@media(max-width:640px){.qi .by,.qi .dt{display:none}}
+.code-badge{margin-top:9px;font-size:11.5px;color:var(--accent-3);font-family:var(--mono);opacity:.85}
+.mini-tag{display:inline-block;font-size:10.5px;font-family:var(--mono);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.code-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ci{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 19px;display:flex;flex-direction:column;gap:7px}
+.ci .prob{font-size:11.5px;font-family:var(--mono);color:var(--accent);letter-spacing:.3px}
+.ci a{font-size:14.5px;font-weight:600;color:var(--ink)}
+.ci a:hover{color:var(--accent-2)}
+.ci p{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.ci .url{font-size:11px;font-family:var(--mono);color:var(--ink-3);margin-top:auto;word-break:break-all;opacity:.75}
+.code-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.code-form .full{grid-column:1/-1}
+.code-form label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+.code-form input,.code-form select,.code-form textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:border-color .25s}
+.code-form input:focus,.code-form select:focus,.code-form textarea:focus{border-color:var(--accent)}
+.code-form textarea{min-height:90px;resize:vertical;line-height:1.6}
+.code-form .code-input{font-family:var(--mono);font-size:12px;min-height:150px;background:var(--card)}
+.code-list{list-style:none;display:grid;gap:9px;margin-top:8px}
+.code-list li{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.code-list li a{display:block;font-size:13.5px;color:var(--accent-2);font-weight:600}
+.code-list li a:hover{text-decoration:underline}
+.code-list li span{display:block;font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.55}
+.code-list li .owner{font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+@media(max-width:640px){.qi .by,.qi .dt{display:none}.code-form{grid-template-columns:1fr}}
 
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .field{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -223,7 +245,7 @@ input[type=range]{flex:1;accent-color:var(--accent);height:4px}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-#top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .3s;z-index:40;font-size:17px}
+#totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .3s;z-index:40;font-size:17px}
 #top.on{opacity:1;pointer-events:auto}
 #top:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:11px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .35s;z-index:90}
@@ -255,6 +277,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#mill">千禧年</a>
       <a href="#all">全部问题</a>
       <a href="#lab">临界线</a>
+      <a href="#codes">代码库</a>
       <a href="#submit">提交成果</a>
       <a href="#fields">其他学科</a>
       <a href="#res">资源</a>
@@ -348,6 +371,16 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section id="codes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>问题相关代码与实现</h2>
+        <p>每道问题对应的形式化证明、验证脚本与复现工程。点开任意一个问题详情，可看到该问题专属的代码地址。外部贡献者的提交会出现在下方「提交代码与实现」区，并同步到本站仓库的 submissions/ 目录。</p>
+      </div>
+      <div class="code-index" id="code-index"></div>
+    </div>
+  </section>
+
   <section id="submit">
     <div class="wrap">
       <div class="sec-head">
@@ -431,6 +464,53 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="queue-list" id="q-list"><div class="q-empty">正在从 GitHub 读取提交记录…</div></div>
         </div>
 
+        <div class="queue">
+          <div class="queue-head">
+            <h4>提交代码与实现</h4>
+            <span id="c-count">代码可提交到本站仓库，提交后此处显示仓库地址</span>
+          </div>
+          <div class="code-form">
+            <div>
+              <label for="c-prob">关联问题</label>
+              <select id="c-prob"><option value="（未指定）">（未指定）</option></select>
+            </div>
+            <div>
+              <label for="c-lang">语言 / 形式化系统</label>
+              <select id="c-lang">
+                <option>Lean 4</option><option>Python</option><option>Julia</option>
+                <option>Coq / Rocq</option><option>Isabelle</option><option>Haskell</option>
+                <option>C++</option><option>Rust</option><option>其他</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="c-title">代码标题</label>
+              <input id="c-title" placeholder="例如：BSD 低余秩情形的 SageMath 验证脚本">
+            </div>
+            <div class="full">
+              <label for="c-url">代码仓库地址（GitHub / GitLab / Zenodo）</label>
+              <input id="c-url" placeholder="https://github.com/your-name/your-repo">
+            </div>
+            <div class="full">
+              <label for="c-desc">说明</label>
+              <textarea id="c-desc" placeholder="实现了什么、依赖什么、如何复现（编译命令、所需版本）、是否可验证。"></textarea>
+            </div>
+            <div class="full">
+              <label for="c-file">直接粘贴代码（可选，提交到本站仓库 submissions/ 目录）</label>
+              <textarea id="c-file" class="code-input" placeholder="留空则只登记仓库地址；填写则代码文件会一并提交到仓库。"></textarea>
+            </div>
+            <div class="full">
+              <label class="declare"><input type="checkbox" id="c-agree">
+                <span>我确认有权公开该代码，并同意以开源方式提交到本站仓库（若勾选直接粘贴代码）。</span></label>
+            </div>
+            <div class="full form-actions">
+              <button class="btn primary" id="c-go">提交代码</button>
+              <button class="btn" id="c-link">仅登记仓库地址（无需令牌）</button>
+            </div>
+            <div class="full"><div class="preview" id="c-out"></div></div>
+          </div>
+          <div class="queue-list" id="c-list" style="margin-top:16px"><div class="q-empty">正在读取代码索引…</div></div>
+        </div>
+
         <div class="side">
           <a href="https://www.unsolvedmath.com/" target="_blank" rel="noopener"><b>UnsolvedMath</b><span>17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记</span></a>
           <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener"><b>Erdős Problems</b><span>Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论</span></a>
@@ -447,7 +527,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h2>其他学科的开放问题</h2>
         <p>数学之外同样存在大量未解问题。以下为科普性整理，难度与状态未经严格学术评定，仅供拓宽视野。</p>
       </div>
-      <div class="fields" id="fields"></div>
+      <div class="fields" id="fields-list"></div>
     </div>
   </section>
 
@@ -457,19 +537,19 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h2>资源导航</h2>
         <p>想深入某个方向，从这里开始。</p>
       </div>
-      <div class="res" id="res"></div>
+      <div class="res" id="res-list"></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap row">
-    <div>© 2026 未解数学问题 · 内容整理自公开报道、arXiv 与官方仓库，仅供学习参考，不构成学术认定</div>
-    <div>纯静态页面 · 可部署于 GitHub Pages</div>
+    <div>© 2026 未解数学问题</div>
+    <div>Ye Zhongsheng</div>
   </div>
 </footer>
 
-<button id="top" aria-label="回到顶部">↑</button>
+<button id="totop" aria-label="回到顶部">↑</button>
 <div id="toast"></div>
 <div class="mask" id="mask" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
@@ -695,6 +775,24 @@ const ST_CLS = {open:'open',partial:'partial',claimed:'claimed',indep:'partial',
 let curCat='全部', curQ='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+
+/* 相关代码库：按问题 id 索引（'all' 表示通用），外部提交的代码并入 SUBMITTED */
+const CODE_REPOS=[
+  {pid:'riemann',t:'Alpöge · GRH 形式化材料',u:'https://github.com/alpoege/grh',d:'2026-11-20 黎曼猜想与广义黎曼猜想证明所附的 Lean 4 工程，约 1 737 万行、17.5 万个文件，14 个压缩分卷。'},
+  {pid:'riemann',t:'MIT · Sutherland 核验记录',u:'https://math.mit.edu/~drew/grh',d:'Andrew Sutherland 公布的编译与内核核验记录：175 187 个模块编译通过，两套独立内核接受完整导出证明。'},
+  {pid:'riemann',t:'Alpöge · 黎曼猜想四页说明',u:'https://alpo.ge/remark.pdf',d:'作者对证明方法与结构的简要说明 PDF，含 Stepanov 方法与迭代 theta 提升的线索。'},
+  {pid:'yangmills',t:'Yang–Mills 评估组',u:'https://github.com/yang-mills-group/YM',d:'David Gross 牵头专家小组对 OpenAI 四维量子场论存在性材料的评估报告与配套代码，含后续提交记录。'},
+  {pid:'navier',t:'Alpöge & Buckmaster · 无外力爆破',u:'https://github.com/tristanbuckmaster/navier-stokes',d:'79 页论文的无外力有限时间爆破构造。README 说明计算证书与区间算术程序尚未包含，完整复现仍缺材料。'},
+  {pid:'navier',t:'OpenAI · 外力情形爆破证明',u:'https://github.com/openai/math',d:'2026-09-08 给出有外力情形（C、D 方向）的有限时间爆破证明，含形式化配套。'},
+  {pid:'hodge',t:'OpenAI · 霍奇猜想手稿',u:'https://github.com/openai/math',d:'CM 阿贝尔簇有理霍奇猜想的证明手稿，尚未形式化。'},
+  {pid:'bsd',t:'OpenAI · BSD 首项公式',u:'https://github.com/openai/math',d:'低余秩有理数域椭圆曲线的完整 BSD 首项公式证明，含 Tate–Shafarevich 群有限性。'},
+  {pid:'collatz',t:'OpenAI · 卡塔兰常数无理性',u:'https://github.com/openai/math',d:'卡塔兰常数（G 常数）无理性的证明手稿。'},
+  {pid:'all',t:'OpenAI math 仓库',u:'https://github.com/openai/math',d:'2026 年 10 月批量公开的 719 篇 AI 生成数学手稿，按 372 个结果族分类，覆盖 17 个领域。'},
+  {pid:'all',t:'Anthropic formal-math',u:'https://github.com/anthropics/formal-math',d:'含 ETH 证否（49 页论文 + Lean 工程）、黎曼猜想与 GRH 的形式化材料，含复现方法与独立内核检查说明。'},
+  {pid:'all',t:'Lean Mathlib4',u:'https://github.com/leanprover-community/mathlib4',d:'Lean 4 形式化数学库，站点中所有 Lean 引用的公共依赖与基础库。'}
+];
 
 function renderCats(){
   $('cats').innerHTML=CATS.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${c}">${c}</button>`).join('');
@@ -710,12 +808,14 @@ function render(){
   if(!list.length){$('grid').innerHTML='<div class="empty">没有匹配的问题，换个关键词试试。</div>';return}
   $('grid').innerHTML=list.map(p=>{
     const dots=Array.from({length:5},(_,i)=>`<i class="${i<p.lv?'f':''}"></i>`).join('');
+    const nc=codeOf(p.id).length;
     return `<article class="card reveal" data-id="${p.id}">
       <div class="card-top"><span class="tag">${p.cat}</span><span class="st ${ST_CLS[p.status]}">${ST_LABEL[p.status]}</span></div>
       <h3>${esc(p.zh)}</h3>
       <div class="en">${esc(p.en)}</div>
       <p>${esc(p.sum)}</p>
       <div class="meta"><span>${p.year?p.year+' 年':'古代'}${p.by?' · '+esc(p.by):''}</span><span class="dots" title="难度 ${p.lv}/5">${dots}</span></div>
+      ${nc?`<div class="code-badge">⌘ ${nc} 个相关代码库</div>`:''}
     </article>`;
   }).join('');
   $('grid').querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openModal(c.dataset.id)));
@@ -725,6 +825,34 @@ $('q').addEventListener('input',e=>{curQ=e.target.value;render()});
 
 const mask=$('mask'), modal=$('modal');
 function scholar(a,t){return 'https://scholar.google.com/scholar?q='+encodeURIComponent(a+' '+t)}
+/* 取某问题的相关代码：专属 + 通用 + 已提交的 */
+function codeOf(pid){
+  return CODE_REPOS.filter(r=>r.pid===pid||r.pid==='all')
+    .concat((SUBMITTED||[]).filter(r=>!r.pid||r.pid===pid));
+}
+function codeBlock(pid){
+  const list=codeOf(pid);
+  if(!list.length)return '';
+  return `<h5>相关代码与实现</h5><ul class="code-list">${list.map(r=>
+    `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?'<span>'+esc(r.d)+'</span>':''}</li>`).join('')}</ul>`;
+}
+/* 代码索引总览：按问题分组 */
+function renderCodeIndex(){
+  const box=$('code-index');
+  if(!box)return;
+  const groups={};
+  CODE_REPOS.forEach(r=>{
+    const k=r.pid==='all'?'通用工具链':(PROBLEMS.find(p=>p.id===r.pid)||{zh:r.pid}).zh;
+    (groups[k]=groups[k]||[]).push(r);
+  });
+  const keys=Object.keys(groups);
+  if(!keys.length){box.innerHTML='<div class="q-empty">暂无代码索引。</div>';return}
+  box.innerHTML=keys.map(k=>`<div class="ci reveal">
+    <span class="prob">${esc(k)}</span>
+    ${groups[k].map(r=>`<div><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><p>${esc(r.d)}</p><span class="url">${esc(r.u)}</span></div>`).join('')}
+  </div>`).join('');
+  observe();
+}
 function openModal(id){
   const p=PROBLEMS.find(x=>x.id===id);
   if(p){
@@ -744,6 +872,7 @@ function openModal(id){
       <h5>为什么重要</h5><p>${esc(p.why)}</p>
       <h5>历史进展</h5><ul>${p.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
       ${p.recent&&p.recent.length?`<h5>2026 年最新进展</h5><ul>${p.recent.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${codeBlock(p.id)}
       ${refs?`<h5>参考文献</h5><ul>${refs}</ul>`:''}
       <h5>补充或纠错</h5><p>如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>完成身份认证后提交审核，或直接到 <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>。</p>`;
     const g=modal.querySelector('#mgo');
@@ -765,8 +894,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 $('nowlist').insertAdjacentHTML('beforeend',EVENTS.map(e=>`<div class="ev reveal${e.hot?' hot':''}"><div class="d">${e.d}</div><h4>${esc(e.t)}</h4><p>${esc(e.p)}</p><div class="src">来源：${esc(e.s)}</div></div>`).join(''));
 $('board').innerHTML=MILLENNIUM.map(m=>`<div class="mb reveal" data-id="${m.id}"><div class="n">${m.n}</div><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p><span class="st ${m.st}">${m.sl}</span></div>`).join('');
 $('board').querySelectorAll('.mb').forEach(m=>m.addEventListener('click',()=>openModal(m.dataset.id)));
-$('fields').innerHTML=OTHER.map(f=>`<div class="field reveal"><h4>${esc(f.t)}</h4><div class="sub">${esc(f.s)}</div><ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-$('res').innerHTML=RES.map(r=>`<a href="${r.u}" target="_blank" rel="noopener" class="reveal"><b>${esc(r.t)}</b><span class="num">${esc(r.n)}</span><span>${esc(r.d)}</span></a>`).join('');
+$('fields-list').innerHTML=OTHER.map(f=>`<div class="field reveal"><h4>${esc(f.t)}</h4><div class="sub">${esc(f.s)}</div><ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+$('res-list').innerHTML=RES.map(r=>`<a href="${r.u}" target="_blank" rel="noopener" class="reveal"><b>${esc(r.t)}</b><span class="num">${esc(r.n)}</span><span>${esc(r.d)}</span></a>`).join('');
 $('f-prob').innerHTML='<option value="（未指定）">（未指定）</option>'+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}</option>`).join('');
 
 function build(){
@@ -869,11 +998,13 @@ async function loadQueue(){
     const res=await fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=30',{headers:{Accept:'application/vnd.github+json'}});
     if(!res.ok)throw new Error('HTTP '+res.status);
     const all=await res.json();
-    const subs=all.filter(i=>!i.pull_request&&/^\[投稿\]/.test(i.title||''));
+    const subs=all.filter(i=>!i.pull_request&&/^\[投稿/.test(i.title||''));
     if(!subs.length){list.innerHTML='<div class="q-empty">暂无投稿记录。成为第一个提交者。</div>';cnt.textContent='0 条投稿';return}
     list.innerHTML=subs.map(i=>{
       const [txt,cls]=statusOf(i);
-      return `<a class="qi" href="${esc(i.html_url)}" target="_blank" rel="noopener"><span class="no">#${i.number}</span><span class="ti">${esc(i.title.replace(/^\[投稿\]\s*/,''))}</span><span class="by">@${esc((i.user||{}).login||'')}</span><span class="dt">${esc((i.created_at||'').slice(0,10))}</span><span class="st-badge ${cls}">${txt}</span></a>`;
+      const isCode=/^\[投稿-代码\]/.test(i.title||'');
+      const title=i.title.replace(/^\[投稿(?:-代码)?\]\s*/,'');
+      return `<a class="qi" href="${esc(i.html_url)}" target="_blank" rel="noopener"><span class="no">#${i.number}</span><span class="ti">${isCode?'<span class="mini-tag">代码</span>':''}${esc(title)}</span><span class="by">@${esc((i.user||{}).login||'')}</span><span class="dt">${esc((i.created_at||'').slice(0,10))}</span><span class="st-badge ${cls}">${txt}</span></a>`;
     }).join('');
     cnt.textContent=subs.length+' 条投稿 · 公开可追溯';
   }catch(e){
@@ -883,13 +1014,116 @@ async function loadQueue(){
 }
 loadQueue();
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+/* ---------- 代码提交 ---------- */
+const SUBMIT_DIR='submissions';
+let SUBMITTED=[];
+function b64(s){
+  const bytes=new TextEncoder().encode(s);
+  let bin='';
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function slug(s){
+  return (s||'').trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)||'code';
+}
+$('c-prob').innerHTML='<option value="（未指定）">（未指定）</option>'+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}</option>`).join('');
+renderCodeIndex();
+
+/* 读取仓库中已有的 submissions 目录 */
+async function loadCodeIndex(){
+  const list=$('c-list'), cnt=$('c-count');
+  try{
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+SUBMIT_DIR,{headers:{Accept:'application/vnd.github+json'}});
+    if(r.status===404){
+      SUBMITTED=[];
+      list.innerHTML='<div class="q-empty">还没有人提交代码。你可以成为第一个。</div>';
+      cnt.textContent='暂无提交';
+      return;
+    }
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const arr=await r.json();
+    let pidMap={};
+    try{pidMap=JSON.parse(localStorage.getItem('mop-pid-map')||'{}')}catch(_){}
+    SUBMITTED=arr.map(f=>({
+      t:f.name, u:f.html_url, pid:pidMap[f.name]||null,
+      d:f.size+' 字节'+(pidMap[f.name]?' · 关联：'+pidMap[f.name]:'')
+    }));
+    list.innerHTML=arr.length?SUBMITTED.map(s=>
+      `<div class="qi"><span class="no">code</span><span class="ti"><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></span><span class="dt">${esc(s.d)}</span></div>`).join('')
+      :'<div class="q-empty">还没有人提交代码。你可以成为第一个。</div>';
+    cnt.textContent=arr.length+' 个文件已提交到仓库 '+SUBMIT_DIR+'/';
+  }catch(e){
+    list.innerHTML='<div class="q-empty">读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。</div>';
+    cnt.textContent='读取失败';
+  }
+}
+
+$('c-link').addEventListener('click',()=>{
+  const url=$('c-url').value.trim();
+  if(!url){toast('请先填写代码仓库地址');return}
+  if(!/^https?:\/\//i.test(url)){toast('地址需以 http:// 或 https:// 开头');return}
+  const title=$('c-title').value.trim()||'代码实现';
+  const desc=$('c-desc').value.trim();
+  const prob=$('c-prob').value, lang=$('c-lang').value;
+  const md=`**提交类型**：代码 / 实现\n**关联问题**：${prob}\n**语言 / 形式化系统**：${lang}\n**代码地址**：${url}\n**代码标题**：${title}\n\n---\n\n${desc||'（未填写说明）'}`;
+  window.open('https://github.com/'+REPO+'/issues/new?title='+encodeURIComponent('[投稿-代码] '+title)+'&body='+encodeURIComponent(md),'_blank','noopener');
+  toast('已打开 GitHub Issue 页面，请登录后提交');
+});
+
+$('c-go').addEventListener('click',async()=>{
+  if(!ME){toast('请先在上方完成身份认证');return}
+  const title=$('c-title').value.trim(), url=$('c-url').value.trim(), file=$('c-file').value;
+  if(!title){toast('请填写代码标题');return}
+  if(!file && !url){toast('请填写仓库地址或直接粘贴代码');return}
+  if(url && !/^https?:\/\//i.test(url)){toast('地址需以 http:// 或 https:// 开头');return}
+  if(!$('c-agree').checked){toast('请先勾选开源声明');return}
+  const btn=$('c-go');btn.disabled=true;btn.textContent='提交中…';
+  const prob=$('c-prob').value, lang=$('c-lang').value, desc=$('c-desc').value.trim();
+  try{
+    let fileUrl=null, fname=null;
+    if(file){
+      const ext={'Lean 4':'.lean','Python':'.py','Julia':'.jl','Coq / Rocq':'.v','Isabelle':'.thy','Haskell':'.hs','C++':'.cpp','Rust':'.rs'}[lang]||'.txt';
+      fname=slug(title)+ext;
+      const path=SUBMIT_DIR+'/'+fname;
+      const body=`${file}\n\n/* ---- 提交信息 ----\n标题：${title}\n关联问题：${prob}\n语言：${lang}\n${url?'代码仓库：'+url+'\n':''}${desc?desc+'\n':''}提交者：@${ME.login}\n*/`;
+      const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{
+        method:'PUT',
+        headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+        body:JSON.stringify({message:'提交代码：'+title+'（@'+ME.login+'）',content:b64(body),branch:'main'})
+      });
+      if(r.status===401)throw new Error('令牌已失效，请重新认证');
+      if(r.status===403)throw new Error('令牌缺少 public_repo 权限，无法写入仓库');
+      if(r.status===422)throw new Error('该文件名已存在，请换一个标题');
+      if(!r.ok)throw new Error('写入失败，GitHub 返回 '+r.status);
+      const j=await r.json();
+      fileUrl=(j.content&&j.content.html_url)||j.commit.html_url;
+      try{
+        const m=JSON.parse(localStorage.getItem('mop-pid-map')||'{}');
+        m[fname]=prob;localStorage.setItem('mop-pid-map',JSON.stringify(m));
+      }catch(_){}
+    }
+    const md=`**提交类型**：代码 / 实现\n**关联问题**：${prob}\n**语言 / 形式化系统**：${lang}\n${url?'**代码地址**：'+url+'\n':''}${fileUrl?'**已提交到本站仓库**：'+fileUrl+'\n':''}\n**代码标题**：${title}\n\n---\n\n${desc||'（未填写说明）'}`;
+    const ir=await fetch('https://api.github.com/repos/'+REPO+'/issues',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({title:'[投稿-代码] '+title,body:md+`\n\n_由 @${ME.login} 通过站内认证接口提交_`})
+    });
+    if(ir.ok){const iss=await ir.json();toast('代码已提交，审核 Issue #'+iss.number);}
+    else if(fileUrl){toast('代码文件已写入仓库，Issue 创建失败');}
+    else throw new Error('提交失败，GitHub 返回 '+ir.status);
+    ['c-title','c-url','c-desc','c-file'].forEach(id=>$(id).value='');
+    $('c-agree').checked=false;
+    loadCodeIndex();loadQueue();
+  }catch(e){toast('提交失败：'+e.message)}
+  finally{btn.disabled=false;btn.textContent='提交代码'}
+});
+loadCodeIndex();
+
 function countUp(el){const n=+el.dataset.n,dur=1500,t0=performance.now();(function tick(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(tick)})(t0)}
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target.querySelector('b'));e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.4});
 document.querySelectorAll('.stat').forEach(s=>io2.observe(s));
 
-const header=$('header'), links=$('links'), bar=$('bar'), topBtn=$('top'), nowfill=$('nowfill'), nowlist=$('nowlist');
+const header=$('header'), links=$('links'), bar=$('bar'), topBtn=$('totop'), nowfill=$('nowfill'), nowlist=$('nowlist');
 $('menu').addEventListener('click',()=>links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 function onScroll(){
