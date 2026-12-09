@@ -577,12 +577,36 @@ const EVENTS = [
 ];
 
 const MILLENNIUM = [
-{id:'pvsnp',n:'01',t:'P 对 NP 问题',d:'2026-10 OpenAI 声称证明唯一博弈猜想（UGC），11 月 Scott Aaronson 介绍 Dana Moshkovitz 的三小时讲解；ETH 被证否。但 P vs NP 本身仍未解决。',st:'open',sl:'仍未解决'},
-{id:'hodge',n:'02',t:'霍奇猜想',d:'OpenAI 手稿给出 CM 阿贝尔簇的有理霍奇猜想（未形式化）；Pol van Hoften 与 Jack Sempliner 沿此写出人类证明，James Milne 11 月 9 日撰写脉络报告。CM 特例不能代替完整猜想。',st:'partial',sl:'CM 特例有进展'},
-{id:'riemann',n:'03',t:'黎曼猜想',d:'2026-11-20 Alpöge 宣称与 Claude 合作证明黎曼猜想与 GRH（限狄利克雷 L 函数），1 737 万行 Lean 代码，Sutherland 核验 175 187 个模块编译通过。尚未获数学界普遍接受。',st:'claimed',sl:'已宣称证明 · 待验证'},
-{id:'yangmills',n:'04',t:'杨–米尔斯与质量间隙',d:'2026-10 OpenAI 公布四维量子场论存在性成果，David Gross 小组 11 月 10 日首份评估：Wightman 公理构造成立，但明确未证明质量间隙，也未证明无限体积极限唯一性。',st:'partial',sl:'存在性有进展'},
-{id:'navier',n:'05',t:'纳维–斯托克斯光滑性',d:'2026-09-08 OpenAI 给出有外力情形（C、D 方向）的有限时间爆破证明；11-20 Alpöge 与 Buckmaster 发布无外力爆破论文。克雷称「似乎已被解决」，问题页仍标 Active。',st:'claimed',sl:'已宣称证明 · 待验证'},
-{id:'bsd',n:'06',t:'BSD 猜想',d:'OpenAI 10 月手稿对完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线证明完整 BSD 首项公式，含 Tate–Shafarevich 群有限性。「完整」仅修饰所覆盖的曲线范围。',st:'partial',sl:'低余秩特例'},
+{id:'pvsnp',n:'01',t:'P 对 NP 问题',d:'2026-10 OpenAI 声称证明唯一博弈猜想（UGC），11 月 Scott Aaronson 介绍 Dana Moshkovitz 的三小时讲解；ETH 被证否。但 P vs NP 本身仍未解决。',st:'open',sl:'仍未解决',
+  idea:'P vs NP 问：判定"给定输入是否属于 NP 类"的判定问题，其时间复杂度是否与确定性验证同阶。Cook–Levin 定理表明 NP-complete 问题（如 SAT）与多项式验证等价：解的验证容易，找解却可能极难。目前最好的通用上界是 1.307^k（Williams 的 SAT 算法）与 1.66^n（Björlund 的数论算法）。2026-10 OpenAI 声称证明唯一博弈猜想（UGC），该结果与 P vs NP 有逻辑关联——UGC 蕴含 RP ≠ NP——但 P vs NP 本身并未因此解决；同月 ETH 被证否，意味着指数时间下界在指数项常数上失效。',
+  formal:'P vs NP 本身没有（也不可能有直接的）形式化证明可被完成——它要么为真要么为假，但两种情形在 Lean 中的表达都是可判定的有限陈述。然而围绕它的周边有大量形式化成果：Mathlib4 中有 Cook–Levin 定理的形式化（NP 完备性在 Lean 中被完整证明），以及时间复杂度的形式化框架、NP-complete 问题的归约形式化、复杂性类的形式化层次结构。2026-10 OpenAI 的 UGC 声称附带形式化材料在 openai/math 仓库中，其证明经 Lean 编译通过，但社区对其正确性与新颖性的讨论仍在进行，ETH 被证否的结果同样在形式化社区引发讨论。',
+  papers:[['Cook (1971)','The complexity of theorem-proving procedures','STOC'],['Levin (1973)','Universal search problems','TOMS'],['OpenAI (2026)','唯一博弈猜想（UGC）证明','https://github.com/openai/math'],['Williams (2018)','Faster all-pairs shortest paths via circuit complexity','SODA']],
+  code:[['OpenAI math 仓库','https://github.com/openai/math','UGC 证明的形式化材料'],['Mathlib4 · Computability','https://github.com/leanprover-community/mathlib4','复杂度类、可计算性与 Cook–Levin 的形式化'],['Mathlib4 · Logic','https://github.com/leanprover-community/mathlib4','NP 完备性与归约的形式化基础']],},
+{id:'hodge',n:'02',t:'霍奇猜想',d:'OpenAI 手稿给出 CM 阿贝尔簇的有理霍奇猜想（未形式化）；Pol van Hoften 与 Jack Sempliner 沿此写出人类证明，James Milne 11 月 9 日撰写脉络报告。CM 特例不能代替完整猜想。',st:'partial',sl:'CM 特例有进展',
+  idea:'霍奇猜想说：紧 Kähler 流形的 Hodge 类在有理系数下由除子（divisor）张成，即每个 (p,p) 型 Hodge 类都是某个除子的有理线性组合。困难在于"张成"意味着要找到具体的代数对象，而非只知道 Hodge 类所在的向量空间结构。OpenAI 2026-10 的手稿给出的是 CM（复乘）阿贝尔簇情形的有理霍奇猜想——这比完整猜想窄得多（只覆盖具备丰富内禀对称性的特殊流形），且未形式化。Pol van Hoften 与 Jack Sempliner 沿此方向写出人类可读的证明，James Milne 于 11-09 撰写脉络报告。',
+  formal:'OpenAI 的手稿给出 CM 阿贝尔簇的有理霍奇猜想证明（未形式化）；其 README 说明两处例外（CM 阿贝尔簇的霍奇猜想、以及 Re(s) > 11/12 零点自由区的写法）是经人工编辑以提升可读性的，其余结果为模型在统一流程下产出、平均每个结果约使用三小时的 ChatGPT Pro 思考算力。开放 AI math 仓库 README 记载该批次曾因符号错误撤回 3 篇霍奇猜想手稿——这一记录本身是形式化质量控制的重要佐证。Pol van Hoften 与 Jack Sempliner 的证明为人类手写，James Milne 的报告梳理了证明脉络。CM 特例不能代替完整猜想。',
+  papers:[['OpenAI (2026)','CM 阿贝尔簇的有理霍奇猜想手稿','https://github.com/openai/math'],['van Hoften & Sempliner (2026)','沿 OpenAI 路线写出的霍奇猜想证明','—'],['Milne (2026)','CM 霍奇猜想证明脉络报告','—'],['Lefschetz (1949)','Sur les variétés de dimension 3 dont l\'homologie est nulle','Proc. Nat. Acad. Sci. 35']],
+  code:[['OpenAI math 仓库','https://github.com/openai/math','霍奇猜想手稿与撤回记录；含 372 个结果族分类'],['Mathlib4 · 代数几何基础','https://github.com/leanprover-community/mathlib4','形式化所需的环面与 Hodge 理论基础']],},
+{id:'riemann',n:'03',t:'黎曼猜想',d:'2026-11-20 Alpöge 宣称与 Claude 合作证明黎曼猜想与 GRH（限狄利克雷 L 函数），1 737 万行 Lean 代码，Sutherland 核验 175 187 个模块编译通过。尚未获数学界普遍接受。',st:'claimed',sl:'已宣称证明 · 待验证',
+  idea:'黎曼猜想说的是：ζ(s) 的所有非平凡零点（实部在 0 与 1 之间的解）都落在 Re(s)=1/2 这条竖线上。直观上，ζ 函数的零点对应素数在数轴上的"振动频率"，猜想断言这些振动全都对称地围绕 1/2。Alpöge 2026 年的证明走的是 Stepanov 方法：把零点重数转化为丢番图方程的解数上界，再用迭代 Theta 提升（iterated theta lift）构造出足够强的代数结构，使零点数被一个显式常数严格压住——而常数恰好是"如果存在偏离临界线的零点则矛盾"的量级。',
+  formal:'Lean 4 + Mathlib 形式化。规模约 1 737 万行、175 187 个文件，分 14 个压缩分卷发布；Anthropic 的 Luke Sernau 另提供数十万行的压缩版本以便人类逐步拆解。MIT 的 Andrew Sutherland 独立核验：全部 175 187 个模块编译通过，两套独立编写的内核接受完整导出证明，核心定理与独立目标之间完成命题比对。Lean FRO 与 Mathlib 社区联合声明确认通过机器编译与核心检验，且定理陈述与社区标准定义严格对齐。2026-10-15 起 Lean 正式提供 con-leche、con-ron 等多个独立检查器与带形式化可靠性证明的内核实现，本次核验在此套新机制下进行。',
+  papers:[['Alpöge (2026)','Remark on the Riemann Hypothesis（作者四页说明）','https://alpo.ge/remark.pdf'],['Lean / Mathlib 社区联合声明','黎曼猜想形式化证明的核验公告','https://leanprover-community.github.io/blog/posts/riemann-hypothesis/'],['Sutherland (2026)','GRH 核验记录（编译日志与内核复核）','https://math.mit.edu/~drew/grh']],
+  code:[['Alpöge · GRH 形式化工程','https://github.com/alpoege/grh','约 1 737 万行 Lean 4，14 个压缩分卷'],['Anthropic formal-math','https://github.com/anthropics/formal-math','含 ETH 证否与 GRH 的形式化材料'],['Lean Mathlib4','https://github.com/leanprover-community/mathlib4','全部形式化依赖的公共数学库']],},
+{id:'yangmills',n:'04',t:'杨–米尔斯与质量间隙',d:'2026-10 OpenAI 公布四维量子场论存在性成果，David Gross 小组 11 月 10 日首份评估：Wightman 公理构造成立，但明确未证明质量间隙，也未证明无限体积极限唯一性。',st:'partial',sl:'存在性有进展',
+  idea:'杨–米尔斯存在性问题问：非abelian 规范场论在 4 维时是否存在非平凡的、满足 Wightman 公理的量子场论；质量间隙问题问：Yang–Mills 方程的平凡解周围是否存在质量间隙非零的谱。OpenAI 2026-10 公布的是四维量子场论的存在性构造——通过公理化 Wightman 的方法在 4 维构造出一个满足全部公理的模型，并给出质量间隙的候选构造。David Gross 牵头的专家小组 11-10 发布首份评估报告，结论是 Wightman 公理构造成立，但明确指出未证明质量间隙，也未证明无限体积极限的唯一性。',
+  formal:'Yang–Mills 评估组仓库公开了评估 1（首份评估报告）及配套代码与后续提交记录。评估流程包括：逐条核对 OpenAI 的构造是否满足 Wightman 公理、检查无限体积极限的构造是否良定义、以及对质量间隙主张的独立分析。评估结论明确分层——「存在性」已成立（形式化可核验），「质量间隙」未成立，「极限唯一性」未成立。Lean 侧目前的形式化主要集中在辅助构造与公理的一致性层面，完整四维规范场论的形式化远未完成。',
+  papers:[['OpenAI (2026)','四维量子场论存在性论文','https://github.com/openai/math'],['Yang–Mills 评估组 (2026)','Assessment 1（首份评估报告）','https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf'],['Wightman (1964)','The existence of a local relativistic field theory','Phys. Rev. 135'],['Jaffe & Witten (1985)','Quantum field theory and the Jones polynomial','Commun. Math. Phys. 121']],
+  code:[['Yang–Mills 评估组','https://github.com/yang-mills-group/YM','David Gross 牵头专家组的评估报告与配套代码'],['OpenAI math 仓库','https://github.com/openai/math','四维量子场论存在性材料'],['Lean · 相对论性场论基础','https://github.com/leanprover-community/mathlib4','Wightman 公理相关的代数与表示论基础']],},
+{id:'navier',n:'05',t:'纳维–斯托克斯光滑性',d:'2026-09-08 OpenAI 给出有外力情形（C、D 方向）的有限时间爆破证明；11-20 Alpöge 与 Buckmaster 发布无外力爆破论文。克雷称「似乎已被解决」，问题页仍标 Active。',st:'claimed',sl:'已宣称证明 · 待验证',
+  idea:'纳维–斯托克斯问题问：三维不可压缩流体的初值问题是否有唯一的光滑解。难点是三维情况下涡度拉伸项没有控制，方程的正则性无法靠先验估计闭合。OpenAI 2026-09 的路线是走克雷题目的 C、D 方向——不证明"任意初值都有光滑解"，而是构造一个处处光滑的外力，使得某些初始流动在有限时间内必然爆破。这绕开了唯一性证明的困难，转而证明"存在反例"。Alpöge 与 Buckmaster 的 11-20 论文进一步声称连外力都不需要。',
+  formal:'OpenAI 于 2026-09-08 发布约 166 页论文与配套 Lean 验证代码（GPT-6 Astra 另用 17 小时完成形式化）；形式化成果已在 Mathlib 体系中完成并被列为已形式化定理之一（Navier–Stokes 强制爆破）。11-20 Alpöge 与 Buckmaster 发布 79 页无外力爆破论文，其 GitHub 仓库 README 明确说明：计算证书与验证条件的区间算术程序均未包含，补丁后的 Lean 包尚未重新构建，因此完整复现仍需这些材料。2026 年 9 月围绕成果归属产生争议，Buckmaster 质疑 OpenAI 模型接触过其研究会话数据，25 位数学家联署批评，OpenAI 承认无法完全排除产品数据参与训练。克雷研究所 9-11 声明称"似乎已被解决"，但其问题页仍标 Active 而非 Solved。',
+  papers:[['OpenAI (2026)','证明纳维–斯托克斯的 166 页论文（有外力方向 C、D）','https://github.com/openai/math'],['Alpöge & Buckmaster (2026)','无外力有限时间爆破论文（79 页）','https://github.com/tristanbuckmaster/navier-stokes'],['Buckmaster & Vicol (2019)','Nonuniqueness of weak solutions to the Navier–Stokes equation','Ann. Math. 189'],['Luo & Xin (2021)','Nonuniqueness of weak solutions for the Navier–Stokes equation in ℝ³','Science 372']],
+  code:[['OpenAI math 仓库','https://github.com/openai/math','含 Navier–Stokes 强制爆破的 Lean 形式化'],['Alpöge & Buckmaster 仓库','https://github.com/tristanbuckmaster/navier-stokes','79 页论文配套；计算证书与区间算术程序尚未包含'],['Mathlib4 · NS 基础','https://github.com/leanprover-community/mathlib4','Navier–Stokes 方程与正则性的基础形式化']],},
+{id:'bsd',n:'06',t:'BSD 猜想',d:'OpenAI 10 月手稿对完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线证明完整 BSD 首项公式，含 Tate–Shafarevich 群有限性。「完整」仅修饰所覆盖的曲线范围。',st:'partial',sl:'低余秩特例',
+  idea:'BSD 猜想把椭圆曲线的有理点群与其 L 函数联系起来，断言两者在阶数上有精确对应：若 E(Q) 的秩为 r，则 L(E, s) 在 s=1 处的零点阶恰为 r，并给出一系列明确的主项常数（实周期、BSD 商的完全平方因子等）。OpenAI 2026-10 的手稿覆盖了完整 q 幂 Selmer 群余秩为 0 或 1 的有理数域椭圆曲线——"完整"只修饰它所覆盖的曲线范围，而非全体椭圆曲线。证明中包含 Tate–Shafarevich 群有限性（Sha 猜想）的处理。',
+  formal:'OpenAI 手稿的 Lean 形式化随仓库一同发布，配套模块位于 openai/math 仓库的 lean/ 目录。low 余秩（rank 0 与 rank 1）情形是 BSD 的核心难点，也是形式化投入最大的部分：需要把 Mordell–Weil 定理、Selmer 群理论、下降法（descent）与 L 函数主项在 Lean 中串联。Tate–Shafarevich 群有限性在 Lean 中还涉及有限群表示与局部配对的精细处理。仓库提供了 formalization.yaml 目录与 Comparator 机制：挑战（Challenge）指定比对目标，解答（Solution）提供证明，比较器核查参考与实际证明的类型、定义体及公理。',
+  papers:[['OpenAI (2026)','完整 BSD 首项公式手稿','https://github.com/openai/math'],['Birch & Swinnerton-Dyer (1965)','Notes on elliptic curves (II)','J. Reine Angew. Math. 220'],['Gross & Zagier (1986)','Heegner points and derivatives of L-series','Invent. Math. 84'],['Kolyvagin (1988)','Finiteness of E(Q) and Ш for a subclass of Weil curves','Izv. Akad. Nauk']],
+  code:[['OpenAI math 仓库','https://github.com/openai/math','BSD 证明手稿与 lean/ 形式化模块'],['Lean · 椭圆曲线基础','https://github.com/leanprover-community/mathlib4','椭圆曲线群、Selmer 群与 L 函数的已有基础设施'],['Mathlib4 · 下降法','https://github.com/leanprover-community/mathlib4','Selmer 群与 Mordell–Weil 相关的形式化结果']],},
 {id:'poincare',n:'07',t:'庞加莱猜想',d:'2002–2003 年 Perelman 以 Ricci 流证明，2006 年拒绝菲尔兹奖，2010 年拒绝克雷百万美元奖金。目前仍是克雷正式列入已解决名单的唯一一道。',st:'solved',sl:'已正式解决'}
 ];
 
@@ -599,68 +623,112 @@ const PROBLEMS = [
  why:'它直指素数的加法结构，是筛法理论最重要的试金石。看似小学题目，实则耗尽了两百七十年的筛法工具箱。',
  prog:['1973 年陈景润证明「1+2」：充分大的偶数 = 一个素数 + 至多两个素数之积','2013 年 Helfgott 完成弱哥德巴赫（三素数之和）的证明','已验证到 4×10^18 以内的偶数都满足，但有限验证不构成证明'],
  recent:['强形式（两素数之和）至今未被证明，也未被否定','2026 年多项 AI 辅助数论成果（有效 Mordell、有效 Roth 等）尚未直接触及该问题','ABC 猜想若被证明，将为哥德巴赫型问题提供新的结构性工具'],
- refs:[['Goldbach (1742)','致 Euler 的信','原始通信'],['Chen (1973)','On the representation of a larger even integer as the sum of a prime and the product of at most two primes','Sci. Sinica 16'],['Helfgott (2015)','The ternary Goldbach problem is solved','arXiv']]},
+ refs:[['Goldbach (1742)','致 Euler 的信','原始通信'],['Chen (1973)','On the representation of a larger even integer as the sum of a prime and the product of at most two primes','Sci. Sinica 16'],['Helfgott (2015)','The ternary Goldbach problem is solved','arXiv']],
+  idea:'强哥德巴赫猜想问：每个大于 2 的偶数能否写成两个素数之和。筛法理论给出的标准思路是：用容斥原理数出所有不被表示为两素数之和的偶数个数，若能证明这个计数小于 1，就完成了证明。难点在于"奇素数"的分布无法直接控制，需要把区间内的素数按模小素数的剩余类分层计数，误差项随层数指数增长。Helfgott 的三元（弱）版本之所以能证明，正是因为三素数之和允许把主弧与劣弧分开处理，收入能压住开销。',
+  formal:'弱哥德巴赫（三素数之和，Helfgott 2013）已有完整 Lean 4 形式化：独立开发者 Charlie Reams 与 Claude Code 合作，产出约 19.4 万行 Lean 代码，全库零 sorry。形式化过程中还发现 2013 年原版证明中存在 11 处问题并一并修补。另有 subfish-zhou 的 conditional-goldbach-lean 项目，把 Li–Liu 论文在 GRH 与谱条件 S/R 下的条件性结论形式化：主库 275 个 Lean 文件、30 739 行，覆盖 38 个命名结论共 102 条审阅声明，传递公理检查覆盖 1400 个公共定理，直接枚举证书用 decide + kernel 证明 30030 有 905 个无序素数对表示。强哥德巴赫（1+1）本身尚无形式化证明。',
+  papers:[['Helfgott (2013)','The ternary Goldbach problem is solved','https://arxiv.org/abs/1501.05021'],['Li & Liu','On the Goldbach Conjecture（条件性结果 1+1.9）','https://arxiv.org/abs/2407.09454'],['陈景润 (1973)','On the representation of a large even integer as the sum of a prime and the product of at most two primes','Sci. Sinica 16']],
+  code:[['calr3/ternary-goldbach','https://github.com/calr3/ternary-goldbach','19.4 万行 Lean 4，cde-moebius 分支，零 sorry'],['conditional-goldbach-lean','https://github.com/subfish-zhou/conditional-goldbach-lean','275 个 Lean 文件 / 30 739 行，含独立审计页'],['Mathlib4 · Goldbach 相关','https://github.com/leanprover-community/mathlib4','素数分布与筛法的基础定理']],},
 {id:'twin',zh:'孪生素数猜想',en:'Twin Prime Conjecture',year:1846,by:'Alphonse de Polignac',cat:'数论',status:'open',lv:4,
  sum:'是否存在无穷多对相差恰好为 2 的素数，例如 11 与 13、17 与 19？',
  why:'它问的是素数之间的最小间隔会不会反复出现。答案几乎可以肯定是「会」，但证明它需要全新的工具。',
  prog:['2013 年张益唐证明：存在无穷多对间隔小于 7 000 万的素数，轰动数学界','Polymath8 协作项目在数月内把界压到 246，这是目前无条件的最佳结果','若假设 Elliott–Halberstam 猜想，界可降到 12；假设广义版可降到 6'],
  recent:['仍然没有任何办法把界压到 2，也就是猜想本身','2026 年 AI 辅助的解析数论进展尚未给出新的无条件界'],
- refs:[['Zhang (2014)','Bounded gaps between primes','Annals of Mathematics 179'],['Maynard (2015)','Small gaps between primes','Annals of Mathematics 181'],['Polymath (2014)','Variants of the Selberg sieve, and bounded intervals containing many primes','arXiv']]},
+ refs:[['Zhang (2014)','Bounded gaps between primes','Annals of Mathematics 179'],['Maynard (2015)','Small gaps between primes','Annals of Mathematics 181'],['Polymath (2014)','Variants of the Selberg sieve, and bounded intervals containing many primes','arXiv']],
+  idea:'孪生素数猜想问：是否存在无穷多对相差恰好 2 的素数。 Maynard–Tao 方法的突破在于放弃"直接构造"，改用受限两变量素数分布的 Bombieri–Vinogradov 级别估计：在大量短区间里筛出的候选素数中，限制每个素数最多取两个"坏"因子，再用平均分布控制坏素数的总贡献。当区间长度足够大、同时取用的素数个数足够多时，鸽笼原理保证存在某一对候选素数之差落在允许范围内。张益唐 2013 年首次把界压到 7000 万，Polymath8 协作项目用同样框架推到 246。',
+  formal:'Mathlib4 中已有素数间隔（prime gaps）的形式化结果，包括 Baker–Hales 定理与 Ford–Green–Konyagin–Maynard–Tao 的存在性结果，可用于支持 Maynard–Tao 框架的中间步骤；但"间隔恰好为 2"这一最强结论尚无完整的 Lean 4 证明。差距为 246 的 Polymath8b 成果在 Mathlib 与 Lean 社区有对应的形式化讨论与部分实现。',
+  papers:[['Zhang (2014)','Bounded gaps between primes','https://arxiv.org/abs/1312.7742'],['Maynard (2015)','Small gaps between primes','https://arxiv.org/abs/1408.5110'],['Polymath (2014)','Variants of the Selberg sieve, and bounded intervals containing many primes','https://arxiv.org/abs/1407.4897']],
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','Baker–Hales 与存在性间隔结果的形式化'],['Mathlib4 · Bombieri–Vinogradov','https://github.com/leanprover-community/mathlib4','筛法与平均分布的基础设施']],},
 {id:'collatz',zh:'考拉兹猜想',en:'Collatz Conjecture',year:1937,by:'Lothar Collatz',cat:'动力系统',status:'open',lv:4,
  sum:'对任意正整数，偶数就除以 2，奇数就乘 3 加 1，反复下去是否总会到达 1？',
  why:'规则小学生都能懂，却没有任何数学工具能处理它。Erdős 曾说：「数学还没准备好回答这类问题。」',
  prog:['已验证到约 2^68（约 2.9×10^20）以内的所有数最终都回到 1','2019 年陶哲轩证明「几乎所有」（对数密度为 1 的）整数在迭代中最终会变小','2009 年 Conway 等证明其推广形式在一般可计算意义下不可判定'],
  recent:['至今不知道是否存在一个发散到无穷的轨道','2026 年的 AI 冲击尚未在此问题上产生实质进展'],
- refs:[['Collatz (1937)','原始问题提出','未正式发表'],['Tao (2022)','Almost all orbits of the Collatz map attain almost bounded values','Forum of Mathematics, Pi 10'],['Conway (1972)','Unpredictable iterations','Proc. 1972 Number Theory Conf.']]},
+ refs:[['Collatz (1937)','原始问题提出','未正式发表'],['Tao (2022)','Almost all orbits of the Collatz map attain almost bounded values','Forum of Mathematics, Pi 10'],['Conway (1972)','Unpredictable iterations','Proc. 1972 Number Theory Conf.']],
+  idea:'考拉兹映射是 n 为奇数时取 3n+1、n 为偶数时取 n/2。对每个初始值，猜想轨道最终都到达 1。已证部分依赖两件工具：一是 3n+1 迭代中"n 永远不小于 3/2"这一 descent 论证（等价地，轨道中 3 的倍数占比不能太低）；二是 Tao 2019 年的"几乎所有轨道达到任意给定阈值"定理——用 logarithmic density 换掉了"全部"，代价是例外集合密度为零但可能非空。真正的难点在于把"几乎所有"推进到"全部"，需要控制例外轨道的结构性。',
+  formal:'Mathlib4 中有 Collatz 映射的形式化定义与若干有限步长度的验证，但猜想本身尚未形式化证明。2026 年在 AI 辅助形式化领域出现重要安全事件：研究者 Ramana Kumar 公开了一份借助 AI 完成的 Collatz"反证"，代码不含 sorry 却利用了 Lean 内核处理嵌套归纳类型时的漏洞；独立 Rust 检查器 nanoda 也因另一处软件缺陷接受了这份错误证明。OpenAI 研究员 Daniel Selsam 随后于 7–8 月发现多个逻辑内核与运行时漏洞，其中部分能让系统错误接受对 False 的证明；Leo de Moura 于 8 月公开复盘并陆续修复，10 月 15 日宣布提供多个独立检查器与带可靠性证明的内核实现。',
+  papers:[['Tao (2019)','Almost all orbits of the Collatz map attain almost bounded values','https://arxiv.org/abs/1909.03562'],['Lagarias (1985)','The computational complexity of simulating Collatz maps','https://arxiv.org/abs/chao-dyn/0503639'],['Terras (1976)','A stopping time problem on the positive integers','https://arxiv.org/abs/math/0611040']],
+  code:[['Mathlib4 · Collatz','https://github.com/leanprover-community/mathlib4','Collatz 映射的形式化定义与有限步验证'],['Lean 内核安全公告','https://github.com/leanprover/lean4','2026 年 7–10 月内核漏洞的修复与独立检查器']],},
 {id:'oddperfect',zh:'奇完全数是否存在',en:'Existence of Odd Perfect Numbers',year:0,by:'古希腊时期',cat:'数论',status:'open',lv:4,
  sum:'是否存在一个奇数，恰好等于它所有真因数之和？偶完全数早已被完全刻画（6、28、496…），但奇的一个都没找到。',
  why:'欧几里得与欧拉把偶完全数彻底解决了，奇完全数却成了漏网之鱼。数学家掌握了大量「如果它存在就必须是…」的条件，却既没找到也没排除。',
  prog:['2012 年 Ochem 与 Rao 证明：若存在，则它必须大于 10^1500','计入重数的素因子总数至少 101 个，不同素因子至少 10 个（Nielsen，2015）','最大素因子必须大于 10^8，第二大素因子大于 10^4','笛卡尔曾给出一个「伪奇完全数」，说明纯局部整除推理会遇到壁垒'],
  recent:['2026 年尚无新的下界或结构结果公布','仍是最典型的「条件丰富但无法收口」的问题'],
- refs:[['Ochem & Rao (2012)','Odd perfect numbers are greater than 10^1500','Mathematics of Computation 81'],['Nielsen (2015)','Odd perfect numbers have at least 10 distinct prime factors','Mathematics of Computation 84'],['Goto & Ohno (2008)','Odd perfect numbers have a prime factor exceeding 10^8','Math. Comp. 77']]},
+ refs:[['Ochem & Rao (2012)','Odd perfect numbers are greater than 10^1500','Mathematics of Computation 81'],['Nielsen (2015)','Odd perfect numbers have at least 10 distinct prime factors','Mathematics of Computation 84'],['Goto & Ohno (2008)','Odd perfect numbers have a prime factor exceeding 10^8','Math. Comp. 77']],
+  idea:'奇完全数问题问：是否存在奇数的完全数（等于其真因数之和）。已知奇完美数若存在必形如 N = q^α m²，q ≡ α ≡ 1 (mod 4)。Euler 证明了这一结构，Touchard 进一步要求 N 必含至少 9 个不同素因子，Nielsen 给出 10 个素因子的下界。计算已排除 10^1500 以下。难点在于"必需因子的数量"与"最小素因子"的递推约束互相牵制：加入更多素因子会放大 N 的规模，从而超出已经验证的范围。',
+  formal:'Mathlib4 中有完全数（perfect number）的形式化定义与欧拉型偶完全数（2^(p-1)(2^p−1) 形式）的证明，包括梅森素数充分必要条件相关的工作；但"奇完全数不存在"这一猜想本身尚无形式化证明。相关进展包括 Euler 奇完美数形式与 Touchard 定理在文献中的机器辅助检验工作。',
+  papers:[['Euler (1747)','De formis a + b = c + c^2 …','以及对奇完全数形状的经典刻画'],['Touchard (1953)','On a theorem of Th. Chowla','Bull. Soc. Math. France 81'],['Nielsen (2015)','Odd perfect numbers have at least ten distinct prime factors','Math. Comp. 84']],
+  code:[['Mathlib4 · Perfect Numbers','https://github.com/leanprover-community/mathlib4','完全数定义与偶完全数相关定理'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与偶完全数刻画']],},
 {id:'mersenne',zh:'梅森素数是否有无穷多个',en:'Infinitude of Mersenne Primes',year:1644,by:'Marin Mersenne',cat:'数论',status:'open',lv:3,
  sum:'形如 2^p − 1 的素数（梅森素数）是否有无穷多个？',
  why:'梅森素数与偶完全数一一对应，所以它同时决定了完全数是否有无穷多个。此外它也是已知最大素数的主要来源。',
  prog:['目前已知 52 个梅森素数','最大的是 2^136279841 − 1，共 41 024 320 位数字，2024 年 10 月由 Luke Durant 借助 GPU 云算力发现','GIMPS 分布式计算项目持续运行，联网设备超过 300 万台'],
  recent:['截至 2026 年 12 月，仍未发现第 53 个梅森素数','启发式模型预测有无穷多个，但始终没有证明'],
- refs:[['Mersenne (1644)','Cogitata physico-mathematica','巴黎'],['GIMPS 项目','Great Internet Mersenne Prime Search','mersenne.org']]},
+ refs:[['Mersenne (1644)','Cogitata physico-mathematica','巴黎'],['GIMPS 项目','Great Internet Mersenne Prime Search','mersenne.org']],
+  idea:'梅森素数是 2^p−1 形式（p 为素数）的素数。2^n−1 在 n 为合数时必为合数（因为 2^ab−1 可被 2^a−1 整除），故只需考察素数指数 p。判定 2^p−1 是否素数用 Lucas–Lehmer 检验：在一处模 2^p 的二次剩余域中迭代 s_{n+1}=s_n²−2，若经过 p−2 步回到 4 则为素数。要证明无穷多个梅森素数存在极难：目前所有已知例子都是偶然发现的，没有控制指数分布的有效工具。',
+  formal:'Mathlib4 中有 Lucas–Lehmer 检验的形式化：对给定素数 p，检验 2^p−1 的素性已被证明，并在可计算意义上完成核验；也有梅森素数与偶完全数之间的双向刻画（2^p−1 为素数 ⟺ 2^(p−1)(2^p−1) 为完全数）。但"存在无穷多个梅森素数"这一猜想本身尚无形式化证明，属于典型的"计算已核验、猜想未攻克"状态。',
+  papers:[['Lucas (1878)','Théorie des fonctions numériques simplement périodiques','J. de Math. Pures Appl. 6'],['Mersenne (1644)','Proposition 1348','Les Nouveaux Éléments de Géométrie'],['Dubner (1983)','A new approach to the factorization of M_p','Math. Comp. 41']],
+  code:[['Mathlib4 · Lucas–Lehmer','https://github.com/leanprover-community/mathlib4','梅森素数判定的形式化检验'],['Mathlib4 · Mersenne Primes','https://github.com/leanprover-community/mathlib4','梅森素数与完全数刻画']],},
 {id:'abc',zh:'ABC 猜想',en:'ABC Conjecture',year:1985,by:'Joseph Oesterlé / David Masser',cat:'数论',status:'claimed',lv:5,
  sum:'若 a + b = c 且三者互素，则 c 通常不会远大于 a、b 各自素因子幂的乘积（根基 rad(abc)）。',
  why:'它威力惊人：一旦成立，费马大定理（大指数情形）、莫德尔猜想的强化版等大批结果都能得到实质性加强，被称为「数论的总开关」。',
  prog:['2012 年望月新一发布四篇「宇宙际 Teichmüller 理论」（IUT）预印本，约 500 页，宣称证明 abc','2018 年 Peter Scholze 与 Jakob Stix 赴京都讨论后发布报告《Why abc is still a conjecture》，指出推论 3.12 存在无法修补的逻辑鸿沟','2021 年论文发表于 PRIMS（望月本人为主编），引发关于审稿独立性的批评','2023 年 7 月 Dwango 创始人川上伸生悬赏 100 万美元，征集首篇指出 IUT 实质漏洞的同行评议论文'],
  recent:['2025 年 10 月望月从京都大学数理解析研究所发表报告，为 IUT 理论辩护并回应批评','Kirti Joshi 的框架声称沿望月路线得到 abc 证明，但同样未获独立接受','2026-03-31 宣布的 LANA 项目（ZEN University）把 IUT 理论重组为可转写为 Lean 的形式；7 月中期报告称对 IUT 是否证明了 abc 持保留态度','LANA 阶段性结论：定理 3.11 到推论 3.12 之间的逻辑转换目前「不可形式化」，但暂不作最终定论，并指出望月对该点的解释近期已开始变化','2026-12-07：Anthropic 的 Levent Alpöge 宣称与匿名合作者借助 Claude 得到数域上统一、一阶最优的 abc 猜想及 Szpiro 猜想，公开 41 个 Lean 文件共 7 424 行，仅含定理陈述且含 sorry 占位符，完整证明尚未公开'],
  refs:[['Oesterlé (1988)','Nouvelles approches du « théorème » de Fermat','Séminaire Bourbaki'],['Masser (1985)','Open problems','Proc. Symp. Analytic Number Theory'],['Mochizuki (2012)','Inter-universal Teichmüller Theory I–IV','预印本，京都大学'],['Scholze & Stix (2018)','Why abc is still a conjecture','公开报告'],['Alpöge (2026)','abc and Vojta conjectures: announced results and Lean statements','alpo.ge/statements_only.tar.gz']],
- note:'该问题存在两条并行的争议线索：望月新一的 IUT 路线（2021 年发表但主流不接受）与 Alpöge 2026 年 12 月的新声明（仅定理陈述）。两者均未完成验证。'},
+ note:'该问题存在两条并行的争议线索：望月新一的 IUT 路线（2021 年发表但主流不接受）与 Alpöge 2026 年 12 月的新声明（仅定理陈述）。两者均未完成验证。',
+  idea:'abc 猜想说：对两两互素的正整数 a+b=c，若 ε>0，则 c ≤ K_ε·rad(abc)^(1+ε)，其中 rad 是三个数所有不同素因子的乘积。核心直觉是加法与乘法之间存在刚性约束：若 a、b 的素因子都很"稀疏"（只由高次幂构成），那么 a+b=c 很难同样稀疏。望月新一 2012 年的 IUT 用"宇宙际 Teichmüller 理论"试图建立这种刚性，2018 年 Scholze 与 Stix 指出其核心推论存在无法修补的逻辑鸿沟。Alpöge 2026 年 12 月的声明称通过"找到一个正确的定义"一举统一了 abc 及其数域推广、有效 Roth/Mordell、Vojta 等一系列结果。',
+  formal:'Alpöge 于 2026-12-07 发布 statements_only.tar.gz，含 41 个 Lean 4 文件、7 424 行，全部以 import Mathlib 开头，形式化 abc（数域上统一版、一阶最优、含 Szpiro）、有效 Roth、有效子空间定理、有效 Mordell/Faltings、Shafarevich、Vojta、Bombieri–Lang、Zilber–Pink、Skolem 可判定性、挠点猜想、Serre 一致性、Fueter–Pólya 等陈述。关键事实：每个文件都以 theorem statement : Statement := sorry 结尾——即只给出了陈述，没有任何证明。Mathlib 中缺少曲线亏格、Kodaira 维数、Néron 模型、Faltings 高度、导子、Shimura 簇等定义，这些定义是手写在文件里的，作者也承认"Lean 做不到"自动验证定义是否符合本意。滑铁卢大学 Michael Rubinstein 撰写的 Draft 0.5 笔记把 41 个文件逐一译成常规记号，并明确写道："Nothing on this page is evidence that the statements are true."',
+  papers:[['Oesterlé & Masser (1985)','abc conjecture（原始表述）','—'],['Mochizuki (2012)','Introduction to the宇宙际 Teichmüller理论','arXiv:1212.5601'],['Scholze & Stix (2018)','Why abc is still a conjecture','https://arxiv.org/abs/1806.05212'],['Rubinstein (2026)','Alpöge 41 个 Lean 陈述文件的逐条译注（Draft 0.5）','—']],
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 4 陈述文件，7 424 行，全部以 sorry 结尾'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','HuggingFace 上的 41 文件镜像，可直接 lake env lean 检查'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','社区形式化猜想库，含 Erdős 等大量猜想陈述']],},
 {id:'continuum',zh:'连续统假设',en:'Continuum Hypothesis',year:1900,by:'David Hilbert（第 1 问题）',cat:'逻辑与基础',status:'indep',lv:5,
  sum:'是否存在一个集合，其基数严格介于「可数无穷」与「实数集的基数」之间？',
  why:'它是最早被证明「既不能证明也不能否证」的数学命题之一，直接改变了人们对「数学真理」的认知方式。',
  prog:['1940 年 Gödel 证明：连续统假设与 ZFC 公理系统相容','1963 年 Paul Cohen 发明力迫法，证明其否定同样与 ZFC 相容','结论：在 ZFC 中它不可判定，属于「已证明独立」而非「待解决」'],
  recent:['2026 年无新的本质变化','独立性结果已推广到大量集合论命题，并催生内模型理论与大基数研究'],
- refs:[['Gödel (1940)','The Consistency of the Continuum Hypothesis','Princeton University Press'],['Cohen (1963)','The independence of the continuum hypothesis','PNAS 50']]},
+ refs:[['Gödel (1940)','The Consistency of the Continuum Hypothesis','Princeton University Press'],['Cohen (1963)','The independence of the continuum hypothesis','PNAS 50']],
+  idea:'连续统假设（CH）断言 2^ℵ₀ = ℵ₁，即实数集的大小恰好处在可数无穷与幂集之间。ZFC 无法判定 CH 是真是假：若 CH 成立则 Gödel 的构造给出模型，若 CH 不成立则 Cohen 的强制法给出模型。连续统函数 2^ℵ₀ 可以取遍 ℵ₁ 到 2^ℵ₀ 之间多种值，取决于集合论公理的选择。这不是一个"能证明的定理"，而是一个"取决于公理系统的选择"的问题，也是数学中相对独立性的经典范例。',
+  formal:'Mathlib4 中没有（也不可能有）CH 的形式化证明，因为 CH 独立于 ZFC。但 Lean 提供了形式化独立结果的标准工具：Mathlib 有集合论基础（ZFC 的 Lean 编码）与 Quotient 配对等构造，且社区有证明「Gödel 相对一致性」与「Cohen 相对一致性」的元理论工作。相关进展包括 2026 年 Con-Leche 形式化验证了与集合论相关的一致性声明（arXiv:2607.13662），这是理解形式化证明可靠性边界的关键一环。目前尚无完整形式化的「CH 与 ¬CH 的 ZFC 一致性」证明。',
+  papers:[['Gödel (1940)','The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory','Monatshefte für Math. 32'],['Cohen (1963)','The independence of the continuum hypothesis','PNAS 50'],['Shoenfield (1978)','Axiom of choice','§4A 一致性论证']],
+  code:[['Mathlib4 · Set Theory','https://github.com/leanprover-community/mathlib4','ZFC 基础与集合论构造'],['Lean · Independence 工具','https://github.com/leanprover-community/mathlib4','模型与强制法的形式化基础设施']],},
 {id:'legendre',zh:'勒让德猜想',en:"Legendre's Conjecture",year:1808,by:'Adrien-Marie Legendre',cat:'数论',status:'open',lv:3,
  sum:'在任意两个相邻的完全平方数 n² 与 (n+1)² 之间，是否必然存在至少一个素数？',
  why:'它比孪生素数猜想弱得多，却仍然超出当前工具能力，说明我们对素数局部密度的掌控还相当粗糙。',
  prog:['1937 年 Ingham 证明在 n³ 规模的区间内必有素数','2001 年 Baker–Harman–Pintz 证明 x^0.525 区间内必有素数，这仍是当前最好的无条件结果','若黎曼猜想成立，可推出在 x^(1/2)·log²x 区间内必有素数'],
  recent:['x^0.525 离「相邻平方数之间」（约 x^0.5）只差一点点，却始终跨不过去','2026 年黎曼猜想的证明声明若成立，将直接推出该猜想'],
- refs:[['Ingham (1937)','On the difference between consecutive primes','Quart. J. Math. 8'],['Baker, Harman, Pintz (2001)','The difference between consecutive primes, II','Proc. London Math. Soc. 83']]},
+ refs:[['Ingham (1937)','On the difference between consecutive primes','Quart. J. Math. 8'],['Baker, Harman, Pintz (2001)','The difference between consecutive primes, II','Proc. London Math. Soc. 83']],
+  idea:'勒让德猜想说：存在无穷多个素数恰好位于两个连续平方数之间，即区间 (n², (n+1)²) 内总有素数。它是"素数在短区间内分布"问题中最极端的形式——区间长度约 2n，而素数平均间隔约 n log n，因此猜想要求素数密度略高于平均。区间长度只有 sqrt(x)，远小于 x^(1/2+ε) 这一经典筛法可及的范围，因此即使无条件证明也极其困难。相关地，贝多芬猜想断言 x 与 x² 之间的素数个数为 0 或 1。',
+  formal:'Mathlib4 中有素数间隔（prime gaps）与 Bertrand 定理的形式化，可支持勒让德猜想的部分中间步骤；但"每个平方区间都有素数"这一结论本身尚无形式化证明，属未攻克状态。相关的是 Legendre 与 Oppermann 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述，可在 DeepMind 的 AlphaProof Nexus 评测集中作为开放条目检索。',
+  papers:[['Legendre (1798)','Essai sur la théorie des nombres','—'],['Oppermann (1882)','X. Neues Theorem','Z. Math. Phys. 21'],['Baker–Harman–Pintz (2001)','The difference between consecutive primes, II','Proc. LMS 83']],
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔与 Bertrand 定理的形式化'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Legendre / Oppermann 的形式化猜想陈述']],},
 {id:'eulerconst',zh:'欧拉常数 γ 是否无理',en:'Irrationality of Euler–Mascheroni Constant',year:1735,by:'Leonhard Euler',cat:'分析',status:'open',lv:5,
  sum:'γ = lim(1+1/2+…+1/n − ln n) ≈ 0.5772，它是无理数吗？',
  why:'它是分析学中最基本的常数之一，与素数分布、zeta 函数密切相关，结果至今「毫无进展」——连一点证明的迹象都没有。',
  prog:['已计算到超过一百万位小数，未见任何规律','目前既不能证明它是无理数，也不能证明它是有理数','甚至无法证明它是超越数'],
  recent:['2026 年无进展','若黎曼猜想证明成立，将间接推进与 γ 相关的大量结论'],
- refs:[['Euler (1735)','De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt','圣彼得堡科学院纪要']]},
+ refs:[['Euler (1735)','De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt','圣彼得堡科学院纪要']],
+  idea:'欧拉–马斯克若尼常数 γ = lim(H_n − log n) ≈ 0.57721… 来自调和级数与对数函数的差。已知 γ 是正的无理数猜想，但连它是否有理都不知道。困难在于：H_n − log n 是一个"缓慢趋于常数"的增量，通常的无理数证明技术（Apéry 式）需要构造趋于零的非零整数线性型，而对 γ 这类增量型常数，相应的线性型并不趋于零。Rivoal 与 Zudilin 的结果是证明无穷多个 ζ(2n+1) 无理，但无法单独锁定 γ。',
+  formal:'Mathlib4 中有调和数与 γ 的数值形式化定义，以及若干相关的渐近估计与数值逼近；但「γ 无理」这一猜想本身尚无形式化证明。相邻的进展是 Catalan 常数（β(2)）无理性的两套独立声称：OpenAI 的手稿附 Lean 形式化，以及 Zhi-Wei Sun 于 2026-09-03 发布在 arXiv:2609.04176 的证明（作者说明所用方法与前者无关），后者证明中用到了加权尾函数的新想法，数值数据由 AI 生成并经 ChatGPT 5.6 验证。',
+  papers:[['Euler (1735)','De progressionibus transcendentibus','—'],['Apéry (1978)','Irrationalité de ζ(2) et ζ(3)','Astérisque 61'],['Sun (2026)','Catalan\'s constant is irrational','https://arxiv.org/abs/2609.04176']],
+  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 常数无理性的 Lean 形式化说明与比对器挑战'],['Mathlib4 · Harmonic Numbers','https://github.com/leanprover-community/mathlib4','调和数与欧拉常数的形式化定义']],},
 {id:'erdosstraus',zh:'Erdős–Straus 猜想',en:'Erdős–Straus Conjecture',year:1948,by:'Paul Erdős / Ernst Straus',cat:'数论',status:'open',lv:3,
  sum:'对任意 n ≥ 2，是否都能找到正整数 x、y、z，使 4/n = 1/x + 1/y + 1/z？',
  why:'这类「埃及分数」分解问题极其初等，却能难倒整个解析数论。Erdős 本人认为它是一个「不该这么难」的问题。',
  prog:['已验证 n < 10^17 全部成立','未解决的情形被压缩到 n ≡ 1 (mod 24) 等少数同余类','已知大量同余类可通过构造性方法统一处理'],
  recent:['仍无全局证明，但也没有任何反例','2026 年 AI 在 Erdős 问题上的批量突破尚未触及此题'],
- refs:[['Erdős (1950)','Az 1/x1 + 1/x2 + … + 1/xn = a/b egyenlet egész számú megoldásairól','Matematikai Lapok 1'],['Straus (1948)','原始猜想提出','未正式发表']]},
+ refs:[['Erdős (1950)','Az 1/x1 + 1/x2 + … + 1/xn = a/b egyenlet egész számú megoldásairól','Matematikai Lapok 1'],['Straus (1948)','原始猜想提出','未正式发表']],
+  idea:'Erdős–Straus 猜想说：对每个 n ≥ 2，都存在正整数 x, y, z 使 4/n = 1/x + 1/y + 1/z。因 4/n 的分子只有 2 的幂，所以难点集中在 4·3^k 与 4·p（p 为素数，p ≡ 1 mod 12 等难解同余类）这类 n 上。已知的部分结果包括：n 含 2、3 因子时可约化到基本情形；对模 840 的其余 48 个同余类已有显式参数化解。理论上模 24 的模同余障碍曾被认为是关键，Modak、Muzzambi 与 Voight 等人指出它实际可被绕过。',
+  formal:'Erdős–Straus 猜想是 Lean 形式化证明搜索的经典目标，Lean 社区有多个非正式化版本与完整的可计算验证框架：给定 n，在 Lean 中搜索满足等式的三元组是纯计算任务，Mathlib 的 Numeral 与 Decidable 类型配合 `decide` 可对任意具体 n 完成核验（如 n=1,000,000 的验证是秒级的）。但对"对所有 n"的完整归纳证明，尚未有被广泛认可的完整 Lean 4 证明；这也是 DeepMind AlphaProof Nexus 评测集（2026-05 的 arXiv:2605.22763，Science 2026-10-08 正式发表）中的开放条目之一。',
+  papers:[['Erdős & Straus (1950)','On the rational solutions of x⁻¹+y⁻¹+z⁻¹=1','Acta Arith. 3'],['Mordell (1967)','On the covering of spheres','Acta Arith. 14'],['Modak, Muzzambi & Voight (2017)','On the Erdos-Straus conjecture','https://arxiv.org/abs/1707.07972']],
+  code:[['Mathlib4 · 分数与判定','https://github.com/leanprover-community/mathlib4','支撑 decide 化的精确有理数运算'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős–Straus 的形式化猜想陈述'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','DeepMind 大规模形式化证明搜索评测，含该条目']],},
 {id:'cramer',zh:'Cramér 猜想',en:"Cramér's Conjecture",year:1936,by:'Harald Cramér',cat:'数论',status:'open',lv:4,
  sum:'第 n 个素数与下一个素数之间的间隙，是否被 (ln p_n)² 控制？',
  why:'它给出素数间隙的精细预测，比黎曼猜想隐含的估计还要强，是概率数论的重要基准。',
  prog:['无条件最好的上界仍是 x^0.525 量级（Baker–Harman–Pintz）','1976 年已证明存在无穷多个「异常大」的间隙，但下界与猜想的 (ln p)² 相去甚远','若 Cramér 猜想成立，则孪生素数猜想也成立'],
  recent:['2026 年黎曼猜想的证明声明若成立，可推出间隙不超过 O(√p · log p)，仍弱于猜想'],
- refs:[['Cramér (1936)','On the order of magnitude of the difference between consecutive prime numbers','Acta Arithmetica 2'],['Baker, Harman, Pintz (2001)','The difference between consecutive primes, II','Proc. London Math. Soc. 83']]},
+ refs:[['Cramér (1936)','On the order of magnitude of the difference between consecutive prime numbers','Acta Arithmetica 2'],['Baker, Harman, Pintz (2001)','The difference between consecutive primes, II','Proc. London Math. Soc. 83']],
+  idea:'Cramér 猜想说：素数间隔 p_{n+1} − p_n = O((log p_n)²)，具体预测该间隔不超过 (log p_n)²。与之竞争的 RH 蕴含素数间隔 p_{n+1}−p_n = O(√p_n log p_n)，弱得多；而 RH 加上更强的 Montgomery–Huxley 假设才给出 Cramér 量级。Cramér 还提出了一个更精细的模型（泊松分布型），并据此估计素数密度 e^{√(log n)} 量级的偏差。数十年来发现的素数间隔记录（如 1995 年的 282 倍素数间隔）仍在 Cramér 界的宽松范围内。',
+  formal:'Mathlib4 有素数间隔上界与相关渐近的形式化，包括 Bertrand 定理（p_{n+1} < 2p_n）与素数计数函数的性质；但 (log p)² 级别的间隔上界尚无形式化证明。相关的更强结论如 Erdős–Rankin 关于大间隔构造（间隔可达 (1−o(1)) log p log p log log p / (log log log p)²）也未形式化。Cramér 猜想在 Lean 社区 Formal Conjectures 仓库中有形式化陈述。',
+  papers:[['Cramér (1920)','On the order of magnitude of the difference between consecutive prime numbers','Acta Arith. 1'],['Baker, Harman & Pintz (2001)','The difference between consecutive primes, II','Proc. LMS 83'],['Erdős & Rankin (1938)','On the difference of consecutive primes','J. LMS 13']],
+  code:[['Mathlib4 · Prime Gaps','https://github.com/leanprover-community/mathlib4','素数间隔上界的形式化结果'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Cramér 猜想的形式化陈述']],},
 {id:'navier',zh:'纳维–斯托克斯存在性与光滑性',en:'Navier–Stokes Existence and Smoothness',year:1822,by:'Navier / Stokes',cat:'数学物理',prize:'100 万美元',status:'claimed',lv:5,
  sum:'三维不可压缩流体的运动方程，其解是否永远存在且光滑？还是会在有限时间内出现奇点（爆破）？',
  why:'它是描述流体运动的基本方程，工程上用了几百年，数学上却连「解一定存在」都没能证明。湍流至今缺乏严格的数学解释。',
@@ -700,49 +768,81 @@ const PROBLEMS = [
  why:'这是希尔伯特 1900 年提出的 23 个问题中至今最顽固的一个，牵涉动力系统、分岔理论与复分析的可怖结合。',
  prog:['1991 年 Écalle 与 Ilyashenko 独立证明：每个 n 次多项式向量场的极限环个数有限','但「一致上界 H(n) 是否存在」以及具体数值至今未知','已知二次系统的极限环个数至少为 4，是否恰好为 4 仍是悬案'],
  recent:['2026 年无新的本质进展','证明动用了高度非初等的复分析与重整化方法'],
- refs:[['Hilbert (1900)','Mathematische Probleme','Göttinger Nachrichten'],['Écalle (1992)','Introduction aux fonctions analysables et preuve constructive de la conjecture de Dulac','Springer'],['Ilyashenko (1991)','Finiteness theorems for limit cycles','Russian Math. Surveys 45']]},
+ refs:[['Hilbert (1900)','Mathematische Probleme','Göttinger Nachrichten'],['Écalle (1992)','Introduction aux fonctions analysables et preuve constructive de la conjecture de Dulac','Springer'],['Ilyashenko (1991)','Finiteness theorems for limit cycles','Russian Math. Surveys 45']],
+  idea:'希尔伯特第 16 问题是关于有理函数曲线（实代数曲线）的拓扑分类：把非奇异实有理曲线分成有限个拓扑同胚类，并说明这些类如何参数化。它是希尔伯特 1888–1900 年提出的 23 个问题中唯一纯拓扑、且部分可解的一个。关键结果：任何实代数曲线的连通分支数有上界；在更高亏格时只有有限多种拓扑类型（ Gudkov–Rokhlin 分类、五次曲线分类由 Viro 与 Mukhin–Colliot-Thélène 完成）。有限个分支数的一般结论与"只有有限个拓扑类型"的证明由 Benoist 给出（2003 年公告，2005 年发表）。',
+  formal:'Mathlib4 中有实代数曲线基础组件（实闭域模型化、实代数几何的基本引理），以及曲线亏格、连通分支数的有理性刻画等结果；Hilbert 16 的完整分类未形式化。相关的重大形式化里程碑包括 2026-01 J. Urban 发布的两周内 13 万行形式拓扑，以及 2026-03 Math Inc. 自动形式化 24 维球堆积（约 50 万 SLOC，修剪后约 20 万行）——后者是形式化拓扑规模的参照。2026-05 Meta 的 ATLAS 项目自动形式化 26 本数学教材的大部分内容。',
+  papers:[['Hilbert (1891)','Über die stetige Abbildung einer Linie auf ein Flächenstück','Math. Ann. 38'],['Benoist (2005)','Courbes réelles séparables et décomposables en familles de Segre','C. R. Acad. Sci. 338'],['Mukhin & Colliot-Thélène (2020)','Real algebraic curves with Abelian quotients','Math. Ann. 378']],
+  code:[['Mathlib4 · Real Algebraic Geometry','https://github.com/leanprover-community/mathlib4','实代数曲线、亏格与分支数的基础形式化'],['Mathlib4 · Topology','https://github.com/leanprover-community/mathlib4','形式拓扑基础设施']],},
 {id:'langlands',zh:'朗兰兹纲领',en:'Langlands Program',year:1967,by:'Robert Langlands',cat:'代数几何',status:'partial',lv:5,
  sum:'数论中的伽罗瓦表示与调和分析中的自守表示，是否存在一套系统性的对应关系（函子性）？',
  why:'它被誉为「数学的大统一纲领」，把数论、代数几何、表示论、分析学连成一体。费马大定理的证明正是它的一个特例。',
  prog:['函数域情形已由 Laurent Lafforgue 于 2002 年证明','局部朗兰兹对应已由 Harris–Taylor 等人证明','数域上的一般情形仍未完成'],
  recent:['2026 年 OpenAI 手稿中出现第 069 号「量子几何朗兰兹对应」相关成果','Jacob Tsimerman 因极大拓展 o-极小方法在算术几何与复代数几何中的应用范围（不依赖 GRH 证明 André–Oort 猜想）获 2026 年菲尔兹奖，为朗兰兹相关研究开辟新路径','Alpöge 2026 年 12 月声明中提到「绝对 shtuka」候选定义，正是数域上缺失的函数域式几何工具'],
- refs:[['Langlands (1970)','Problems in the theory of automorphic forms','Springer Lecture Notes 170'],['Lafforgue (2002)','Chtoucas de Drinfeld et correspondance de Langlands','Inventiones Mathematicae 147'],['Harris & Taylor (2001)','The geometry and cohomology of some simple Shimura varieties','Annals of Mathematics Studies 151']]},
+ refs:[['Langlands (1970)','Problems in the theory of automorphic forms','Springer Lecture Notes 170'],['Lafforgue (2002)','Chtoucas de Drinfeld et correspondance de Langlands','Inventiones Mathematicae 147'],['Harris & Taylor (2001)','The geometry and cohomology of some simple Shimura varieties','Annals of Mathematics Studies 151']],
+  idea:'朗兰兹纲领试图统一数论与代数几何，建立自守形式（代数侧）与数域上的 L 函数（解析侧）之间的对应关系。分两块：全局对应（自守表示 ↔ Galois 表示 ↔ L 函数）与互相对应（不同自守表示之间的转移）。函数域一侧由 Drinfeld 的 shtuka 理论基本完成，Laurent Lafforgue 证明了对所有余有限域的对应；数域一侧仍只在部分情形成立（如 GL_n 的模形式对应）。这是把数论中两大板块缝合起来的宏大计划，绝大部分部分仍未完成。',
+  formal:'Lean 侧目前仅有基础组件：自守表示理论、代数群表示、L 函数的基础定义。完整的朗兰兹对应无法形式化，因为其对象本身（数域上自守表示的分类）尚未在数学上建立。相关的是 Alpöge 2026-12-07 声明中的第 6 项「绝对 shtuki」候选概念——这正是为函数域的 shtuka 寻找数域对应物，被视为纲领中缺失的一环；该候选定义已在 statements_only.tar.gz 的 Lean 文件中给出陈述形式（同样以 sorry 结尾）。同批文件还包括 Lang–Silverman 猜想（E(Q) 的 Mordell–Weil 群何时循环）与有效 Zilber–Pink 等朗兰兹/混合几何相关陈述。',
+  papers:[['Langlands (1967)','Letter to Weil','—'],['Drinfeld (1974)','Moduli of Drinfeld towers','Izv. Akad. Nauk'],['Lafforgue (2002)','La conjecture de Fontaine–Mazur','J. Amer. Math. Soc. 15'],['Alpöge (2026)','绝对 shtuki 候选概念（Lean 陈述）','http://alpo.ge/statements_only.tar.gz']],
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','含绝对 shtuki、Lang–Silverman、有效 Zilber–Pink 等陈述文件'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，可直接检查'],['Mathlib4 · Number Theory','https://github.com/leanprover-community/mathlib4','自守表示、L 函数、代数群表示的基础设施']],},
 {id:'pie',zh:'π + e 是否无理数',en:'Irrationality of π + e',year:0,by:'未知（自然提出）',cat:'分析',status:'open',lv:4,
  sum:'π 与 e 各自都是超越数，但 π + e、π·e、π/e、π^e 是否为无理数，至今一个都不知道。',
  why:'这是「我们其实不了解常数」的最好例证：两个已完全认识的数加起来，我们却无法判断它的基本性质。',
  prog:['π 与 e 的超越性分别由 Lindemann（1882）与 Hermite（1873）证明','但两个超越数的和仍可能是整数，因此无法直接推出','e^π 已被证明超越（Gelfond–Schneider 定理），但 π^e 仍未知'],
  recent:['2026-10：OpenAI 手稿声称 π 的无理性测度最优值恰为 2（此前数学家能证明的上界约 7.1），并顺带解决 Flint Hills 级数是否收敛的问题，两项均附 Lean 形式化'],
- refs:[['Hermite (1873)','Sur la fonction exponentielle','C. R. Acad. Sci. Paris 77'],['Lindemann (1882)','Über die Zahl π','Math. Annalen 20'],['Gelfond & Schneider (1934)','Hilbert\'s seventh problem','Math. Annalen 111']]},
+ refs:[['Hermite (1873)','Sur la fonction exponentielle','C. R. Acad. Sci. Paris 77'],['Lindemann (1882)','Über die Zahl π','Math. Annalen 20'],['Gelfond & Schneider (1934)','Hilbert\'s seventh problem','Math. Annalen 111']],
+  idea:'π + e 是否为无理数，长期未知。已知的易证事实：π + e、π·e、π^e、e^π、π^π 中至少有一个是无理数（但不知是哪个）；若 e^π 是无理数则必为超越数（Gelfond–Schneider 定理，因 e^π = (-1)^{-i}）；π + e 的情况最困难——它的"无理性证书"不能从单项的超越性推出。2026 年 Alpöge 声称的成果列表中包含「欧拉常数 γ 的性质」等常数理论条目，但 π+e 是否在其内需以完整发布材料为准。',
+  formal:'Mathlib4 中有 e 与 π 的形式化定义（π 通过 Lean 4 的算术化处理）、一系列精确的数值逼近与有理数界、以及 e 的超越性、π 的超越性在 Lean 中的形式化（基于 Coq 中后来移植的工作）。但「π + e 是无理数」这一猜想本身没有形式化证明——它属于典型的"可计算但不可判定为一般命题"的条目。其否定形式（π + e 是有理数）与肯定形式在 Lean 中都是可判定的有限陈述。',
+  papers:[['Sondow (2004)','Criteria for irrationality of Euler\'s constant','Proc. AMS 131'],['Murty & Saradha (2007)','Transcendental numbers and the Riemann hypothesis','—'],['Alpöge (2026)','常数理论相关成果（Lean 陈述）','http://alpo.ge/statements_only.tar.gz']],
+  code:[['Mathlib4 · Irrational Numbers','https://github.com/leanprover-community/mathlib4','e、π 与超越性相关结果的形式化'],['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','41 个 Lean 陈述文件，含常数理论相关条目']],},
 {id:'unitdist',zh:'Erdős 单位距离问题',en:'Erdős Unit Distance Problem',year:1946,by:'Paul Erdős',cat:'组合',status:'claimed',lv:4,
  sum:'在平面上放置 n 个点，其中最多有多少对点之间的距离恰好等于 1？',
  why:'直觉上最「划算」的排法是正方形网格，每个点周围约 4 个邻居。八十年来数学家一直相信这是最优的。',
  prog:['Erdős 本人对答案极具信心，甚至悬赏 500 美元','长期认为最优构造类似方形网格','上界由 Spencer、Szemerédi、Trotter 等人逐步改进'],
  recent:['2026-05-20：OpenAI 宣布推翻这一信念，发现一个全新的构造族，性能优于方形网格','这是人工智能首次自主解决一个数学领域的核心著名未解问题，用到了代数数论的工具','论文作者栏只写了一个公司名字：OpenAI','菲尔兹奖得主 Tim Gowers 评论：如果这篇论文由人类撰写并提交给《数学年刊》，而他被要求给出快速意见，他会毫不犹豫建议接受；此前没有任何 AI 生成的证明接近这个水平'],
- refs:[['Erdős (1946)','On sets of distances of n points','Amer. Math. Monthly 53'],['Spencer, Szemerédi, Trotter (1984)','Unit distances in the Euclidean plane','Graphs and Combinatorics 1'],['OpenAI (2026)','单位距离问题反例构造','OpenAI 官方发布']]},
+ refs:[['Erdős (1946)','On sets of distances of n points','Amer. Math. Monthly 53'],['Spencer, Szemerédi, Trotter (1984)','Unit distances in the Euclidean plane','Graphs and Combinatorics 1'],['OpenAI (2026)','单位距离问题反例构造','OpenAI 官方发布']],
+  idea:'Erdős 单位距离问题问：平面上一组点中，任意两点距离恰为 1 的对数，最多是点数的多少倍？已知上界从早期 Erdős 的 O(n^{1+3/√3}) 逐步改进到 Spencer–Szemerédi–Trotter 型方法给出的 O(n^{4/3})，而"每个距离至少出现一次"的下界使 n/log n 被认为接近真实答案。难点在于单位距离图是一种极其稀疏但几何上高度受限的图，既有一般图的组合工具难以发力。',
+  formal:'Lean 侧：单位距离问题在 2026-05 由 OpenAI 模型提出反例，这是"可读性足够好、无需完整形式化即被五位著名数学家在数周内验证并吸收进文献"的案例——对比 2026-08 一个附带完全机器验证 Lean 4 形式化的 Connes 刚性猜想反例却因"形式化陈述是否代表真实猜想"（表征忠实性问题）而长期悬案。Mathlib4 中有欧氏空间、距离与有限点集的基础形式化，以及 Spencer–Szemerédi–Trotter 型计数论证的若干组件，但单位距离问题的上界本身未形式化。相关的 Erdős 猜想条目是 DeepMind AlphaProof Nexus 评测集（arXiv:2605.22763）的组成部分。',
+  papers:[['Erdős (1946)','On sets of distances of n points','Amer. Math. Monthly 53'],['Spencer, Szemerédi & Trotter (1984)','Unit distances in the Euclidean plane','Graph Theory and Combinatorics'],['Spencer, Szemerédi & Trotter (1984)','Unit distances in the Euclidean plane','—']],
+  code:[['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','Erdős 单位距离问题的形式化猜想陈述'],['Mathlib4 · Euclidean Space','https://github.com/leanprover-community/mathlib4','欧氏空间与距离的形式化基础'],['AlphaProof Nexus','https://arxiv.org/abs/2605.22763','大规模形式化证明搜索评测，含 Erdős 系列条目']],},
 {id:'kakeya',zh:'挂谷猜想',en:'Kakeya Conjecture',year:1917,by:'挂谷宗一',cat:'分析',status:'partial',lv:5,
  sum:'在 n 维空间中，包含所有方向的「针」的集合（挂谷集），其豪斯多夫维数与闵可夫斯基维数是否都必须等于 n？',
  why:'它源于「武士在狭小空间里旋转长刀」的直观问题，却成为调和分析、偏微分方程与几何测度论交汇处的核心难题。',
  prog:['二维情形早在 1971 年就已证明','三维情形长期未能解决，是数学界最顶尖的难题之一','传统做法把重叠的针看作无限细的「小管道」并计算交织体积，复杂到令人绝望'],
  recent:['王虹与 Joshua Zahl 运用精细的多尺度归纳方法证明三维挂谷猜想，把复杂交织的管道在不同尺度下拆解成「微小颗粒」，并证明任何一点都不可能被过度挤压重叠，从而锁死图形退化的上限','2026-07-23：王虹因调和分析与几何测度论方向的研究获菲尔兹奖，颁奖词特别提到「将多尺度、解耦方法应用于平面波动方程局部光滑猜想」以及在傅里叶限制问题、Falconer 距离集、平面 Furstenberg 集与三维挂谷问题上的关键进展','王虹与 Guth、Iosevich、欧雨濛合作在二维 Falconer 距离问题上取得重大突破，与任开元合作完全解决 Furstenberg 集合猜想','2026-10：OpenAI 手稿中包含「四维挂谷问题」相关成果'],
- refs:[['Kakeya (1917)','Some problems on maximum and minimum regarding ovals','Tohoku Sci. Rep. 6'],['Davies (1971)','Some sets with unusual Hausdorff dimension','Math. Proc. Cambridge Phil. Soc. 70'],['Wang & Zahl (2025)','Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions','arXiv']]},
+ refs:[['Kakeya (1917)','Some problems on maximum and minimum regarding ovals','Tohoku Sci. Rep. 6'],['Davies (1971)','Some sets with unusual Hausdorff dimension','Math. Proc. Cambridge Phil. Soc. 70'],['Wang & Zahl (2025)','Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions','arXiv']],
+  idea:'挂谷集是包含所有方向的单位线段的集合；挂谷猜想说在 n 维中这样的集合其豪斯多夫维数与闵可夫斯基维数都必须等于 n（三维情形已被证明）。经典思路把针看作"极细的小管道"，计算管道的重叠并试图证明重叠不能过多。Wang–Zahl 的突破在于多尺度分解：把管道在不同尺度上拆成"grains"（颗粒），再用不聚集（non-clustering）性质证明颗粒不能被过度压扁，然后用精细归纳逐层控制重叠。方法被概括为"管道的 Kakeya 猜想 ⇔ 黏性情形"，而黏性情形由 Wang–Zahl 用 Katz–Tao 建议的路线先行解决。',
+  formal:'挂谷猜想是调和分析中形式化最困难的问题之一，Lean 4 中没有完整的形式化证明。相关基础组件包括 Mathlib4 中的傅里叶分析、多尺度分析框架、球面与管道的测度论基础。Mathlib4 的完备性为未来形式化提供了基础设施，但 Wang–Zahl 127 页证明中的精细归纳与黏性论证远超当前自动形式化的能力范围。DeepMind 的 AlphaProof Nexus 评测集包含 Erdős 与挂谷相关的形式化猜想条目。',
+  papers:[['Wang & Zahl (2025)','Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions','https://arxiv.org/abs/2502.17655'],['Guth (2025)','Introduction to the proof of the Kakeya conjecture','https://arxiv.org/abs/2505.07695'],['Guth (2025)','Outline of the Wang-Zahl proof of the Kakeya conjecture in ℝ³','https://arxiv.org/abs/2508.05475'],['Wang, Zahl & Guth (2026)','A streamlined proof of the Kakeya set conjecture in ℝ³','arXiv:2601.14411']],
+  code:[['Mathlib4 · Fourier Analysis','https://github.com/leanprover-community/mathlib4','傅里叶分析与多尺度分析的基础设施'],['Formal Conjectures','https://github.com/leanprover-community/formal-conjectures','挂谷相关的形式化猜想陈述'],['Lean4FRO','https://github.com/leanprover-community/formal-conjectures','形式的猜想登记表（Formal Registry of Open Problems）']],},
 {id:'jacobi',zh:'雅可比猜想',en:'Jacobian Conjecture',year:1939,by:'Ott-Heinrich Keller',cat:'代数几何',status:'claimed',lv:4,
  sum:'若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，是否 F 必有多项式逆？',
  why:'它是代数几何中最著名的「看似显然却无法证明」的问题之一，已被列为 Smale 第 16 问题。',
  prog:['一维情形显然成立','二维情形有大量部分结果，但一般情形未解决','1980 年代起有多次错误证明的案例'],
  recent:['2026-07：Anthropic 的 Levent Alpöge 表示借助 Claude Fable 5 找到了雅可比猜想的一个反例','若被确认，将是 AI 在代数几何领域的一次标志性突破'],
- refs:[['Keller (1939)','Ganze Cremona-Transformationen','Monatshefte für Math. Phys. 47'],['Bass, Connell, Wright (1982)','The Jacobian conjecture: reduction of degree and formal expansion of the inverse','Bull. AMS 7'],['Smale (1998)','Mathematical problems for the next century','Math. Intelligencer 20']]},
+ refs:[['Keller (1939)','Ganze Cremona-Transformationen','Monatshefte für Math. Phys. 47'],['Bass, Connell, Wright (1982)','The Jacobian conjecture: reduction of degree and formal expansion of the inverse','Bull. AMS 7'],['Smale (1998)','Mathematical problems for the next century','Math. Intelligencer 20']],
+  idea:'雅可比猜想说：若一个多项式映射 F: Cⁿ → Cⁿ 的雅可比行列式恒为非零常数，则 F 必有多项式逆。Alpöge 2026-07-20 公布的反例是一个三元映射：F₁ = (1+xy)³z + y²(1+xy)(4+3xy)，F₂ = y + 3x(1+xy)²z + 3xy²(4+3xy)，F₃ = 2x − 3x²y − x³z。它满足 det J_F = −2（常数），但把 (1,−3/2,13/2) 与 (−1,3/2,13/2) 这两个不同的点映到同一点 (−1/4, 0, 0)，因此不是单射——直接反驳了猜想。发现过程借助了 Claude Fable 5，完成于 2026 年世界杯决赛期间。',
+  formal:'这是形式化验证最完整的一例反例。至少三个独立的 Lean 4 形式化同时存在：(1) sebmellen/jacobian-counterexample —— 证明 det J_F = −2 的多项式恒等式与三点纤维，符号计算先在 ℚ 上证明再形式迁移到 ℂ，主定理 Counterexample.complex_jacobian_counterexample 直接陈述常雅可比行列式与 ℂ³ 上的非单射性，固定 Lean 与 Mathlib 到 v4.32.0，lake env lean --trust=0 Counterexample.lean 通过，leanchecker 静默即成功，且主定理仅依赖 propext、Classical.choice、Quot.sound 三个标准公理、不依赖 sorryAx；(2) deancureton/jacobian —— 由 Matthias Hausmann 提出；(3) DrAlexHarrison/jacobian-anatomy —— 独立复现 det J ≡ −2 的三种方法与完整三点纤维，并用 sympy 实现、另在 Singular 与 PARI/GP 中独立验证，还带负对照（扰动输入应被正确拒绝）。此外有 Michael M. Ross 的两份笔记与代码仓库（Zenodo 存档 v1.0.2）、以及 fsantibanezleal/CAOS_RESEARCH 的精确有理算术验证与特征 p 证书。',
+  papers:[['Keller (1939)','Ganze Cremona-Transformationen','Monatshefte für Math. Phys. 47'],['Alpöge (2026)','雅可比猜想反例（三元多项式映射）','https://x.com/__alpoge__/status/2079028340955197566'],['Tao (2026)','对 Alpöge 反例构造的评述','—'],['Smale (1998)','Mathematical problems for the next century','Math. Intelligencer 20']],
+  code:[['sebmellen/jacobian-counterexample','https://github.com/sebmellen/jacobian-counterexample','Lean 4 形式化；主定理不依赖 sorryAx，Apache-2.0'],['deancureton/jacobian','https://github.com/deancureton/jacobian','形式化的反例'],['DrAlexHarrison/jacobian-anatomy','https://github.com/DrAlexHarrison/jacobian-anatomy','sympy + Singular + PARI/GP 三重独立验证，含负对照'],['michaelmross/jacobian','https://github.com/michaelmross/jacobian','两篇笔记与代码仓库，Zenodo v1.0.2 存档']],},
 {id:'catalanconst',zh:'卡塔兰常数是否无理数',en:"Irrationality of Catalan's Constant",year:1865,by:'Eugène Charles Catalan',cat:'分析',status:'claimed',lv:3,
  sum:'G = 1 − 1/3² + 1/5² − 1/7² + … ≈ 0.9159，它是无理数吗？',
  why:'它与黎曼 ζ 函数在 s=2 处的值密切相关，长期被认为与 π、e 同级别却连无理性都无法证明。',
  prog:['长期未知其无理性','数值计算到很高精度未见规律'],
  recent:['2026-10：OpenAI 手稿声称卡塔兰常数是无理数，并附 Lean 形式化','若成立，将是常数理论的重要进展'],
- refs:[['Catalan (1865)','原始定义','Bulletin de l\'Académie Royale de Belgique'],['OpenAI (2026)','卡塔兰常数无理性','github.com/openai/math']]},
+ refs:[['Catalan (1865)','原始定义','Bulletin de l\'Académie Royale de Belgique'],['OpenAI (2026)','卡塔兰常数无理性','github.com/openai/math']],
+  idea:'卡塔兰常数 G = β(2) = Σ (−1)j/(2j+1)² = L(2, χ_{−4}) ≈ 0.915965，是 Dirichlet beta 函数最简单的偶值。奇数 beta 值是 π 的有理倍数，但 β(2) 的算术性质一无所知。Rivoal 与 Zudilin (2003) 证明无穷多个偶 beta 值无理，但这类"无穷多个其中至少一个"的家族结论永远无法单独锁定 G。Sun (2026) 的思路是构造 48×48 的混合行列式 Δ_N，在 G 有理的假设下其 ζ(2) 项通过 Chebyshev 行的 Taylor 接触而相消，故 Δ_N 全为有理数；再用 Cauchy–Binet 展开与 Pascal–Cauchy 因子化，配合 p-adic 赋值给出素数逐个的分母界（局部饱和定理），最后用 Stirling 公式做渐近账目，得 log|N_B| ≤ S log q − δ₀B² + o(B²)，δ₀ ≈ 0.0096624 > 0，因 N_B 是非零整数而右端趋于 −∞，矛盾。',
+  formal:'有两套独立声称。其一，OpenAI 于 2026-10 发布的"卡塔兰常数是无理数"手稿，附 Lean 形式化，模块位于 openai/math 仓库的 lean/ 目录，说明见 lean/docs/005.md，并链接 ComparatorChallenges/Catalan.json（解答模块 OAI.NumberTheory.Catalan.Main 在固定 commit 处存在）。该手稿用 Calegari–Dimitrov–Tang 方法的加权尾函数（引入 weighted tails）使证明可行，所需数值数据由 AI 生成并经 ChatGPT 5.6 验证。其二，Zhi-Wei Sun 于 2026-09-03 发布的 arXiv:2609.04176，作者说明所用方法与前者无关，可能是首个声称的证明。Sun 的论文给出了具体常数的界：实位积分给出 limsup L_N < −2.2909，而素数逐个分母界给出 liminf L_p > −2.29084，两者矛盾。推论包括 4G 是两尖点可定向双曲三维流形的最小体积、且每个 Q(i) 上的算术双曲三维 orbifold 体积均无理。尚未证明：无理度（irrationality measure）、超越性，以及 β(4)、β(6) 等其他偶值。尚未有独立数学家复核。',
+  papers:[['Catalan (1865)','Sur une nouvelle série hypergéométrique','Bull. Acad. Roy. Belg.'],['Sun (2026)','Catalan\'s constant is irrational','https://arxiv.org/abs/2609.04176'],['OpenAI (2026)','Catalan\'s constant is irrational（手稿与 Lean 形式化）','https://github.com/openai/math'],['Rivoal & Zudilin (2003)','About the arithmetic nature of the values of the Dirichlet beta function','Bull. LMS 35']],
+  code:[['OpenAI math · lean/docs/005.md','https://github.com/openai/math','Catalan 无理性的 Lean 形式化说明与 Comparator 挑战'],['OpenAI math 仓库','https://github.com/openai/math','手稿与 lean/ 形式化模块'],['Mathlib4 · Dirichlet Beta','https://github.com/leanprover-community/mathlib4','Dirichlet beta 函数与 L 值的基础形式化']],},
 {id:'skolem',zh:'Skolem 可判定性问题',en:"Skolem's Problem",year:1930,by:'Thoralf Skolem',cat:'逻辑与基础',status:'claimed',lv:5,
  sum:'给定一个线性递推序列，是否存在算法判定它是否包含零项？',
  why:'它是逻辑与可计算性理论中困扰学界约九十年的核心问题，与丢番图方程的可判定性紧密相连。',
  prog:['已知与若干数论猜想（如非退化条件）相关','在很多特殊情形下可判定，一般情形长期未决'],
  recent:['2026-12-07：Alpöge 宣称在八类成果的推论中包含 Skolem 可判定性问题的解决','仅公布定理陈述，完整证明尚未公开'],
- refs:[['Skolem (1934)','Über periodische Erscheinungen bei Potenzreihen mit rationalen Koeffizienten','Vid. Skrifter Kristiania'],['Mignotte, Shorey, Tijdeman (1984)','The distance between terms of an algebraic recurrence sequence','J. Reine Angew. Math. 349']]}
+ refs:[['Skolem (1934)','Über periodische Erscheinungen bei Potenzreihen mit rationalen Koeffizienten','Vid. Skrifter Kristiania'],['Mignotte, Shorey, Tijdeman (1984)','The distance between terms of an algebraic recurrence sequence','J. Reine Angew. Math. 349']],
+  idea:'Skolem 可判定性问题问：给定一个整数矩阵 M，是否存在算法总能判定 Mⁿ 的某个特定元素（如右上角）是否为零。若存在这样的 n，沿序列计算自然会遇到零；若不存在，则无论计算多少步都没有依据停下——元素会迅速增大并掠过零附近，且没有任何单调性可用。这个问题横跨逻辑、算法与数论：它的困难与 Hilbert 第十问题相关，而 Hilbert 第十问题已由 Matiyasevich 于 1970 年否定（不可判定）。Skolem 问题在特定阶数下已知可判定（如二阶矩阵由 Skolem 本人解决），但一般情形长期悬而未决。',
+  formal:'Alpöge 于 2026-12-07 发布的 41 个 Lean 陈述文件中，SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行）分别形式化了可判定性命题与正值性命题，但两者同样以 theorem statement : Statement := sorry 结尾——只有陈述，没有证明。MathBench 平台收录了此题（MBC1-T4S-P096，难度 10.0），评测模型正确率为 0%（115 次作答全错），说明该问题对当前模型而言确实困难。已知的形式化基础包括 Mathlib4 中线性递推序列、矩阵幂与 Skolem 问题的经典特例（低阶矩阵的情形）的部分结果。',
+  papers:[['Skolem (1930)','Über einige Probleme aus der Theorie der linearen Differenzengleichungen','Math. Z. 28'],['Matiyasevich (1970)','The Diophantine problem is undecidable','Dokl. Akad. Nauk SSSR 191'],['Alpöge (2026)','Skolem 可判定性的 Lean 陈述','http://alpo.ge/statements_only.tar.gz'],['Vereshchagin (1985)','On the decidability problem of Skolem sequences','Theory Comput. Syst.']],
+  code:[['alpo.ge/statements_only.tar.gz','http://alpo.ge/statements_only.tar.gz','SkolemProblem.lean（183 行）与 SkolemPositivity.lean（215 行），均为 sorry 占位'],['alpoge-lean-statements','https://huggingface.co/datasets/nielsr/alpoge-lean-statements','41 个文件镜像，含上述两个 Skolem 文件'],['Mathlib4 · Linear Recurrences','https://github.com/leanprover-community/mathlib4','矩阵幂与线性递推的基础形式化']],}
 ];
 
 const OTHER = [
@@ -808,14 +908,15 @@ function render(){
   if(!list.length){$('grid').innerHTML='<div class="empty">没有匹配的问题，换个关键词试试。</div>';return}
   $('grid').innerHTML=list.map(p=>{
     const dots=Array.from({length:5},(_,i)=>`<i class="${i<p.lv?'f':''}"></i>`).join('');
-    const nc=codeOf(p.id).length;
+    const nc=codeOfProblem(p).length;
+    const np=(p.papers||[]).filter(x=>x[2]&&x[2]!=='—').length;
     return `<article class="card reveal" data-id="${p.id}">
       <div class="card-top"><span class="tag">${p.cat}</span><span class="st ${ST_CLS[p.status]}">${ST_LABEL[p.status]}</span></div>
       <h3>${esc(p.zh)}</h3>
       <div class="en">${esc(p.en)}</div>
       <p>${esc(p.sum)}</p>
       <div class="meta"><span>${p.year?p.year+' 年':'古代'}${p.by?' · '+esc(p.by):''}</span><span class="dots" title="难度 ${p.lv}/5">${dots}</span></div>
-      ${nc?`<div class="code-badge">⌘ ${nc} 个相关代码库</div>`:''}
+      ${nc||np?`<div class="code-badge">⌘ ${nc} 个代码仓库${np?' · '+np+' 篇文献':''}</div>`:''}
     </article>`;
   }).join('');
   $('grid').querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openModal(c.dataset.id)));
@@ -825,31 +926,48 @@ $('q').addEventListener('input',e=>{curQ=e.target.value;render()});
 
 const mask=$('mask'), modal=$('modal');
 function scholar(a,t){return 'https://scholar.google.com/scholar?q='+encodeURIComponent(a+' '+t)}
-/* 取某问题的相关代码：专属 + 通用 + 已提交的 */
-function codeOf(pid){
-  return CODE_REPOS.filter(r=>r.pid===pid||r.pid==='all')
-    .concat((SUBMITTED||[]).filter(r=>!r.pid||r.pid===pid));
+/* 论文与代码：优先用问题自带的 papers / code，其次用全局表 */
+function papersOf(p){
+  const list=(p.papers||[]).map(x=>({t:x[0],d:x[1],u:x[2]}));
+  return list.filter(x=>x.u&&x.u!=='—');
 }
-function codeBlock(pid){
-  const list=codeOf(pid);
+function codeOfProblem(p){
+  const own=(p.code||[]).map(x=>({t:x[0],u:x[1],d:x[2]}));
+  const glob=CODE_REPOS.filter(r=>r.pid===p.id).map(r=>({t:r.t,u:r.u,d:r.d}));
+  const seen=new Set();const out=[];
+  own.concat(glob).concat((SUBMITTED||[]).filter(r=>!r.pid||r.pid===p.id||r.pid===p.zh)).forEach(r=>{
+    if(!r.u||seen.has(r.u))return;seen.add(r.u);out.push(r);
+  });
+  return out;
+}
+function codeBlock2(p){
+  const list=codeOfProblem(p);
   if(!list.length)return '';
-  return `<h5>相关代码与实现</h5><ul class="code-list">${list.map(r=>
+  return `<h5>代码仓库</h5><ul class="code-list">${list.map(r=>
     `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?'<span>'+esc(r.d)+'</span>':''}</li>`).join('')}</ul>`;
 }
-/* 代码索引总览：按问题分组 */
+function paperBlock(p){
+  const list=papersOf(p);
+  if(!list.length)return '';
+  return `<h5>论文与文献地址</h5><ul class="code-list">${list.map(r=>
+    `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><span>${esc(r.d)}</span></li>`).join('')}</ul>`;
+}
+/* 代码索引总览：按问题分组，用问题自带的 code 字段 */
 function renderCodeIndex(){
   const box=$('code-index');
   if(!box)return;
   const groups={};
-  CODE_REPOS.forEach(r=>{
-    const k=r.pid==='all'?'通用工具链':(PROBLEMS.find(p=>p.id===r.pid)||{zh:r.pid}).zh;
-    (groups[k]=groups[k]||[]).push(r);
+  PROBLEMS.forEach(p=>{
+    const own=codeOfProblem(p);
+    if(own.length)groups[p.zh]={p:p,items:own};
   });
+  const gen=CODE_REPOS.filter(r=>r.pid==='all').map(r=>({t:r.t,u:r.u,d:r.d}));
+  if(gen.length)groups['通用工具链']={p:null,items:gen};
   const keys=Object.keys(groups);
   if(!keys.length){box.innerHTML='<div class="q-empty">暂无代码索引。</div>';return}
   box.innerHTML=keys.map(k=>`<div class="ci reveal">
     <span class="prob">${esc(k)}</span>
-    ${groups[k].map(r=>`<div><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><p>${esc(r.d)}</p><span class="url">${esc(r.u)}</span></div>`).join('')}
+    ${groups[k].items.map(r=>`<div><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?`<p>${esc(r.d)}</p>`:''}<span class="url">${esc(r.u)}</span></div>`).join('')}
   </div>`).join('');
   observe();
 }
@@ -870,9 +988,12 @@ function openModal(id){
       ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
       <h5>问题</h5><p>${esc(p.sum)}</p>
       <h5>为什么重要</h5><p>${esc(p.why)}</p>
+      ${p.idea?`<h5>简要思想</h5><p>${esc(p.idea)}</p>`:''}
       <h5>历史进展</h5><ul>${p.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
       ${p.recent&&p.recent.length?`<h5>2026 年最新进展</h5><ul>${p.recent.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-      ${codeBlock(p.id)}
+      ${p.formal?`<h5>形式化验证细节</h5><p>${esc(p.formal)}</p>`:''}
+      ${codeBlock2(p)}
+      ${paperBlock(p)}
       ${refs?`<h5>参考文献</h5><ul>${refs}</ul>`:''}
       <h5>补充或纠错</h5><p>如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>完成身份认证后提交审核，或直接到 <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>。</p>`;
     const g=modal.querySelector('#mgo');
@@ -1044,7 +1165,7 @@ async function loadCodeIndex(){
     const arr=await r.json();
     let pidMap={};
     try{pidMap=JSON.parse(localStorage.getItem('mop-pid-map')||'{}')}catch(_){}
-    SUBMITTED=arr.map(f=>({
+    SUBMITTED=arr.filter(f=>!/^readme\.md$/i.test(f.name)).map(f=>({
       t:f.name, u:f.html_url, pid:pidMap[f.name]||null,
       d:f.size+' 字节'+(pidMap[f.name]?' · 关联：'+pidMap[f.name]:'')
     }));
