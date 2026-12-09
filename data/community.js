@@ -65,6 +65,30 @@ window.COMMUNITY_DATA = {
     { zh: 'agent 端点的带宽与镜像', en: 'Bandwidth for agent endpoints', icon: '📦' }
   ],
 
+  /* ----------  site author contact and payment details ----------
+     Shown on the sponsorship section. The site never handles money:
+     sponsors transfer directly to the author via WeChat or Alipay. */
+  contact: {
+    zh: {
+      name: '叶中盛',
+      role: '本站维护者',
+      wechat: '18813061260',
+      alipay: '18813061260',
+      email: '18813061260@163.com',
+      note: '请通过微信或支付宝直接转账，转账后可在 GitHub Issue 留言署名（可选）。本站不经手资金、不抽成、不参与任何奖金分配。',
+      copyTip: '点击复制账号'
+    },
+    en: {
+      name: 'Ye Zhongsheng',
+      role: 'Site maintainer',
+      wechat: '18813061260',
+      alipay: '18813061260',
+      email: '18813061260@163.com',
+      note: 'Transfer directly via WeChat or Alipay. You may optionally leave a name in a GitHub Issue after transferring. This site never handles money, takes no cut, and takes no part in any prize money.',
+      copyTip: 'Click to copy'
+    }
+  },
+
   /* ---------- 免责声明（页面与 API 共用同一段文字） ---------- */
   disclaimer: {
     zh: '赞助仅用于支付本站的运行成本。本站不分文不抽成，不参与任何数学奖金的分配，也不代表对赞助者学术观点的认可。积分不是货币，不可提现或转让。',

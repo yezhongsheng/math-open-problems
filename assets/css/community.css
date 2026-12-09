@@ -73,3 +73,22 @@
 .scard p{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .slic{display:inline-block;margin-top:11px;font:11px var(--mono);padding:2px 8px;border:1px solid var(--line);
   border-radius:999px;color:var(--ink-3)}
+
+/* 维护者联系方式 / 收款账号 */
+.scontact{max-width:520px;margin:12px auto 0;background:color-mix(in srgb,var(--panel) 82%,transparent);
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.scontact-inner{display:flex;flex-direction:column;gap:14px}
+.scontact-head{display:flex;align-items:center;gap:12px}
+.scontact-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;font:700 15px var(--sans);letter-spacing:.5px}
+.scontact-head b{display:block;font-size:15px;color:var(--ink)}
+.scontact-head span:last-child{font-size:12px;color:var(--ink-3)}
+.scontact-rows{display:grid;gap:8px}
+.scontact-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);
+  font:inherit;transition:border-color .16s,background .16s}
+.scontact-row:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.scontact-row>span:first-child{font-size:12px;color:var(--ink-3);min-width:60px}
+.scontact-row b{font:600 14px var(--mono);color:var(--ink);letter-spacing:.02em;flex:1}
+.scontact-copy{font-size:14px;color:var(--accent);opacity:.75}
+.scontact-note{font-size:12px;line-height:1.65;color:var(--ink-2);margin:0}

@@ -233,6 +233,8 @@ const EN = {
     "计分规则": "Scoring rules",
     "赞助本站": "Sponsor the site",
     "赞助用途": "Where the money goes",
+    "直接赞助（微信 / 支付宝）": "Sponsor directly (WeChat / Alipay)",
+    "本站不经手资金。请直接转账给维护者，转账后可在 GitHub Issue 留言署名（可选）。": "This site never handles money. Transfer directly to the maintainer; you may optionally leave your name in a GitHub Issue afterwards.",
     "各学科前沿进展": "Frontiers across disciplines",
     "我要赞助": "Sponsor now",
     "未指定": "Unspecified",

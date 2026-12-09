@@ -74,7 +74,7 @@ function applyLang(){
   ['initFilters','renderCats','render','renderNow','renderBoard','renderFields','renderRes',
    'renderFormSelects','renderCodeIndex','renderAgent','renderPrizes','renderLevels',
    'renderSrcBars','renderTiers','renderKbds','renderBounties','renderPoints',
-   'renderPointRules','renderSponsor','renderFieldProgress','renderSources'].forEach(function(n){try{
+   'renderPointRules','renderSponsor','renderSponsorContact','renderFieldProgress','renderSources'].forEach(function(n){try{
      if(typeof window[n]==='function')window[n]()}catch(e){}});
   try{loadLive()}catch(e){}
   try{loadQueue()}catch(e){}

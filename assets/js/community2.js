@@ -136,6 +136,32 @@ function renderSponsor(){
     esc(LANG==='en'?'Sponsor now':'我要赞助')+'</a></div>').join('');
   const ub=$('sponsorUses');if(ub)ub.innerHTML=SPONSOR_USES.map(u=>
     '<div class="suse"><span class="uic">'+u.icon+'</span><div><b>'+esc(LANG==='en'?u.en:u.zh)+'</b></div></div>').join('');
+  renderSponsorContact();
+}
+
+/* 维护者收款与联系方式：本站不经手资金，只给账号，由赞助人直接转账 */
+function renderSponsorContact(){
+  const box=$('sponsorContact');if(!box)return;
+  const c=(CD.contact&&CD.contact[LANG==='en'?'en':'zh'])||CD.contact&&CD.contact.zh;
+  if(!c)return;
+  const rows=[
+    {k:'微信',ke:'WeChat',v:c.wechat},
+    {k:'支付宝',ke:'Alipay',v:c.alipay},
+    {k:'邮箱',ke:'Email',v:c.email,href:'mailto:'+c.email}
+  ];
+  box.innerHTML='<div class="scontact-inner">'+
+    '<div class="scontact-head"><span class="scontact-avatar">YZ</span><div>'+
+    '<b>'+esc(c.name)+'</b><span>'+esc(c.role)+'</span></div></div>'+
+    '<div class="scontact-rows">'+rows.map(r=>
+      '<button type="button" class="scontact-row" data-copy="'+esc(r.v)+'" title="'+esc(c.copyTip||'')+'">'+
+      '<span>'+esc(LANG==='en'?r.ke:r.k)+'</span><b>'+esc(r.v)+'</b>'+
+      '<span class="scontact-copy">⧉</span></button>').join('')+'</div>'+
+    '<p class="scontact-note">'+esc(c.note)+'</p></div>';
+  box.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',function(){
+    const v=this.getAttribute('data-copy');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>toast(TR('已复制')+': '+v),()=>toast(v));
+    else toast(v);
+  }));
 }
 
 /* 英文档位权益对照（按 perks 顺序） */

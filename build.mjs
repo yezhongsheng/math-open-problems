@@ -913,6 +913,7 @@ const sponsor = {
     perks_zh: t.perks, perks_en: (CD.sponsorPerksEn || {})[t.key] || []
   })),
   uses: (CD.sponsorUses || []).map(u => ({ zh: u.zh, en: u.en, icon: u.icon })),
+  contact: CD.contact || null,
   bounty: CD.bounty || null,
   disclaimer: CD.disclaimer || null
 };

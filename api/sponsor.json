@@ -95,6 +95,26 @@
    "icon": "📦"
   }
  ],
+ "contact": {
+  "zh": {
+   "name": "叶中盛",
+   "role": "本站维护者",
+   "wechat": "18813061260",
+   "alipay": "18813061260",
+   "email": "18813061260@163.com",
+   "note": "请通过微信或支付宝直接转账，转账后可在 GitHub Issue 留言署名（可选）。本站不经手资金、不抽成、不参与任何奖金分配。",
+   "copyTip": "点击复制账号"
+  },
+  "en": {
+   "name": "Ye Zhongsheng",
+   "role": "Site maintainer",
+   "wechat": "18813061260",
+   "alipay": "18813061260",
+   "email": "18813061260@163.com",
+   "note": "Transfer directly via WeChat or Alipay. You may optionally leave a name in a GitHub Issue after transferring. This site never handles money, takes no cut, and takes no part in any prize money.",
+   "copyTip": "Click to copy"
+  }
+ },
  "bounty": {
   "titlePattern": "[悬赏 <金额>] <问题标题>",
   "labels": [
