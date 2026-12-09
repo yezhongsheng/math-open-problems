@@ -70,8 +70,7 @@ window.COMMUNITY_DATA = {
      sponsors transfer directly to the author via WeChat or Alipay. */
   contact: {
     zh: {
-      name: '叶中盛',
-      role: '本站维护者',
+      name: '联系我',
       wechat: '18813061260',
       alipay: '18813061260',
       email: '18813061260@163.com',
@@ -79,8 +78,7 @@ window.COMMUNITY_DATA = {
       copyTip: '点击复制账号'
     },
     en: {
-      name: 'Ye Zhongsheng',
-      role: 'Site maintainer',
+      name: 'Contact me',
       wechat: '18813061260',
       alipay: '18813061260',
       email: '18813061260@163.com',

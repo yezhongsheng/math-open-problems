@@ -150,8 +150,7 @@ function renderSponsorContact(){
     {k:'邮箱',ke:'Email',v:c.email,href:'mailto:'+c.email}
   ];
   box.innerHTML='<div class="scontact-inner">'+
-    '<div class="scontact-head"><span class="scontact-avatar">YZ</span><div>'+
-    '<b>'+esc(c.name)+'</b><span>'+esc(c.role)+'</span></div></div>'+
+    '<div class="scontact-head"><b>'+esc(c.name)+'</b></div>'+
     '<div class="scontact-rows">'+rows.map(r=>
       '<button type="button" class="scontact-row" data-copy="'+esc(r.v)+'" title="'+esc(c.copyTip||'')+'">'+
       '<span>'+esc(LANG==='en'?r.ke:r.k)+'</span><b>'+esc(r.v)+'</b>'+
