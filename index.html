@@ -1426,6 +1426,20 @@ $('f-anon').addEventListener('click',()=>{
 });
 
 /* ---------- 审核队列 ---------- */
+/* 匿名访问 GitHub API 的限额是 60 次/小时/IP。整页只请求一次，
+   结果缓存 5 分钟并在内存中共享给队列与实时动态两处。 */
+const GH_CACHE_MS=5*60*1000;
+let _ghPromise=null,_ghAt=0,_ghPer=0;
+function fetchIssues(per){
+  per=per||40;
+  const now=Date.now();
+  if(_ghPromise&&now-_ghAt<GH_CACHE_MS&&_ghPer===per)return _ghPromise;
+  _ghAt=now;_ghPer=per;
+  _ghPromise=fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page='+per+'&sort=created&direction=desc',
+    {headers:{Accept:'application/vnd.github+json'}})
+    .then(r=>{if(!r.ok)throw new Error('GitHub '+r.status);return r.json()});
+  return _ghPromise;
+}
 function statusOf(iss){
   const names=(iss.labels||[]).map(l=>(l.name||'').toLowerCase());
   if(names.some(n=>/已收录|approved|accepted|通过/.test(n)))return[LANG==='en'?'Accepted':'已收录','ok'];
@@ -1435,9 +1449,7 @@ function statusOf(iss){
 async function loadQueue(){
   const list=$('q-list'), cnt=$('q-count');
   try{
-    const res=await fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=30',{headers:{Accept:'application/vnd.github+json'}});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const all=await res.json();
+    const all=await fetchIssues(40);
     const subs=all.filter(i=>!i.pull_request&&/^\[投稿/.test(i.title||''));
     if(!subs.length){list.innerHTML='<div class="q-empty">'+esc(TR('暂无投稿记录。成为第一个提交者。'))+'</div>';cnt.textContent=LANG==='en'?'0 submissions':TR('0 条投稿');return}
     list.innerHTML=subs.map(i=>{
@@ -1469,29 +1481,37 @@ function slug(s){
 $('c-prob').innerHTML=`<option value="${esc(TR('（未指定）'))}">${esc(TR('（未指定）'))}</option>`+PROBLEMS.map(p=>`<option value="${esc(p.zh)}">${esc(LANG==='en'?p.en:p.zh)}</option>`).join('');
 renderCodeIndex();
 
-/* 读取仓库中已有的 submissions 目录 */
+/* 读取仓库中已有的 submissions 目录（与 issue 列表同样缓存，避免重复消耗限额） */
+let _codesPromise=null,_codesAt=0;
+function fetchSubmitDir(){
+  const now=Date.now();
+  if(_codesPromise&&now-_codesAt<GH_CACHE_MS)return _codesPromise;
+  _codesAt=now;
+  _codesPromise=fetch('https://api.github.com/repos/'+REPO+'/contents/'+SUBMIT_DIR,{headers:{Accept:'application/vnd.github+json'}})
+    .then(r=>{if(r.status===404)return {__404:true};if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  return _codesPromise;
+}
 async function loadCodeIndex(){
   const list=$('c-list'), cnt=$('c-count');
   try{
-    const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+SUBMIT_DIR,{headers:{Accept:'application/vnd.github+json'}});
-    if(r.status===404){
+    const r=await fetchSubmitDir();
+    if(r.__404){
       SUBMITTED=[];
-      list.innerHTML='<div class="q-empty">还没有人提交代码。你可以成为第一个。</div>';
-      cnt.textContent='暂无提交';
+      list.innerHTML='<div class="q-empty">'+esc(LANG==='en'?'Nobody has submitted code yet. You could be the first.':'还没有人提交代码。你可以成为第一个。')+'</div>';
+      cnt.textContent=LANG==='en'?'No submissions yet':'暂无提交';
       return;
     }
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const arr=await r.json();
+    const arr=r;
     let pidMap={};
     try{pidMap=JSON.parse(localStorage.getItem('mop-pid-map')||'{}')}catch(_){}
     SUBMITTED=arr.filter(f=>!/^readme\.md$/i.test(f.name)).map(f=>({
       t:f.name, u:f.html_url, pid:pidMap[f.name]||null,
-      d:f.size+' 字节'+(pidMap[f.name]?' · 关联：'+pidMap[f.name]:'')
+      d:f.size+(LANG==='en'?' bytes':' 字节')+(pidMap[f.name]?' · '+(LANG==='en'?'linked: ':'关联：')+pidMap[f.name]:'')
     }));
     list.innerHTML=arr.length?SUBMITTED.map(s=>
       `<div class="qi"><span class="no">code</span><span class="ti"><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></span><span class="dt">${esc(s.d)}</span></div>`).join('')
-      :'<div class="q-empty">还没有人提交代码。你可以成为第一个。</div>';
-    cnt.textContent=arr.length+' 个文件已提交到仓库 '+SUBMIT_DIR+'/';
+      :'<div class="q-empty">'+esc(LANG==='en'?'Nobody has submitted code yet. You could be the first.':'还没有人提交代码。你可以成为第一个。')+'</div>';
+    cnt.textContent=LANG==='en'?`${arr.length} files submitted to ${SUBMIT_DIR}/`:`${arr.length} 个文件已提交到仓库 ${SUBMIT_DIR}/`;
   }catch(e){
     list.innerHTML='<div class="q-empty">'+(LANG==='en'?'Failed to load ('+esc(e.message)+'). This is usually anonymous rate limiting — please refresh shortly.':'读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。')+'</div>';
     cnt.textContent=LANG==='en'?'Failed to load':'读取失败';
@@ -1765,9 +1785,7 @@ async function loadLive(){
   const feed=$('liveFeed'),lead=$('leader');
   if(!feed||!lead)return;
   try{
-    const r=await fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=40&sort=created&direction=desc');
-    if(!r.ok)throw new Error('GitHub '+r.status);
-    const arr=await r.json();
+    const arr=await fetchIssues(40);
     const subs=arr.filter(i=>!i.pull_request);
     if(!subs.length){
       feed.innerHTML='<div class="q-empty">'+esc(TR('暂无投稿记录。成为第一个提交者。'))+'</div>';
@@ -1862,7 +1880,7 @@ function applyLang(){
   try{localStorage.setItem('op-lang',LANG)}catch(e){}
   initFilters();renderCats();render();renderNow();renderBoard();renderFields();renderRes();
   renderFormSelects();renderCodeIndex();renderAgent();renderPrizes();renderLevels();
-  renderSrcBars();renderTiers();renderKbds();loadLive();loadQueue();
+  renderSrcBars();renderTiers();renderKbds();loadLive();loadQueue();loadCodeIndex();
 }
 function toggleLang(){LANG=LANG==='zh'?'en':'zh';applyLang()}
 
