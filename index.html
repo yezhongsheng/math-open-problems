@@ -151,6 +151,42 @@ input[type=range]{flex:1;accent-color:var(--accent);height:4px}
 .side a b{color:var(--ink);display:block;font-size:13.5px}
 .side a span{color:var(--ink-3);font-size:12px}
 
+.auth{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.auth-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.auth-head h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:0}
+.auth-badge{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-3)}
+.auth-badge.ok{color:var(--accent-3);border-color:color-mix(in srgb,var(--accent-3) 45%,transparent);background:color-mix(in srgb,var(--accent-3) 10%,transparent)}
+.auth-user{display:flex;align-items:center;gap:12px;margin-top:13px}
+.auth-user img{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);flex:none}
+.auth-user b{font-size:14.5px;color:var(--ink);display:block}
+.auth-user span{font-size:12px;color:var(--ink-3)}
+.auth-row{display:flex;gap:10px;margin-top:13px;flex-wrap:wrap}
+.auth-row input{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--ink);font-size:13px;font-family:var(--mono);outline:none}
+.auth-row input:focus{border-color:var(--accent)}
+.auth-note{font-size:12px;color:var(--ink-3);line-height:1.7;margin-top:11px}
+.auth-note code{font-family:var(--mono);color:var(--accent-2);font-size:11.5px}
+.auth-note b{color:var(--ink-2)}
+.form.locked{opacity:.42;pointer-events:none;filter:saturate(.4)}
+.declare{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.declare input{width:auto;flex:none;margin-top:3px}
+.queue{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.queue-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+.queue-head h4{font-family:var(--serif);font-size:18px;font-weight:600}
+.queue-head span{font-size:12px;color:var(--ink-3)}
+.queue-list{display:grid;gap:8px}
+.qi{display:flex;align-items:center;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:inherit;transition:border-color .25s}
+.qi:hover{border-color:var(--accent);text-decoration:none}
+.qi .no{font-family:var(--mono);color:var(--ink-3);font-size:12px;flex:none}
+.qi .ti{flex:1;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qi .by{color:var(--ink-3);font-size:12px;flex:none}
+.qi .dt{color:var(--ink-3);font-size:12px;font-family:var(--mono);flex:none}
+.st-badge{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);flex:none;color:var(--ink-3)}
+.st-badge.pending{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.st-badge.ok{color:var(--accent-3);border-color:color-mix(in srgb,var(--accent-3) 45%,transparent)}
+.st-badge.rej{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.q-empty{text-align:center;padding:26px 0;color:var(--ink-3);font-size:13px}
+@media(max-width:640px){.qi .by,.qi .dt{display:none}}
+
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .field{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .field h4{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:4px}
@@ -316,10 +352,29 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head">
         <h2>提交论文与代码</h2>
-        <p>本站是纯静态页面，没有后端。提交通过 GitHub Issue 完成：填好下面的表单会自动生成一条格式规范的 Issue，公开可追溯、可被讨论。</p>
+        <p>外部研究者可在此提交论文、预印本、形式化代码或勘误。提交前需完成 GitHub 身份认证：验证通过后表单解锁，提交内容以你的 GitHub 账号署名自动创建为仓库 Issue，进入公开审核队列，由维护者核验后打标签决定是否收录。</p>
       </div>
       <div class="submit reveal">
-        <div class="form">
+
+        <div class="auth">
+          <div class="auth-head">
+            <h4>身份认证</h4>
+            <span class="auth-badge" id="auth-badge">未认证</span>
+          </div>
+          <div id="auth-user" hidden></div>
+          <div class="auth-row" id="auth-row">
+            <input id="auth-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_ 开头的 GitHub 访问令牌">
+            <button class="btn primary" id="auth-go">验证身份</button>
+            <button class="btn" id="auth-out" hidden>退出认证</button>
+          </div>
+          <div class="auth-note">
+            <b>为什么需要令牌：</b>本站是纯静态页面，没有后端服务器。令牌只用于让 GitHub 确认「你是谁」，以及以你的账号创建 Issue。<br>
+            <b>令牌要求：</b>GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token，勾选 <code>public_repo</code> 一项即可（细粒度令牌无法访问他人仓库，不适用）。<br>
+            <b>安全说明：</b>令牌<b>仅保存在当前页面的内存中</b>，不写入 localStorage、不写入 Cookie、不发送给任何第三方服务器；关闭或刷新页面即失效，服务器端只会收到 GitHub 官方 API 的请求。
+          </div>
+        </div>
+
+        <div class="form locked" id="form">
           <div>
             <label for="f-type">提交类型</label>
             <select id="f-type">
@@ -343,21 +398,39 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <label for="f-url">链接（arXiv / GitHub / Zenodo / 期刊 DOI，至少一个）</label>
             <input id="f-url" placeholder="https://arxiv.org/abs/... 或 https://github.com/...">
           </div>
-          <div class="full">
+          <div>
             <label for="f-author">作者 / 署名</label>
             <input id="f-author" placeholder="姓名或机构，可留空">
+          </div>
+          <div>
+            <label for="f-affil">单位 / 联系邮箱（可留空）</label>
+            <input id="f-affil" placeholder="例如：某大学数学系 / name@example.com">
           </div>
           <div class="full">
             <label for="f-body">说明</label>
             <textarea id="f-body" placeholder="简述结果内容、验证方式（是否经 Lean 核验、是否有独立复现）、与现有文献的关系。"></textarea>
           </div>
+          <div class="full">
+            <label class="declare"><input type="checkbox" id="f-agree">
+              <span>我确认所提交内容为本人（或本人有权代表）的工作，链接可公开访问，并同意该提交以公开 Issue 形式接受社区审核与讨论。</span></label>
+          </div>
           <div class="full form-actions">
-            <button class="btn primary" id="f-go">生成 GitHub Issue</button>
+            <button class="btn primary" id="f-go">提交审核</button>
             <button class="btn" id="f-prev">预览内容</button>
             <button class="btn" id="f-copy">复制 Markdown</button>
+            <button class="btn" id="f-anon">不认证，仅生成 Issue 链接</button>
           </div>
           <div class="full"><div class="preview" id="f-out"></div></div>
         </div>
+
+        <div class="queue">
+          <div class="queue-head">
+            <h4>审核队列</h4>
+            <span id="q-count">读取中…</span>
+          </div>
+          <div class="queue-list" id="q-list"><div class="q-empty">正在从 GitHub 读取提交记录…</div></div>
+        </div>
+
         <div class="side">
           <a href="https://www.unsolvedmath.com/" target="_blank" rel="noopener"><b>UnsolvedMath</b><span>17 614 个开放问题的可检索档案，含 Erdős 全集、Oberwolfach、AIM、Kourovka 笔记</span></a>
           <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener"><b>Erdős Problems</b><span>Thomas Bloom 维护，1 221 个问题，约 44% 已解决，9 000+ 条评论</span></a>
@@ -672,7 +745,7 @@ function openModal(id){
       <h5>历史进展</h5><ul>${p.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
       ${p.recent&&p.recent.length?`<h5>2026 年最新进展</h5><ul>${p.recent.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
       ${refs?`<h5>参考文献</h5><ul>${refs}</ul>`:''}
-      <h5>补充或纠错</h5><p>如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>生成 Issue，或直接到 <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>。</p>`;
+      <h5>补充或纠错</h5><p>如果你有该问题的新进展、论文或形式化代码，可在<a href="#submit" id="mgo">提交页</a>完成身份认证后提交审核，或直接到 <a href="https://github.com/${REPO}/issues/new" target="_blank" rel="noopener">GitHub Issues</a>。</p>`;
     const g=modal.querySelector('#mgo');
     if(g)g.addEventListener('click',()=>{const s=$('f-prob');if(s)s.value=p.zh;closeModal()});
   } else {
@@ -698,18 +771,117 @@ $('f-prob').innerHTML='<option value="（未指定）">（未指定）</option>'
 
 function build(){
   const type=$('f-type').value, prob=$('f-prob').value, title=$('f-title').value.trim(),
-        url=$('f-url').value.trim(), author=$('f-author').value.trim(), body=$('f-body').value.trim();
-  const head=`**提交类型**：${type}\n**关联问题**：${prob}\n${author?'**作者 / 署名**：'+author+'\n':''}${url?'**链接**：'+url+'\n':''}`;
-  return {title:`[${type}] ${title||'（未填标题）'}`, md:head+'\n---\n\n'+(body||'（未填写说明）')};
+        url=$('f-url').value.trim(), author=$('f-author').value.trim(),
+        affil=$('f-affil').value.trim(), body=$('f-body').value.trim();
+  const head=`**提交类型**：${type}\n**关联问题**：${prob}\n${author?'**作者 / 署名**：'+author+'\n':''}${affil?'**单位 / 联系**：'+affil+'\n':''}${url?'**链接**：'+url+'\n':''}`;
+  return {title:`[投稿] ${title||'（未填标题）'}`, md:head+'\n---\n\n'+(body||'（未填写说明）')};
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- 身份认证 ---------- */
+let TOKEN='', ME=null;
+function setAuth(user){
+  ME=user;
+  const badge=$('auth-badge'), form=$('form'), box=$('auth-user');
+  if(user){
+    badge.textContent='已认证';badge.classList.add('ok');
+    box.hidden=false;
+    box.innerHTML=`<div class="auth-user"><img src="${esc(user.avatar_url)}" alt=""><div><b>${esc(user.name||user.login)}</b><span>@${esc(user.login)} · 账号创建于 ${esc((user.created_at||'').slice(0,10))} · 公开仓库 ${user.public_repos||0} 个</span></div></div>`;
+    form.classList.remove('locked');
+    $('auth-out').hidden=false;$('auth-go').hidden=true;$('auth-token').hidden=true;
+  }else{
+    TOKEN='';badge.textContent='未认证';badge.classList.remove('ok');
+    box.hidden=true;box.innerHTML='';
+    form.classList.add('locked');
+    $('auth-out').hidden=true;$('auth-go').hidden=false;$('auth-token').hidden=false;
+    $('auth-token').value='';
+  }
+}
+$('auth-go').addEventListener('click',async()=>{
+  const tk=$('auth-token').value.trim();
+  if(!tk){toast('请先粘贴访问令牌');return}
+  const btn=$('auth-go');btn.disabled=true;btn.textContent='验证中…';
+  try{
+    const r=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'}});
+    if(r.status===401)throw new Error('令牌无效或已过期');
+    if(r.status===403)throw new Error('令牌权限不足或触发限流');
+    if(!r.ok)throw new Error('GitHub 返回 '+r.status);
+    const u=await r.json();
+    if(u.type!=='User')throw new Error('仅支持个人账号认证');
+    TOKEN=tk;setAuth(u);toast('身份认证通过，表单已解锁');
+  }catch(e){toast('认证失败：'+e.message)}
+  finally{btn.disabled=false;btn.textContent='验证身份'}
+});
+$('auth-out').addEventListener('click',()=>{setAuth(null);toast('已退出认证')});
+$('auth-token').addEventListener('keydown',e=>{if(e.key==='Enter')$('auth-go').click()});
+
+/* ---------- 预览 / 复制 ---------- */
 $('f-prev').addEventListener('click',()=>{const r=build(),o=$('f-out');o.textContent='# '+r.title+'\n\n'+r.md;o.classList.toggle('on')});
 $('f-copy').addEventListener('click',()=>{const r=build();const txt='# '+r.title+'\n\n'+r.md;if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('已复制 Markdown'),()=>toast('复制失败，请手动选择'))}else toast('浏览器不支持自动复制')});
-$('f-go').addEventListener('click',()=>{
+
+/* ---------- 提交审核 ---------- */
+$('f-go').addEventListener('click',async()=>{
+  if(!ME){toast('请先完成身份认证');return}
+  const title=$('f-title').value.trim(), url=$('f-url').value.trim();
+  if(!title){toast('请先填写标题');return}
+  if(!url){toast('请至少填写一个论文或代码链接');return}
+  if(!/^https?:\/\//i.test(url)){toast('链接需以 http:// 或 https:// 开头');return}
+  if(!$('f-agree').checked){toast('请先勾选提交声明');return}
+  const r=build(), btn=$('f-go');
+  btn.disabled=true;btn.textContent='提交中…';
+  try{
+    const res=await fetch('https://api.github.com/repos/'+REPO+'/issues',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({title:r.title,body:r.md+`\n\n---\n_由 @${ME.login} 通过站内认证接口提交_`})
+    });
+    if(res.status===401)throw new Error('令牌已失效，请重新认证');
+    if(res.status===403)throw new Error('令牌缺少 public_repo 权限，或该仓库限制了外部提交');
+    if(res.status===404)throw new Error('仓库不可访问，请确认令牌权限');
+    if(!res.ok)throw new Error('GitHub 返回 '+res.status);
+    const iss=await res.json();
+    toast('已提交，编号 #'+iss.number);
+    ['f-title','f-url','f-author','f-affil','f-body'].forEach(id=>$(id).value='');
+    $('f-agree').checked=false;$('f-out').classList.remove('on');
+    loadQueue();
+    window.open(iss.html_url,'_blank','noopener');
+  }catch(e){toast('提交失败：'+e.message)}
+  finally{btn.disabled=false;btn.textContent='提交审核'}
+});
+
+/* ---------- 不认证的降级路径 ---------- */
+$('f-anon').addEventListener('click',()=>{
   if(!$('f-title').value.trim()){toast('请先填写标题');return}
   const r=build();
   window.open('https://github.com/'+REPO+'/issues/new?title='+encodeURIComponent(r.title)+'&body='+encodeURIComponent(r.md),'_blank','noopener');
 });
+
+/* ---------- 审核队列 ---------- */
+function statusOf(iss){
+  const names=(iss.labels||[]).map(l=>(l.name||'').toLowerCase());
+  if(names.some(n=>/已收录|approved|accepted|通过/.test(n)))return['已收录','ok'];
+  if(names.some(n=>/拒绝|rejected|declined|关闭/.test(n))||iss.state==='closed')return['未采纳','rej'];
+  return['待审核','pending'];
+}
+async function loadQueue(){
+  const list=$('q-list'), cnt=$('q-count');
+  try{
+    const res=await fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=30',{headers:{Accept:'application/vnd.github+json'}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const all=await res.json();
+    const subs=all.filter(i=>!i.pull_request&&/^\[投稿\]/.test(i.title||''));
+    if(!subs.length){list.innerHTML='<div class="q-empty">暂无投稿记录。成为第一个提交者。</div>';cnt.textContent='0 条投稿';return}
+    list.innerHTML=subs.map(i=>{
+      const [txt,cls]=statusOf(i);
+      return `<a class="qi" href="${esc(i.html_url)}" target="_blank" rel="noopener"><span class="no">#${i.number}</span><span class="ti">${esc(i.title.replace(/^\[投稿\]\s*/,''))}</span><span class="by">@${esc((i.user||{}).login||'')}</span><span class="dt">${esc((i.created_at||'').slice(0,10))}</span><span class="st-badge ${cls}">${txt}</span></a>`;
+    }).join('');
+    cnt.textContent=subs.length+' 条投稿 · 公开可追溯';
+  }catch(e){
+    list.innerHTML='<div class="q-empty">读取失败（'+esc(e.message)+'）。可能是匿名访问限流，请稍后刷新。</div>';
+    cnt.textContent='读取失败';
+  }
+}
+loadQueue();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
