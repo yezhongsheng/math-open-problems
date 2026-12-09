@@ -54,7 +54,8 @@ HOW TO READ THIS SITE
       https://yezhongsheng.github.io/math-open-problems/api/sources.json    authoritative catalogues we point to, with licences
       https://yezhongsheng.github.io/math-open-problems/llms.txt            site map in the llms.txt convention
   The pages themselves
-      https://yezhongsheng.github.io/math-open-problems/index.html          2026 timeline, Millennium board, prizes, sources
+      https://yezhongsheng.github.io/math-open-problems/index.html          multi-page hub: 2026 timeline, Millennium board, prizes
+      https://yezhongsheng.github.io/math-open-problems/home.html           classic single-page home: full 11-section landing page
       https://yezhongsheng.github.io/math-open-problems/problems.html       all problems, code index, agent workbench
       https://yezhongsheng.github.io/math-open-problems/community.html      submission, bounty, points, sponsorship
       https://yezhongsheng.github.io/math-open-problems/disciplines.html    other fields and frontier progress per discipline

@@ -224,7 +224,8 @@ HOW TO READ THIS SITE
       ${SITE}api/sources.json    authoritative catalogues we point to, with licences
       ${SITE}llms.txt            site map in the llms.txt convention
   The pages themselves
-      ${SITE}index.html          2026 timeline, Millennium board, prizes, sources
+      ${SITE}index.html          multi-page hub: 2026 timeline, Millennium board, prizes
+      ${SITE}home.html           classic single-page home: full 11-section landing page
       ${SITE}problems.html       all problems, code index, agent workbench
       ${SITE}community.html      submission, bounty, points, sponsorship
       ${SITE}disciplines.html    other fields and frontier progress per discipline
@@ -705,7 +706,7 @@ fs.writeFileSync(OUT('api/steps.json'), JSON.stringify({
 }, null, 1), 'utf8');
 
 /* ---------- llms.txt and search discoverability ---------- */
-const pages = ['index.html', 'problems.html', 'community.html', 'disciplines.html', 'sources.html', 'verify.html'];
+const pages = ['index.html', 'home.html', 'problems.html', 'community.html', 'disciplines.html', 'sources.html', 'verify.html'];
 const llms = `# Open Problems in Mathematics
 
 > A bilingual, curated catalogue of ${PROBLEMS.length} open problems in mathematics and adjacent sciences. Strict separation of author announcement, machine verification, human understanding and official recognition. Static site, no backend, no API key.

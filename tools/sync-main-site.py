@@ -20,7 +20,7 @@ SRC = REPO
 DST = os.path.join(PARENT, 'github-pages', 'math')
 
 # top-level files that are mirrored
-TOP_FILES = ['index.html', 'problems.html', 'community.html', 'disciplines.html',
+TOP_FILES = ['index.html', 'home.html', 'problems.html', 'community.html', 'disciplines.html',
              'sources.html', 'verify.html',
              'agent.txt', 'join.txt', 'join.zh.txt', 'llms.txt',
              'sitemap.xml', 'robots.txt',

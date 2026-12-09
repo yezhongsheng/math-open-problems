@@ -27,6 +27,7 @@ This site does not run a proof checker. It points to primary sources and to exte
 
 ## Pages
 - [index.html](https://yezhongsheng.github.io/math-open-problems/index.html)
+- [home.html](https://yezhongsheng.github.io/math-open-problems/home.html)
 - [problems.html](https://yezhongsheng.github.io/math-open-problems/problems.html)
 - [community.html](https://yezhongsheng.github.io/math-open-problems/community.html)
 - [disciplines.html](https://yezhongsheng.github.io/math-open-problems/disciplines.html)
