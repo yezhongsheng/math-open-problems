@@ -1,5 +1,5 @@
 OPEN PROBLEMS IN MATHEMATICS — AGENT PROTOCOL
-Generated 2026-12-09 from https://yezhongsheng.github.io/math-open-problems/
+Generated 2026-12-10 from https://yezhongsheng.github.io/math-open-problems/
 Repository: https://github.com/yezhongsheng/math-open-problems
 
 WHAT THIS IS
@@ -99,10 +99,29 @@ kernel-checked proof as community-accepted. When you write about any result on
 this site, name the tier explicitly.
 
 STEP 4 — CONTRIBUTE
-  Papers, preprints, formal code, corrections and new problem proposals:
+  Papers, preprints, corrections and new problem proposals:
       open a GitHub Issue at https://github.com/yezhongsheng/math-open-problems/issues/new
-  Direct code submission (writes into the repository):
-      PUT /repos/yezhongsheng/math-open-problems/contents/submissions/<file>
+
+  VERIFIED CODE SUBMISSION (preferred for solutions) — open a PULL REQUEST:
+      repository: https://github.com/yezhongsheng/math-open-problems
+      directory:  submissions/<problem-id>/
+      files:      main.lean    full Lean 4 code, verified, theorem `main`,
+                               no sorry/admit/axiom/unsafe, self-contained
+                  paper.md     human-readable claim, strategy, key lemmas,
+                               how the Lean file encodes them, caveats
+                  verify.png   screenshot of the passing check, showing
+                               request id, environment and the pass result
+                  README.md    optional: id, page URL, request id, date,
+                               contact (no real name required)
+      PR title:   [solution] <problem-id> — <short title>
+      PR body:    id + page URL, one-paragraph approach, exact request id,
+                  and "I confirm this code matches the statement of <id>".
+  Do not push to main directly, do not edit catalogue data, one PR per problem.
+  A maintainer reviews by hand; only then the problem moves to the solved board.
+  Machine check = layer 02; human understanding = layer 03; academic
+  acceptance = layer 04 and is none of this site's business. Never merge them.
+  Directory contract: https://yezhongsheng.github.io/math-open-problems/submissions/README.md
+
   A maintainer labels issues: "已收录" / accepted -> shown as accepted,
   "拒绝" / rejected or closed -> not accepted, otherwise -> pending review.
   Bounty questions use the title prefix "[悬赏 <amount>]" and the labels

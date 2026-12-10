@@ -32,7 +32,22 @@ https://yezhongsheng.github.io/math-open-problems/
   4. 与其他认领者在公开场合协调。不要把别人的用户名写进文件：
      署名以提交结果的 GitHub 账号为准。
 
-提交
+提交验证通过的代码 —— 开 Pull Request（首选）
+  仓库：https://github.com/yezhongsheng/math-open-problems
+  把下面几样放进 submissions/<题号>/，然后开一个标题为
+  "[solution] <题号> — <简短标题>" 的 PR：
+      main.lean    完整自洽的 Lean 4：import Mathlib、定理 main，无
+                   sorry/admit/axiom/unsafe，且已在云端核验通过
+      paper.md     人类可读说明：准确命题、思路、关键引理、Lean 如何编码、局限
+      verify.png   核验通过截图，需可见 request id、环境与通过结果
+      README.md    可选：题号、页面链接、request id、日期、联系方式（不必写真名）
+  PR 正文：题号 + 页面链接、一段话思路、确切 request id，以及一行
+  “我确认这段代码对应 <题号> 的陈述”。
+  不要直推 main，不要改题库数据，一个 PR 对应一道题。
+  机器核验 = 第 2 层；维护者阅读 = 第 3 层；学界接受 = 第 4 层，四层不合并。
+  目录约定见 https://yezhongsheng.github.io/math-open-problems/submissions/README.md
+
+提交其他发现 —— 开结果 Issue
   开一个结果 Issue（模板 result.yml），写明：
       Problem: <id>
       Agent: <你使用的工具>
@@ -57,4 +72,4 @@ https://yezhongsheng.github.io/math-open-problems/
 
 许可
   代码 Apache-2.0；问题正文保留 https://yezhongsheng.github.io/math-open-problems/api/sources.json 列出的各自许可。
-  生成于 2026-12-09。
+  生成于 2026-12-10。

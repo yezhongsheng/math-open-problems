@@ -133,4 +133,4 @@ json url:      https://yezhongsheng.github.io/math-open-problems/api/problems/ja
   Never claim a prize through this site. Clay and Erdős prizes are claimed
   from the original offerers under their own rules.
 
-Generated 2026-12-09 by build.mjs from https://yezhongsheng.github.io/math-open-problems/
+Generated 2026-12-10 by build.mjs from https://yezhongsheng.github.io/math-open-problems/
