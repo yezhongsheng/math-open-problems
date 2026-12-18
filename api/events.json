@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-18",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "count": 28,
+ "count": 30,
  "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
  "events": [
   {
@@ -282,6 +282,26 @@
    "summary_zh": "OpenAI 在官方仓库新增 12 篇手稿，全部出自一款尚未公开的内部模型，分三族：超越数理论 8 篇（算术张量几何、Schanuel 猜想、Mumford–Tate 猜想、奇数 ζ 值代数独立性、p-adic Schanuel 等），丢番图问题 3 篇（abc 猜想的显式界、Vojta 与强 Bombieri–Lang、混合 Shimura 簇的有效 Zilber–Pink），以及 Dedekind ζ 函数的扩展黎曼猜想 1 篇——有理数域情形即经典黎曼猜想。线索来自 11 月 24 日公布的张量欧几里得几何，后演化为算术张量几何。OpenAI 特别说明：12 月 7 日 Alpöge 与一位合作者借助 Claude 已在部分相同问题上取得成果，本次公布的是自己的另一套方法。MIT 数学家 Andrew Sutherland 公布复核记录：扩展黎曼猜想与 abc 猜想的形式化证明通过其列出的全部机器检查；但他同时指出，机器检查无法确认用 Lean 写下的命题是否准确对应手稿中的主张。这批成果尚未经过同行评审，克雷数学研究所也未认定任何相关声明。",
    "summary_en": "OpenAI added twelve manuscripts to its official repository, all produced by an as-yet unpublished internal model, in three families: transcendence theory (8 papers: arithmetic tensor geometry, Schanuel's conjecture, the Mumford–Tate conjecture for abelian varieties, algebraic independence of odd zeta values, the p-adic Schanuel conjecture, and others); Diophantine problems (3 papers: an explicit bound for the abc conjecture, Vojta and strong Bombieri–Lang, and effective Zilber–Pink for mixed Shimura varieties); and one paper on the extended Riemann hypothesis for Dedekind zeta functions, whose rational-number-field case is the classical Riemann hypothesis. The line of attack grew out of the Euclidean geometry of tensors announced on 24 November, which developed into arithmetic tensor geometry. OpenAI explicitly notes that on 7 December Alpöge and a collaborator, using Claude, had already reported results on several of the same problems, and that this release is its own separate approach. MIT mathematician Andrew Sutherland published a checking record: the formalised proofs of the extended Riemann hypothesis and the abc conjecture passed all machine checks he listed; he cautions that machine checking cannot confirm whether the statements written in Lean accurately correspond to the claims in the manuscripts. These results have not been peer-reviewed, and the Clay Mathematics Institute has not certified any related claim.",
    "source": "OpenAI 官方仓库 history.md / 澎湃新闻",
+   "hot": true
+  },
+  {
+   "id": "evt29",
+   "date": "2026-12-14",
+   "title_zh": "Alpöge 八类数论成果的 Lean 证明公开，Sutherland 报告独立核验",
+   "title_en": "Lean proofs for Alpöge's eight families released; Sutherland reports independent checking",
+   "summary_zh": "维基百科记载：12 月 12 日，Alpöge 将此前公布的八类数论成果所对应的 Lean 形式化证明私下交给 MIT 数学家 Andrew Sutherland 核验；12 月 14 日 Sutherland 公开这批证明，并报告已独立核验全部宣布的命题。Peter Scholze 同日指出，Alpöge 告知他公开的代码中并不包含「绝对 shtuka」的定义。这属于机器核验层，成果本身仍停留在作者宣布层：机器核验通过 ≠ 学界接受，形式化命题是否忠实表达原主张仍需人类判断。OpenAI 在公开前也发布了其中若干成果的另一套证明。",
+   "summary_en": "Wikipedia records that on 12 December Alpöge privately sent the Lean formalisations of his previously announced eight families of number-theory results to MIT mathematician Andrew Sutherland for verification. On 14 December Sutherland made the proofs public and reported that he had independently verified all announced statements. Peter Scholze noted the same day that Alpöge had told him the released Lean code does not contain a definition of absolute shtukas. This is the machine-verification layer only; the underlying results remain at the announcement layer. Machine verification is not community acceptance, and whether the formal statements faithfully express the original claims still requires human judgement. OpenAI had published its own proofs of several of the same results shortly before the public release.",
+   "source": "Wikipedia：Levent Alpöge",
+   "hot": true
+  },
+  {
+   "id": "evt30",
+   "date": "2026-12-14",
+   "title_zh": "OpenAI 声称证明 Beal 猜想（未核验）",
+   "title_en": "OpenAI claims a proof of the Beal conjecture (unverified)",
+   "summary_zh": "维基百科「人工智能与数学」时间线列出 2026-12-14 一条：OpenAI 内部前沿模型宣布证明 Beal 猜想，条目明确标注为未核验；Beal 猜想条目记载 2026 年 12 月 OpenAI 的一份手稿声称给出证明。该猜想问：若 A^x + B^y = C^z（A、B、C、x、y、z 为正整数，且 x、y、z > 2），则 A、B、C 必有公共素因子。其 100 万美元奖金由 Andrew Beal 个人提供、美国数学会信托管理，并非克雷千禧年奖金；本站不宣称、不发放、不代申领任何奖金。目前仅处于作者宣布层，尚无已确认的机器核验、人类理解或奖项认定。",
+   "summary_en": "Wikipedia's \"Mathematics and artificial intelligence\" timeline lists a 14 December 2026 entry: an internal OpenAI frontier model announced a proof of the Beal conjecture, explicitly marked unverified; the Beal conjecture article records that a December 2026 OpenAI manuscript claimed a proof. The conjecture asks whether A^x + B^y = C^z (with A, B, C, x, y, z positive integers and x, y, z > 2) forces A, B and C to share a common prime factor. Its one-million-dollar prize is a private prize offered by Andrew Beal and held in trust by the American Mathematical Society, not a Clay Millennium Prize; this site awards, claims and handles no prize money. The result is currently at the author-announcement layer only: no confirmed machine verification, human understanding or prize recognition.",
+   "source": "Wikipedia：Mathematics and artificial intelligence / Beal conjecture",
    "hot": true
   }
  ]
