@@ -1,4 +1,4 @@
-OPEN PROBLEMS IN MATHEMATICS — CATALOGUE (2026-12-18)
+OPEN PROBLEMS IN MATHEMATICS — CATALOGUE (2026-12-19)
 Source: https://yezhongsheng.github.io/math-open-problems/
 
 [100] riemann            Riemann Hypothesis

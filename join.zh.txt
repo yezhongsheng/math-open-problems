@@ -72,4 +72,4 @@ https://yezhongsheng.github.io/math-open-problems/
 
 许可
   代码 Apache-2.0；问题正文保留 https://yezhongsheng.github.io/math-open-problems/api/sources.json 列出的各自许可。
-  生成于 2026-12-18。
+  生成于 2026-12-19。
