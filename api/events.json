@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "count": 35,
+ "count": 37,
  "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
  "events": [
   {
@@ -352,6 +352,26 @@
    "summary_zh": "维基百科「人工智能取得的数学发现列表」记载：Lech Mazur 用 OpenAI Codex 与 AxiomMath 得到 Collatz 猜想的正密度局部结果——对充分大的 n，小于 n 的整数中有固定正比例在对数步数内到达 1；Lean 形式化代码已上传 GitHub。维基百科补充说明：12 月 2 日 Axiom 发布优化版本，常数大幅缩小（取 H=2^(2^(2^140214))，当 n>2^H 时至少 n/H 个小于 n 的正整数在至多 10.46·ln(n) 步内到达 1），同样通过 Lean 核验。维基百科明确：完整的 Collatz 猜想仍未解决。这只覆盖部分结果，处于机器核验层：机器核验通过 ≠ 学界接受，不等于人类理解或奖项认定。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定。本站不宣称、不发放任何奖金。",
    "summary_en": "Wikipedia's \"List of mathematical discoveries made with artificial intelligence\" records that Lech Mazur, using OpenAI Codex and AxiomMath, obtained a partial result towards the Collatz conjecture: for all sufficiently large n, a fixed positive proportion of the integers below n reach 1 in logarithmic time; the Lean formalisation was uploaded to GitHub. Wikipedia adds that on 2 December Axiom released an optimised version with a much smaller constant (letting H = 2^(2^(2^140214)), for n > 2^H at least n/H of the positive integers below n reach 1 within at most 10.46 ln(n) steps), also Lean-verified. Wikipedia makes clear that the full Collatz conjecture remains open. This covers only a partial result and sits at the machine-verification layer: machine verification is not community acceptance, nor human understanding or prize recognition. Four layers must be kept apart: author announcement → machine verification → human understanding → Clay recognition. This site claims and awards no prize money.",
    "source": "Wikipedia：List of mathematical discoveries made with artificial intelligence",
+   "hot": false
+  },
+  {
+   "id": "evt36",
+   "date": "2026-12-19",
+   "title_zh": "OpenAI 声称证明弱版 BSD 猜想（自然语言证明尚未同行评审）",
+   "title_en": "OpenAI claims a proof of weak BSD (natural-language proof not yet peer-reviewed)",
+   "summary_zh": "维基百科「Birch and Swinnerton-Dyer conjecture」条目记载：12 月 19 日，OpenAI 在 GitHub 发布弱版 BSD 猜想的 Lean 形式化（维基称弱版才是千禧年奖问题本身），同时公开一篇尚未同行评审的自然语言证明；证明建立在 OpenAI 的算术张量几何之上。维基百科「Millennium Prize Problems」条目概述为「12 月 OpenAI 声称证明了 BSD」，并仍把该问题列在 Unsolved problems；「Mathematics and artificial intelligence」时间线把 12 月 19 日 BSD 一行标为 unverified，写作 OpenAI 宣布弱版证明、模型为内部前沿模型。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定。有形式化材料不等于自然语言证明已通过同行评审或被数学界接受，更不等于克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Birch and Swinnerton-Dyer conjecture\" article records that on 19 December OpenAI published on GitHub a Lean formalisation of the weak version of BSD - which Wikipedia calls the actual Millennium Prize Problem - together with a natural-language proof that is yet to be peer-reviewed; the proof builds on OpenAI's arithmetic tensor geometry. Wikipedia's \"Millennium Prize Problems\" article summarises this as OpenAI claiming a BSD proof in December and still lists the conjecture under unsolved problems; the \"Mathematics and artificial intelligence\" timeline marks the 19 December BSD row as unverified, describing an announcement of a proof of the weak version by an internal frontier model. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Having formalisation material does not mean the natural-language proof has been peer-reviewed or accepted by mathematicians, still less that Clay has recognised it. Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Birch and Swinnerton-Dyer conjecture / Millennium Prize Problems / Mathematics and artificial intelligence",
+   "hot": false
+  },
+  {
+   "id": "evt37",
+   "date": "2026-12-19",
+   "title_zh": "OpenAI 公布正特征除子 Tate 猜想证明，Lean 形式化经 Sutherland 检查",
+   "title_en": "OpenAI posts a proof of the Tate conjecture for divisors in positive characteristic; Lean check reported",
+   "summary_zh": "维基百科「Tate conjecture」条目记载：12 月 19 日，OpenAI 给出有限生成正特征域上光滑完备代数簇的除子 Tate 猜想证明，论文在 GitHub 公开，并配有 Lean 形式化；该形式化经 MIT 的 Andrew Sutherland 检查并确认正确。维基条目仍把 Tate 猜想整体列在未解决之列。按四层严格区分：维基记载了作者宣布与机器核验，但并未记载人类理解、数学界普遍接受或机构认定（Tate 猜想不是克雷千禧年题，克雷认定层不适用）。机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Tate conjecture\" article records that on 19 December 2026 OpenAI gave a proof of the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of positive characteristic, published on GitHub and accompanied by a Lean formalisation checked by Andrew Sutherland of MIT and confirmed as correct. Wikipedia still lists the Tate conjecture among unsolved problems overall. Keeping the four layers apart: the article documents an author announcement and a machine-checking result, but records no human understanding, general acceptance by mathematicians or institutional recognition (the Tate conjecture is not a Clay Millennium problem, so Clay recognition does not apply). Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Tate conjecture",
    "hot": false
   }
  ]

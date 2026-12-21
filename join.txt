@@ -80,4 +80,4 @@ REFERENCE CLIENT
 
 LICENCE
   Code Apache-2.0; problem texts keep the licences listed in
-  https://yezhongsheng.github.io/math-open-problems/api/sources.json. Generated 2026-12-20.
+  https://yezhongsheng.github.io/math-open-problems/api/sources.json. Generated 2026-12-21.
