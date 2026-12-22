@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "count": 37,
+ "count": 39,
  "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
  "events": [
   {
@@ -372,6 +372,26 @@
    "summary_zh": "维基百科「Tate conjecture」条目记载：12 月 19 日，OpenAI 给出有限生成正特征域上光滑完备代数簇的除子 Tate 猜想证明，论文在 GitHub 公开，并配有 Lean 形式化；该形式化经 MIT 的 Andrew Sutherland 检查并确认正确。维基条目仍把 Tate 猜想整体列在未解决之列。按四层严格区分：维基记载了作者宣布与机器核验，但并未记载人类理解、数学界普遍接受或机构认定（Tate 猜想不是克雷千禧年题，克雷认定层不适用）。机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
    "summary_en": "Wikipedia's \"Tate conjecture\" article records that on 19 December 2026 OpenAI gave a proof of the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of positive characteristic, published on GitHub and accompanied by a Lean formalisation checked by Andrew Sutherland of MIT and confirmed as correct. Wikipedia still lists the Tate conjecture among unsolved problems overall. Keeping the four layers apart: the article documents an author announcement and a machine-checking result, but records no human understanding, general acceptance by mathematicians or institutional recognition (the Tate conjecture is not a Clay Millennium problem, so Clay recognition does not apply). Machine verification is not community acceptance. This site claims and awards no prize money.",
    "source": "Wikipedia：Tate conjecture",
+   "hot": false
+  },
+  {
+   "id": "evt38",
+   "date": "2026-12-19",
+   "title_zh": "OpenAI 公布 Tate–Shafarevich 猜想证明，Lean 形式化经 Sutherland 确认",
+   "title_en": "OpenAI posts a proof of the Tate–Shafarevich conjecture; Lean formalisation confirmed",
+   "summary_zh": "维基百科「Tate–Shafarevich conjecture」与「List of mathematical discoveries made with artificial intelligence」记载：12 月 19 日，OpenAI 在 GitHub 公布 Tate–Shafarevich 猜想（数域上阿贝尔簇的 Tate–Shafarevich 群有限性）的证明，基于其算术张量几何（ATG），并附 Lean 形式化；MIT 的 Andrew Sutherland 确认该形式化正确。维基同时引用 Jack McCarthy 对相关 Lean 证明是否可编译的核查记录与 Sutherland 的 Lean 导出说明。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基记载了作者宣布与机器核验，未记载同行评审、人类理解或数学界普遍接受（Tate–Shafarevich 猜想不是克雷千禧年题，克雷认定层不适用）。机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Tate–Shafarevich conjecture\" and \"List of mathematical discoveries made with artificial intelligence\" articles record that on 19 December 2026 OpenAI published on GitHub a proof of the Tate–Shafarevich conjecture (finiteness of the Tate–Shafarevich group of abelian varieties over number fields), based on its arithmetic tensor geometry (ATG), accompanied by a Lean formalisation confirmed as correct by Andrew Sutherland of MIT. Wikipedia also cites Jack McCarthy's check of whether the Lean proofs compile and Sutherland's Lean exports. Keeping the four layers apart: author announcement -> machine verification -> human understanding -> Clay recognition. Wikipedia documents an author announcement and machine verification, but no peer review, human understanding or general acceptance by mathematicians (the Tate–Shafarevich conjecture is not a Clay Millennium problem, so Clay recognition does not apply). Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Tate–Shafarevich conjecture / List of mathematical discoveries made with artificial intelligence",
+   "hot": false
+  },
+  {
+   "id": "evt39",
+   "date": "2026-12-19",
+   "title_zh": "OpenAI 公布椭圆曲线的黎曼猜想证明，对称幂强结论未纳入 Lean",
+   "title_en": "OpenAI posts a proof of the Riemann hypothesis for elliptic curves; symmetric-power claim not covered by Lean",
+   "summary_zh": "维基百科「List of mathematical discoveries made with artificial intelligence」记载：12 月 19 日，OpenAI 公布有理数域上椭圆曲线的黎曼猜想证明（完备 L 函数每个零点实部为 1），工作论文与 Lean 形式化上传 GitHub，形式化经 MIT 的 Andrew Sutherland 验证；证明基于算术张量几何。维基同时明确指出：工作论文声称了更一般的「椭圆曲线对称幂的黎曼猜想」，但这一更强结论并未被 12 月 19 日发布的 Lean 形式化覆盖。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基只记载作者宣布与上述已覆盖部分的机器核验，未记载人类理解、同行评审或机构认定（本条不是经典黎曼猜想本身，克雷认定层不适用）。机器核验通过 ≠ 学界接受，形式化覆盖范围是实质限制。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"List of mathematical discoveries made with artificial intelligence\" records that on 19 December 2026 OpenAI published a proof of the Riemann hypothesis for elliptic curves over Q (every zero of the completed L-function has real part 1), based on arithmetic tensor geometry, with a working paper and Lean formalisation uploaded to GitHub and verified by Andrew Sutherland of MIT. Wikipedia explicitly notes that the working paper also claims the more general Riemann hypothesis for the symmetric powers of elliptic curves, but that stronger statement is not covered by the Lean formalisation released on 19 December. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Wikipedia documents the author announcement and machine checking for the covered part only, with no record of human understanding, peer review or institutional recognition (this is not the classical Riemann hypothesis itself, so Clay recognition does not apply). Machine verification is not community acceptance, and the scope of formalisation is a substantive limitation. This site claims and awards no prize money.",
+   "source": "Wikipedia：List of mathematical discoveries made with artificial intelligence",
    "hot": false
   }
  ]
