@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "count": 39,
+ "count": 45,
  "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
  "events": [
   {
@@ -392,6 +392,66 @@
    "summary_zh": "维基百科「List of mathematical discoveries made with artificial intelligence」记载：12 月 19 日，OpenAI 公布有理数域上椭圆曲线的黎曼猜想证明（完备 L 函数每个零点实部为 1），工作论文与 Lean 形式化上传 GitHub，形式化经 MIT 的 Andrew Sutherland 验证；证明基于算术张量几何。维基同时明确指出：工作论文声称了更一般的「椭圆曲线对称幂的黎曼猜想」，但这一更强结论并未被 12 月 19 日发布的 Lean 形式化覆盖。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基只记载作者宣布与上述已覆盖部分的机器核验，未记载人类理解、同行评审或机构认定（本条不是经典黎曼猜想本身，克雷认定层不适用）。机器核验通过 ≠ 学界接受，形式化覆盖范围是实质限制。本站不宣称、不发放任何奖金。",
    "summary_en": "Wikipedia's \"List of mathematical discoveries made with artificial intelligence\" records that on 19 December 2026 OpenAI published a proof of the Riemann hypothesis for elliptic curves over Q (every zero of the completed L-function has real part 1), based on arithmetic tensor geometry, with a working paper and Lean formalisation uploaded to GitHub and verified by Andrew Sutherland of MIT. Wikipedia explicitly notes that the working paper also claims the more general Riemann hypothesis for the symmetric powers of elliptic curves, but that stronger statement is not covered by the Lean formalisation released on 19 December. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Wikipedia documents the author announcement and machine checking for the covered part only, with no record of human understanding, peer review or institutional recognition (this is not the classical Riemann hypothesis itself, so Clay recognition does not apply). Machine verification is not community acceptance, and the scope of formalisation is a substantive limitation. This site claims and awards no prize money.",
    "source": "Wikipedia：List of mathematical discoveries made with artificial intelligence",
+   "hot": false
+  },
+  {
+   "id": "evt40",
+   "date": "2026-12-11",
+   "title_zh": "Jason Fang 与 Jason Bell 声称反证 Jacobson 猜想",
+   "title_en": "Jason Fang and Jason Bell claim a counterexample to Jacobson's conjecture",
+   "summary_zh": "维基百科「List of mathematical discoveries made with artificial intelligence」时间线记载：12 月 11 日，Jason Fang 与 Jason Bell 借助 Claude Fable 5.2 与 ChatGPT-6 Astra 在抽象代数领域给出 Jacobson 猜想的反例，预印本上传 arXiv。条目未记载第三方机器核验、人类理解或机构认定，只处于作者宣布层。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；机器核验通过 ≠ 学界接受，何况本条连形式化核验记录都未列出。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"List of mathematical discoveries made with artificial intelligence\" timeline records that on 11 December 2026 Jason Fang and Jason Bell used Claude Fable 5.2 and ChatGPT-6 Astra to announce a counterexample to Jacobson's conjecture in abstract algebra, with a preprint uploaded to arXiv. The article records no third-party machine verification, human understanding or institutional recognition: this is at the author-announcement layer only. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Machine verification is not community acceptance, and this entry does not even list a formal verification record. This site claims and awards no prize money.",
+   "source": "Wikipedia：List of mathematical discoveries made with artificial intelligence",
+   "hot": false
+  },
+  {
+   "id": "evt41",
+   "date": "2026-12-12",
+   "title_zh": "OpenAI 声称用算术张量几何解决 Valiant 猜想、矩阵乘法指数与 sunflower 猜想",
+   "title_en": "OpenAI claims solutions to Valiant's conjecture, matrix multiplication exponent and the sunflower conjecture via ATG",
+   "summary_zh": "维基百科「Arithmetic tensor geometry」条目记载：OpenAI 在 12 月 12 日发布算术张量几何（ATG）预印本及一批手稿，声称由此得到矩阵乘法指数在每个域上等于 9/4（这将排除 ω=2）、Valiant 猜想 VP ≠ VNP、Erdős–Rado sunflower 猜想等长期开放问题的解答，并把这些预印本称为「原始研究数据，而非打磨后的学术论文」。维基记载 OpenAI 对部分证明给出 Lean 形式化，但 Andrew Sutherland 指出机器检查不能确认形式化陈述与预印本主张一致；条目未记载这些问题已完成同行评审或获数学界普遍接受。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Arithmetic tensor geometry\" article records that on 12 December 2026 OpenAI released an arithmetic tensor geometry (ATG) preprint and accompanying manuscripts claiming solutions to long-standing open problems, including that the matrix multiplication exponent equals 9/4 over every field (which would rule out omega = 2), Valiant's conjecture VP != VNP, and the Erdős–Rado sunflower conjecture. OpenAI describes these preprints as raw research data rather than polished academic papers. Wikipedia records Lean formalisations for some proofs, but Andrew Sutherland notes that machine checks cannot confirm that the formalised statements match the preprint claims; the article does not record peer review or general acceptance by mathematicians. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Arithmetic tensor geometry",
+   "hot": false
+  },
+  {
+   "id": "evt42",
+   "date": "2026-12-14",
+   "title_zh": "去混淆工作中发现 Büchi 问题等额外定理（Lean 形式化经 Sutherland 核验）",
+   "title_en": "Deobfuscation uncovers further theorems including a resolution of Büchi's problem",
+   "summary_zh": "维基百科「List of mathematical discoveries made with artificial intelligence」与「Levent Alpöge」条目记载：12 月 14 日 Andrew Sutherland 公开 Alpöge 与匿名合作者提交的混淆版 Lean 代码并独立核验宣布的命题，随后发起去混淆项目；在此过程中，他在已发布代码中识别出原声明之外的新定理，其中一项解决了长期未解的 Büchi 问题（n 平方序列问题）。维基「Büchi 问题」条目仍把该问题标为未解决并挂有引用待补标记，可见形式化核验与学界接受之间仍有距离。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；这属于机器核验层，机器核验通过 ≠ 学界接受，亦未记载人类理解或机构认定（Büchi 问题不是克雷千禧年题）。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"List of mathematical discoveries made with artificial intelligence\" and \"Levent Alpöge\" articles record that on 14 December Andrew Sutherland released the obfuscated Lean code sent by Alpöge and an anonymous collaborator and independently checked the announced statements, then began deobfuscating it. In the course of that work he identified additional theorems in the released code that resolved previously open problems beyond those originally announced, one of which is Büchi's problem (the n squares problem). Wikipedia's article on Büchi's problem still marks it as unsolved and flags a citation-needed tag, underlining the gap between formal checking and community acceptance. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. This is at the machine-verification layer; machine verification is not community acceptance, and no human understanding or institutional recognition is recorded (Büchi's problem is not a Clay Millennium problem). This site claims and awards no prize money.",
+   "source": "Wikipedia：List of mathematical discoveries made with artificial intelligence / Levent Alpöge / Büchi problem",
+   "hot": false
+  },
+  {
+   "id": "evt43",
+   "date": "2026-12-16",
+   "title_zh": "Alpöge 证明发布更易读 Lean 版本；维基提示形式化陈述仍待核验",
+   "title_en": "More readable Lean version of Alpöge's proofs released; Wikipedia says statement fidelity still awaits validation",
+   "summary_zh": "维基百科「Abc conjecture」与「Levent Alpöge」条目记载：Sutherland 于 12 月 13–16 日完成对 Alpöge–Anonymous–Claude 混淆版 Lean 证明的验证，12 月 16 日在 GitHub 发布这些证明及更易读版本；12 月 18 日 Anthropic 的 Luke Sernau 发布更短更可读的修订版，随后由 Sutherland 与 Rubinstein 独立验证。维基「Abc conjecture」条目同时明确指出：截至 2026 年 12 月，OpenAI 与 Alpöge 两份 abc 形式化证明都仍待验证形式化陈述是否准确捕捉原问题。这属于机器核验层，可读化与独立复核是通往人类理解的必要步骤，但不等于学界接受；四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Abc conjecture\" and \"Levent Alpöge\" articles record that Sutherland verified the obfuscated Alpöge–Anonymous–Claude Lean proofs between 13 and 16 December and published them on GitHub on 16 December together with a more readable version; on 18 December Luke Sernau of Anthropic published a shorter, more readable revision, independently verified by Sutherland and Michael Rubinstein. Wikipedia's abc conjecture article explicitly adds that, as of December 2026, both the OpenAI and the Alpöge formalisations still await validation that they capture the problem's statement. This is at the machine-verification layer: readability and independent re-checking are necessary steps towards human understanding, but do not amount to community acceptance. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Abc conjecture / Levent Alpöge",
+   "hot": false
+  },
+  {
+   "id": "evt44",
+   "date": "2026-12-19",
+   "title_zh": "完整 BSD 猜想对全局函数域阿贝尔簇获证，一般情形仍未解决",
+   "title_en": "Full BSD conjecture proved for abelian varieties over global function fields; general case remains open",
+   "summary_zh": "维基百科「Birch and Swinnerton-Dyer conjecture」与「List of mathematical discoveries made with artificial intelligence」记载：12 月 19 日 OpenAI 在 GitHub 公布的 BSD 工作中，完整 BSD 猜想（含 L 函数在 s=1 处首项泰勒系数的显式公式，涉及 Tate–Shafarevich 群阶）对全局函数域上的阿贝尔簇得到证明（Lean 文件 FunctionFieldBSD.lean）；而对数域上的一般情形，特别是完整 BSD 猜想本身，仍未解决。维基「Millennium Prize Problems」仍把 BSD 列在 Unsolved problems。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基记载作者宣布与形式化材料，未记载人类理解、同行评审或克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Birch and Swinnerton-Dyer conjecture\" and \"List of mathematical discoveries made with artificial intelligence\" articles record that within OpenAI's 19 December GitHub release, the full BSD conjecture - including the explicit formula for the leading Taylor coefficient of the L-function at s=1, involving the order of the Tate–Shafarevich group - was proved for abelian varieties over global function fields (Lean file FunctionFieldBSD.lean). The general case over number fields, and the full BSD conjecture in general, remain unresolved. Wikipedia's \"Millennium Prize Problems\" article still lists BSD under unsolved problems. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Wikipedia records the author announcement and formalisation material, but no human understanding, peer review or Clay recognition; machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Birch and Swinnerton-Dyer conjecture / List of mathematical discoveries made with artificial intelligence / Millennium Prize Problems",
+   "hot": false
+  },
+  {
+   "id": "evt45",
+   "date": "2026-12-20",
+   "title_zh": "其他数学家开始用算术张量几何给出替代证明与应用",
+   "title_en": "Other mathematicians begin producing alternative proofs and applications using ATG",
+   "summary_zh": "维基百科「Arithmetic tensor geometry」条目记载：12 月 14 日与 20 日前后，普渡大学数学家 Baiying Liu 先后发布预印本，用算术张量几何不等式给出 Dedekind ζ 函数扩展黎曼猜想的替代证明，以及 Artin 全纯性与扩展黎曼猜想的替代证明；12 月 20 日驹泽大学 Makoto Ozawa 发布报告将 ATG 应用于格点结理论（BFACF filtrations 与谱分离）。维基将这些列为外部研究者的后续应用与较小结果，未记载独立验证或数学界接受。这说明公开框架正进入人类可操作阶段，但仍不构成对原有宏大声称的验证；四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Arithmetic tensor geometry\" article records that Baiying Liu of Purdue University posted preprints around 14 and 20 December giving alternative proofs of the extended Riemann hypothesis for Dedekind zeta functions and of Artin holomorphy together with the extended Riemann hypothesis, using ATG inequalities; on 20 December Makoto Ozawa of Komazawa University posted a report applying ATG to lattice knot theory (BFACF filtrations and spectral separation). Wikipedia lists these as smaller follow-up applications by outside researchers and records no independent verification or community acceptance. This shows the public framework is becoming usable by human mathematicians, but does not validate the sweeping original claims. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Arithmetic tensor geometry",
    "hot": false
   }
  ]
