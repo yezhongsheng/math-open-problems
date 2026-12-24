@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "site": "https://yezhongsheng.github.io/math-open-problems/",
- "count": 45,
+ "count": 48,
  "note": "Historical entries are kept as they were published; new entries are appended, never overwritten.",
  "events": [
   {
@@ -452,6 +452,36 @@
    "summary_zh": "维基百科「Arithmetic tensor geometry」条目记载：12 月 14 日与 20 日前后，普渡大学数学家 Baiying Liu 先后发布预印本，用算术张量几何不等式给出 Dedekind ζ 函数扩展黎曼猜想的替代证明，以及 Artin 全纯性与扩展黎曼猜想的替代证明；12 月 20 日驹泽大学 Makoto Ozawa 发布报告将 ATG 应用于格点结理论（BFACF filtrations 与谱分离）。维基将这些列为外部研究者的后续应用与较小结果，未记载独立验证或数学界接受。这说明公开框架正进入人类可操作阶段，但仍不构成对原有宏大声称的验证；四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
    "summary_en": "Wikipedia's \"Arithmetic tensor geometry\" article records that Baiying Liu of Purdue University posted preprints around 14 and 20 December giving alternative proofs of the extended Riemann hypothesis for Dedekind zeta functions and of Artin holomorphy together with the extended Riemann hypothesis, using ATG inequalities; on 20 December Makoto Ozawa of Komazawa University posted a report applying ATG to lattice knot theory (BFACF filtrations and spectral separation). Wikipedia lists these as smaller follow-up applications by outside researchers and records no independent verification or community acceptance. This shows the public framework is becoming usable by human mathematicians, but does not validate the sweeping original claims. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Machine verification is not community acceptance. This site claims and awards no prize money.",
    "source": "Wikipedia：Arithmetic tensor geometry",
+   "hot": false
+  },
+  {
+   "id": "evt46",
+   "date": "2026-12-15",
+   "title_zh": "Brocard–Ramanujan 猜想两份 AI 辅助证明获 Palomar Registry 独立 Lean 核验",
+   "title_en": "Two AI-assisted proofs of the Brocard–Ramanujan conjecture independently Lean-checked by the Palomar Registry",
+   "summary_zh": "维基百科「Brocard's problem」与「List of mathematical discoveries made with artificial intelligence」记载：12 月 15 日 Alex Berish（致谢 OpenAI Codex）在 Zenodo 发布预印本，12 月 16 日 Florent Tariolle（致谢 GPT-6.3 Astra 智能体）向 arXiv 提交《A Lean Proof of the Brocard-Ramanujan Conjecture》；两者均用循环高度不等式把 n 限定在有限范围，再用模证书排除其余解（Berish 得 n<49152，Tariolle 得 n<10^6），证明 n!+1=m² 在正整数中仅有 n=4,5,7 三组解。12 月 18 日 Palomar Registry 记录了对两份 Lean 4 形式化证明的独立核验，Tariolle 声称仅用 Lean 4 的三个标准公理。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基记载了作者宣布与机器核验，未记载同行评审、人类理解或机构认定，且这不是克雷千禧年题。机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Brocard's problem\" and \"List of mathematical discoveries made with artificial intelligence\" articles record that on 15 December Alex Berish (crediting OpenAI Codex) posted a preprint on Zenodo, and on 16 December Florent Tariolle (crediting GPT-6.3 Astra agents) submitted \"A Lean Proof of the Brocard-Ramanujan Conjecture\" to arXiv. Both use a cyclic height inequality to bound n and modular certificates to exclude further solutions within the finite range (Berish obtained n<49152; Tariolle n<10^6), proving that n!+1=m² has only the three positive-integer solutions n=4,5,7. On 18 December the Palomar Registry recorded its independent verification of both Lean 4 formalisations; Tariolle reports using only Lean 4's three standard axioms. Keeping the four layers apart: this is at the author-announcement and machine-verification layers, with no peer review, human understanding or institutional recognition recorded by Wikipedia (and not a Clay Millennium problem). Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Brocard's problem / List of mathematical discoveries made with artificial intelligence",
+   "hot": true
+  },
+  {
+   "id": "evt47",
+   "date": "2026-12-21",
+   "title_zh": "Alejandro Poveda 预印本声称推翻 Woodin 的 Ultimate-L 猜想",
+   "title_en": "Alejandro Poveda preprint claims a disproof of Woodin's Ultimate-L conjecture",
+   "summary_zh": "维基百科「List of unsolved problems in mathematics」在「Problems solved since 2020 → Set theory」下新增：Alejandro Poveda 于 12 月 21 日发布 arXiv:2612.36019 预印本《The failure of the Ultimate-L conjecture》，宣称 Woodin 的 Ultimate-L 猜想不成立；同页相邻条目将「寻找包含所有大基数的终极核心模型」列为集合论开放问题。维基仅列出这份预印本，未记载第三方机器核验、人类理解或数学界普遍接受。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；本条处于作者宣布层，机器核验通过 ≠ 学界接受（何况本条连机器核验记录都未列出），亦不涉及克雷千禧年难题认定。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"List of unsolved problems in mathematics\" adds, under \"Problems solved since 2020 -> Set theory\", that Alejandro Poveda posted arXiv:2612.36019 \"The failure of the Ultimate-L conjecture\" on 21 December 2026, claiming that Woodin's Ultimate-L conjecture fails; an adjacent open problem on the same page is finding an ultimate core model containing all large cardinals. Wikipedia lists only the preprint and records no third-party machine verification, human understanding or general acceptance by mathematicians. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. This is at the author-announcement layer; machine verification is not community acceptance (and no machine-check record is listed here), and Clay recognition does not apply as this is not a Clay Millennium problem. This site claims and awards no prize money.",
+   "source": "Wikipedia：List of unsolved problems in mathematics",
+   "hot": false
+  },
+  {
+   "id": "evt48",
+   "date": "2026-12-23",
+   "title_zh": "Smale 第 13 问题出现 Lean 形式化的否定解答声明（独立评审仍待进行）",
+   "title_en": "Claimed Lean-formalised negative solution to Smale's 13th problem (independent review pending)",
+   "summary_zh": "维基百科「Smale's problems」条目 12 月 23 日更新记载：针对 Smale 第 13 问题（平面多项式向量场的极限环个数是否存在只依赖次数的多项式上界），有人声称给出否定解答，并在 GitHub（agerko1729/smale13）发布 Lean 形式化证明，得到次数 d 的平面多项式向量场极限环个数的超多项式下界 d^(c√(log log d))（c>0 为绝对常数，d 充分大），该结果也适用于经典 Liénard 系统。条目明确写明「独立评审仍待进行」（Independent review remains pending），解答年份标为 2026?。四层须分开：作者宣布 → 机器核验 → 人类理解 → 克雷认定；维基只记载声明与形式化材料，未记载独立复现、人类理解或学界接受（Smale 问题不是克雷千禧年题）。机器核验通过 ≠ 学界接受。本站不宣称、不发放任何奖金。",
+   "summary_en": "Wikipedia's \"Smale's problems\" entry, updated on 23 December 2026, records that a negative solution to Smale's 13th problem (whether the number of limit cycles of a planar polynomial vector field is bounded by a polynomial in its degree) has been claimed in a Lean-formalised proof posted on GitHub (agerko1729/smale13), establishing a superpolynomial lower bound d^(c sqrt(log log d)) for the number of limit cycles of degree-d planar polynomial vector fields for some absolute constant c>0 and all sufficiently large d, also applying to classical Liénard systems. Wikipedia states plainly that independent review remains pending and marks the year as 2026?. Four layers must be kept apart: author announcement -> machine verification -> human understanding -> Clay recognition. Wikipedia records the claim and formalisation material but no independent reproduction, human understanding or community acceptance (Smale's problems are not Clay Millennium problems). Machine verification is not community acceptance. This site claims and awards no prize money.",
+   "source": "Wikipedia：Smale's problems",
    "hot": false
   }
  ]
